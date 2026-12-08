@@ -1,9 +1,3 @@
-============================================================================
- mouse:~ppr/src/INSTALL.txt
- mouse:~ppr/src/docs/misc/INSTALL.txt (symbolic link)
- Last revised 29 September 2006 for PPR version 2.00a1
-============================================================================
-
 This document describes the steps required to compile and install PPR.  See
 README.txt to learn where the other documentation is.
 

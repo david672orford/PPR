@@ -41,14 +41,14 @@ scriptfixup.sh
 	copies scripts while inserting program and user names
 
 squeeze.c
-	This filter that removes syntactically meaningless whitespace from 
-	PostScript code.  This means that we can have lots of whitespace 
+	This filter that removes syntactically meaningless whitespace from
+	PostScript code.  This means that we can have lots of whitespace
 	and comments in procedure sets without wasting bandwidth on the
 	link to the printer.
 
 fixed_cc_osf.sh
 	This is a compiler wrapper script which filters source files to remove
-	any horizontal whitespace which might procede compiler directives. 
+	any horizontal whitespace which might precede compiler directives.
 	One wonders what could have motivated anyone to write a compiler
 	that way.
 

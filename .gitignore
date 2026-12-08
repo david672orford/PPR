@@ -1,0 +1,6 @@
+Makefile.conf
+config.h
+subst_tool
+z_install_begin/getgrnam
+z_install_begin/getpwnam
+z_install_begin/id

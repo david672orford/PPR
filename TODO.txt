@@ -12,12 +12,11 @@
 Brother printer still not set up to use a clean driver. (The drivers supplied by Brother are hopelessly complicated.) Hpijs is a good candidate, but the documentation of the printer makes and models has disappeared, apparently because the authors figure we can use Foomatic.
 
 == Things to Fix for Release ==
+
 * finish cleaning stale links
 * replace big-email-list.cgi
 * cut out bonding server
 * drop Apple PAP support or at least most of the mentions of it
 * Drop broken Freshmeat logo
 * Drop or correct mail.trincoll.edu e-mail addresses
-* Upload 2.00a1 to Sourceforge.net
-
 

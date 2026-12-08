@@ -1,6 +1,3 @@
-mouse:~ppr/src/docs/misc/README.txt
-Last revised 17 October 2005
-
 This directory contains the PPR documentation.
 
     shared/
@@ -29,5 +26,4 @@ includes:
     HTMLDOC
     DocBook XML DTD and entities (now included with PPR)
     DocBook XSL stylesheets
-
 

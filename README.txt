@@ -1,11 +1,5 @@
-============================================================================
- mouse:~ppr/src/README.txt
- mouse:~ppr/src/docs/misc/README.txt (symbolic link)
- Last revised 11 August 2005.
-============================================================================
-
-This directory contains the source code for PPR.  PPR is a print spooler for
-PostScript printers.  The latest version of PPR may be obtained from:
+This directory contains the source code for PPR. PPR is a print spooler for
+PostScript printers. The latest version of PPR may be obtained from:
 
 	http://ppr-dist.trincoll.edu/pub/ppr/
 	ftp://ppr-dist.trincoll.edu/pub/ppr/
