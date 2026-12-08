@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Introduction to PPR</TITLE>
+ <LINK HREF="pprdoc-2.html" REL=next>
+
+ <LINK HREF="pprdoc.html#toc1" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-2.html">Next</A>
+Previous
+<A HREF="pprdoc.html#toc1">Contents</A>
+<HR>
+<H2><A NAME="s1">1. Introduction to PPR</A></H2>
+
+<P>PPR is designed to operate printers which use page description languages
+compatible with the PostScript language defined by Adobe Systems.  It is
+true that a PostScript printer can generally be made to work with an
+ordinary print spooler.  Enhancements, generally in the form of special
+filters or interface programs, are available for both the System V LP
+spooler and the Berkeley LPR spooler. However, these are generally rather
+limited adaptations written to fulfill a pressing need, such as the need to
+print banner pages. In order to fully exploit the more sophisticated
+features of PostScript and the Adobe Document Structuring Convention, it
+seemed best to start from scratch, writing a print spooler designed with
+modern PostScript laser printers in mind.
+<P>It is one of the goals of this project to produce a print spooler which can
+accept print jobs from many different types of computer systems
+simultaneously.  This includes logged-in Unix users, MS-DOS and MS-Windows
+users, Unix users on remote systems through the LPR/LPD protocol, and Apple
+Macintosh computers.
+<P>The spooler is designed to provide services such as font and resource caching
+which should reduce the time a Macintosh computer requires to generate and
+transmit the print file.
+<P>On MS-DOS systems it is not always possible to adapt application programs to
+generate PostScript directly.  For this reason, PPR has an automatic conversion
+system which attempts to determine the format of an incoming document and
+convert it to PostScript.  Filters are included to convert simple line printer
+files as file inteneded for popular dot matrix printers.
+<P>PPR will read Adobe PostScript Printer Description (PPD) files in order to
+obtain information about the printers under its control.  PPR will replace
+specially marked code fragments in the document with the code fragments from
+the PPD file.  Apple's LaserWriter 8 driver properly marks the relevent code
+fragments.  If one uses Apple's LaserWriter driver version 8 or later it is
+possible for a document to print correctly even if it is printed on a different
+printer from that originally intended and the job uses special commands such as
+those for bin selection.  It is also possible for an application to request
+that PPR insert code fragments from the PPD file in order to invoke specific
+features of the printer, such as duplexing or legal size paper.
+<P>PPR provides a mechanism whereby the operator specifies the size and type
+of paper in each of a printer's bins.  When printing, users will request the
+desired paper.  Print jobs will be held back until the operator changes the
+paper and indicates to the spooler that he has done so.  If a job is being
+held back for this reason, the names of the types of media required will be
+indicated in the queue listing.  When the document is printed, PPR will
+insert code to select the input tray which holds the desired medium.
+<P>Where the printer and its interface support it, PPR will capture PostScript
+error messages resulting from the execution of a job and put them in a log
+file which may be printed on the banner or trailer page or later viewed by the
+user.  If a PostScript error occurs during the printing of a job, that job is
+held in the queue so that it may be examined to determine the reason for the
+failure.
+<P>PPR can detect printer malfunctions and deal `intelligently' with
+them.  If problems persist, it will inform an operator.
+<P>It is desireable that PPR be able to reliably identify the users on
+various computer systems, employing passwords when necessary, so that users
+can be made to pay for their use of the printers.  Unfortunately, the necessary
+client-side software is not always available.
+<P>PPR can maintain a list of user accounts, each of which contains money. When
+PPR prints a job for a user on a printer which has a per page charge, PPR
+computes the number of sheets of paper used and deducts the corresponding
+amount of money from the user's account. The system administrator may set a
+credit limit for each user. When the credit limit is exceeded, PPR will refuse
+to accept more jobs for the user.
+<P>PPR can convert a document for N-Up printing, thereby saving paper.  It
+can also convert many documents to signatures or booklets.
+<P>
+<HR>
+<A HREF="pprdoc-2.html">Next</A>
+Previous
+<A HREF="pprdoc.html#toc1">Contents</A>
+</BODY>
+</HTML>

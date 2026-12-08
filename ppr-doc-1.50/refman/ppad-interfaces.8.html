@@ -1,0 +1,560 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ppad-interfaces - PPR Printer Interface Programs</title>
+<link rev="made" href="mailto:chappell@mouse.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<ul>
+
+		<li><a href="#simple"><strong>simple</strong></a></li>
+		<li><a href="#serial"><strong>serial</strong></a></li>
+		<li><a href="#parallel"><strong>parallel</strong></a></li>
+		<li><a href="#usblp"><strong>usblp</strong></a></li>
+		<li><a href="#dummy"><strong>dummy</strong></a></li>
+		<li><a href="#atalk"><strong>atalk</strong></a></li>
+		<li><a href="#tcpip"><strong>tcpip</strong></a></li>
+		<li><a href="#lpr"><strong>lpr</strong></a></li>
+		<li><a href="#clispool"><strong>clispool</strong></a></li>
+		<li><a href="#smb"><strong>smb</strong></a></li>
+	</ul>
+
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p>ppad-interfaces - PPR Printer Interface Programs</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>PPR uses interface programs to communicate with printers.  An interface is
+selecte with the <strong>ppad interface</strong> command.  Its options are set with the
+<strong>ppad options</strong> command.  Please see the <em>ppad(8)</em> manpage for details.</p>
+<p>These are the interfaces which are distributed with PPR:</p>
+<p>
+</p>
+<h2><a name="simple"><strong>simple</strong></a></h2>
+<p>The interface <strong>simple</strong> is a shell script which sends the job to a Unix port.
+The address is the port name, such as <em>/dev/lp0</em>.  It has no provision for
+setting baud rate or other port options as the <strong>serial</strong> interface can.  By
+default, this interface uses the jobbreak method <strong>control-d</strong>, however, the
+method <strong>control-d/pjl</strong> is also suitable if the printer understands the HP PJL.
+See the <strong>ppad jobbreak</strong> section of this document.  PostScript errors will
+not be detected when using this interface.  If your printer is connected to
+the parallel port or the print spooling computer, you should probably use the
+newer <strong>parallel</strong> interface instead of the <strong>simple</strong> one.</p>
+<p>
+</p>
+<h2><a name="serial"><strong>serial</strong></a></h2>
+<p>The interface <strong>serial</strong> sends the job to a serial port on the server.  The
+address is the port name, such as <em>/dev/ttyS00</em>.</p>
+<dl>
+<dt><strong><a name="item_speed%3d">speed=</a></strong><br />
+</dt>
+<dd>
+The ``speed='' option sets the baud rate.  The default is 9600.
+</dd>
+<p></p>
+<dt><strong><a name="item_xonxoff%3d">xonxoff=</a></strong><br />
+</dt>
+<dd>
+The ``xonxoff='' option enables or disables XON/XOFF flow control.  It is
+enabled by default.  You should only disable XON/XOFF flow control if your
+serial port driver supports some other sort of flow control such as DTR/DSR
+or RTS/CTS flow control.
+</dd>
+<p></p>
+<dt><strong><a name="item_rtscts%3d">rtscts=</a></strong><br />
+</dt>
+<dd>
+The ``rtscts='' option enables or disables RTS/CTS flow control (a form
+of hardware flow control).
+</dd>
+<p></p>
+<dt><strong><a name="item_bits%3d">bits=</a></strong><br />
+</dt>
+<dd>
+The ``bits='' option sets the number of data bits.  The possible settings
+are 7 and 8.  Given a choice, you should choose eight bits.  If you choose
+7 bits, you should also use the <strong>ppad codes</strong> command and choose the
+<strong>7BitClean</strong> option.
+</dd>
+<p></p>
+<dt><strong><a name="item_parity%3d">parity=</a></strong><br />
+</dt>
+<dd>
+The ``parity='' option sets the parity checking mode.  Many serial interfaces
+do not support parity checking with eight data bits so you will have to
+choose ``none'' in those cases.
+</dd>
+<p></p>
+<dt><strong><a name="item_online%3d">online=</a></strong><br />
+</dt>
+<dd>
+The ``online='' option can be used to tell how the interface program can
+determine if the printer is on line.  The printer's on or off line state is
+determined by examining certain modem control lines.  If this option is
+used, immediately after opening the serial port the interface will check
+that the indicated modem controls lines are in a state indicating readiness.
+If they are not, the interface will exit and PPR will place the printer in
+the state ``otherwise engaged or off-line'' for 60 seconds before trying
+again.  For this feature to work, your printer must make at least one of its
+modem control lines go false when it is taken off-line and your null modem
+cable must feed this signal to one of the receiving modem control lines on
+the computer and you must indicate the correct receiving line as the value
+for the ``online='' option.  Setting this up correctly may require the use of
+an RS-232 breakout box to determine if there is a line which goes false when
+the printer is offline.  The default is ``online=dsr/cts'' which will work in
+many cases.
+</dd>
+<p></p>
+<dt><strong><a name="item_detect_hangups%3d">detect_hangups=</a></strong><br />
+</dt>
+<dd>
+If the option ``detect_hangups='' is ``true'', then the serial interface program will
+conclude that a printer fault has occured if the printer drops certain
+handshaking lines.  These lines may include CTS, DSR, and CD, but the
+exact semantics are appearently operating system dependent.  (Put
+another way, setting this option to true clears the POSIX CLOCAL hardware
+control flag.)  The default for this option is false.
+</dd>
+<p></p>
+<dt><strong><a name="item_hangup_on_close%3d">hangup_on_close=</a></strong><br />
+</dt>
+<dd>
+If the option ``hangup_on_close='' is set to ``true'', then the DTR and RTS
+lines will be de-asserted.  (Put another way, setting this option to true
+sets the POSIX HUPCL hardware control flag.) The default for this option is
+true.
+</dd>
+<p></p>
+<dt><strong><a name="item_idle_status_interval%3d">idle_status_interval=</a></strong><br />
+</dt>
+<dd>
+The option ``idle_status_interval='' will instruct the interface to send a
+control-T to the printer every so many seconds, though these transmissions
+will be delayed if there is data available to send.  The control-T's will
+cause some printers to send back status messages which will be displayed
+by <strong>ppop status</strong>.  (They will be displayed on an indented line under the
+queue status).  If this option is set to 0, then no control-T's will be sent.
+</dd>
+<dd>
+<p>The default for this option is 15 if <strong>feedback</strong> is <strong>true</strong> and <strong>jobbreak</strong>
+is <strong>control-d</strong>, 0 otherwise. In previous versions, the default was always
+0.</p>
+</dd>
+<p></p></dl>
+<p>The default options for the <strong>serial</strong> interface are expressed by the string
+``speed=9600 xonxoff=yes rtscts=no bits=8 parity=none online=dsr/cts detect_hangups=false hangup_on_close=true idle_status_interval=0''.</p>
+<p>By default, this interface uses the jobbreak method <strong>control-d</strong>, however,
+the method <strong>pjl</strong> is also suitable if the printer understands the HP PJL.
+See the <strong>ppad jobbreak</strong> section of this document.</p>
+<p>
+</p>
+<h2><a name="parallel"><strong>parallel</strong></a></h2>
+<p>This interface sends the print job to the parallel port specified in its
+address.</p>
+<dl>
+<dt><strong>idle_status_interval=</strong><br />
+</dt>
+<dd>
+The option ``idle_status_interval='' will instruct the interface to send a
+control-T to the printer every so many seconds, though these transmissions
+will be delayed if there is data available to send.  The control-T's will
+cause some printers to send back status messages which will be displayed by
+<strong>ppop status</strong>.  (They will be displayed on an indented line under the queue
+status).  If this option is set to 0, then no control-T's will be sent. The
+default for this option is 15 if <strong>feedback</strong> is <strong>true</strong> and <strong>jobbreak</strong> is
+<strong>control-d</strong>, 0 otherwise.
+</dd>
+<p></p>
+<dt><strong><a name="item_status_interval%3d">status_interval=</a></strong><br />
+</dt>
+<dd>
+The option ``status_interval='' sets the interval (in seconds) at which the
+interface will request the Centronics parallel port status.  By default this
+is 15.
+</dd>
+<p></p>
+<dt><strong><a name="item_reset_before%3d">reset_before=</a></strong><br />
+</dt>
+<dd>
+The option ``reset_before='' controls whether the interface program toggles
+the parallel port's reset line before sending the job.  Hopefully, this will
+clear any previous, partially sent job out of the printer's buffer.  The
+default for this option is <strong>true</strong>.
+</dd>
+<p></p>
+<dt><strong><a name="item_reset_on_cancel%3d">reset_on_cancel=</a></strong><br />
+</dt>
+<dd>
+The option ``reset_on_cancel='' controls what the interface program does if it
+is terminated before printing is done.  This might happen if a user cancels
+a job while it is printing or if a system operator uses the <strong>ppop halt</strong>
+command to stop the printer in the middle of a job.  If this option is
+<strong>true</strong>, then when the interface program receives the order to shut down, it
+will attempt to reset the printer before exiting.  The default setting for
+this option is <strong>false</strong>.  You might want to enable this option and disable
+``reset_before='' if that option causes problems.
+</dd>
+<p></p></dl>
+<p>Currently, the ``status_interval='', ``reset_before='', and ``reset_on_cancel=''
+options only work on Linux systems.  On other platforms they do nothing.  It
+should be a simple matter to add support for other operating systems.</p>
+<p>If your printer, parallel port hardware, and operating system's parallel
+port driver support bidirectional communication, then you may use
+the <strong>ppad feedback</strong> command to enable PostScript error detection.</p>
+<p>
+</p>
+<h2><a name="usblp"><strong>usblp</strong></a></h2>
+<p>This interface sends the print job to a USB printer.  It is still
+experimental.  You may get better results with the <strong>parallel</strong> or <strong>simple</strong>
+interface.  At this time, the only address format supported is device file
+name, such as <em>/dev/usb/lp0</em>.  In the future it will support alternative
+address formats which may specify USB bus position or make, model, and
+serial number.</p>
+<p>
+</p>
+<h2><a name="dummy"><strong>dummy</strong></a></h2>
+<p>The interface <strong>dummy</strong> is for testing purposes.  It is a shell script which
+copies the job to a file.  The address is the name of the file.</p>
+<dl>
+<dt><strong><a name="item_sleep%3d">sleep=</a></strong><br />
+</dt>
+<dd>
+This interface has an option ``sleep=''.  This tells the interface how many
+seconds to wait after printing the jobs before exiting.  This can be used to
+simulate the time requirements of printing on an actual printer.
+</dd>
+<p></p>
+<dt><strong><a name="item_create%3d">create=</a></strong><br />
+</dt>
+<dd>
+This interface has an option ``create=''.  If it is true, then the interface
+will create the output file if it doesn't exist yet.  It is true by default.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="atalk"><strong>atalk</strong></a></h2>
+<p>The interface <strong>atalk</strong> sends the job to an AppleTalk printer using the
+Printer Access Protocol.  The address is the AppleTalk address of the
+printer in the form ``<em>name</em>:<em>type</em>@<em>zone</em>''.  The <em>name</em> is the name that
+appears in the chooser.  The <em>type</em> is usually ``LaserWriter'' but it may be
+anything including ``LaserJet 4M'' and ``LaserShared''.  If the printer is not
+found using the indicated <em>type</em>, then it is tried again with a type of
+``LaserWriter''; if it is found that time, PPR changes the printer's type to
+the Type originally specified.  This ``hides'' or ``captures'' the printer,
+preventing Macintosh user's from sending jobs to it directly.</p>
+<p>This interface has some options which may be set with the <strong>ppad options</strong>
+command.  (None of these options are implemented yet in the CAP version of the
+interface.)</p>
+<dl>
+<dt><strong><a name="item_lookup_retries%3d_%3ditem_lookup_interval%3d">lookup_retries=
+=item lookup_interval=</a></strong><br />
+</dt>
+<dd>
+Two of the options, ``lookup_retries='' and ``lookup_interval=''
+control how many times the interface will atempt to look up the printer's
+AppleTalk name and how many seconds it will pause between attempts.  The
+default values are 8 and 1 respectively.
+</dd>
+<p></p>
+<dt><strong><a name="item_open_retries%3d">open_retries=</a></strong><br />
+</dt>
+<dd>
+The option ``open_retries='' controls how many times the interface will
+attempt to open a connexion to the printer when the printer is busy.  These
+attempts are made a two second intervals.  The default is 10.  If
+open_retries is set to -1, then the interface will keep trying until it is
+connected.  Setting open_retries for infinite retries will prevent the
+spooler from correctly reporting that the printer is ``otherwise engaged or
+off-line''.
+</dd>
+<p></p>
+<dt><strong>idle_status_interval=</strong><br />
+</dt>
+<dd>
+The option ``idle_status_interval='' is 0 by default.  If it is set to a
+positive value, expressing a number of seconds, then the interface will
+attempt the retrieve the most current printer status approximately that
+often.  (The timing is actually rather erratic.)
+</dd>
+<p></p>
+<dt><strong><a name="item_address_cache%3d">address_cache=</a></strong><br />
+</dt>
+<dd>
+The option ``address_cache='' controls whether the interface caches the
+AppleTalk address of the printer.  This feature is on by default.  The address is
+cached at the end of each sucessful printing run.  At the start of a new
+run, if the address was cached less than 20 seconds ago it is used without
+doing another name lookup.  If the cached address is older than that then a
+message is sent to the address to confirm that it is still good and it is
+used if the response is positive.  The address cache is considered invalid if the
+interface or the address has changed.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="tcpip"><strong>tcpip</strong></a></h2>
+<p>The interface <strong>tcpip</strong> opens a TCP/IP connection to a specific socket on a
+specific host and sends the data.  End of job is indicated with a
+control-d, just like on a serial interface.  Canon calls this the Universal
+Printing Protocol.  HP JetDirect cards and Extended Systems
+PockPrintServers will accept jobs sent in this manner.  Other printer
+Ethernet adapters may or may not support this protocol.  Those that
+don't will almost certainly work with the <strong>lpr</strong> interface.</p>
+<p>The address format for the <strong>tcpip</strong> interface is ``host:port''.  For
+example: ``bigjohn.prn.trincoll.edu:9100''.  Port 9100 is the default port
+for HP JetDirect cards and print servers which strive to imitate them.</p>
+<p>This interface currently supports all jobbreak methods except <strong>signal</strong> and
+<strong>signal/pjl</strong>.  (See the <strong>ppad jobbreak</strong> section of this man page.)</p>
+<p>By default the <strong>ppad feedback</strong> setting is set to ``true'' for this interface.
+A setting of ``true'' indicates that the network device supports bidirectional
+communication with the printer. HP printers with JetDirect cards support
+bidirectional communication. However, some external Ethernet adapters
+designed to be connected to the parallel port don't have bidirectional
+parallel ports themselves.  Thus, even if the printer has a bidirectional
+parallel port, bidirectional communication will be impossible. The manual
+that comes with the adapter may be able to tell you whether it has a
+bidirectional parallel port.  If not, experiment.  If jobs hang in the queue
+after they have been printed, then try setting the feedback parameter to
+``false''.</p>
+<p>When using the <strong>tcpip</strong> interface, PostScript errors will be detected only if
+the interface supports bidirectional communication.</p>
+<p>The <strong>tcpip</strong> interface has many options.  You will seldom have to set any of
+them.</p>
+<dl>
+<dt><strong><a name="item_connect_timeout%3d">connect_timeout=</a></strong><br />
+</dt>
+<dd>
+The option ``connect_timeout='' controls how long the <strong>tcpip</strong> interface will
+wait for the printer to respond to a connexion request.  The default is 20
+seconds.
+</dd>
+<p></p>
+<dt><strong><a name="item_refused%3d">refused=</a></strong><br />
+</dt>
+<dd>
+The option ``refused='' tells the interface how to react if the printer
+refuses its connection attempt.  The possible values are ``engaged'' and
+``error''.  The default is ``engaged'' which causes the interface to assume
+that the printer is off-line or busy and report it as such to the spooler.
+The value ``error'' causes the interface to append an error message to
+the printer's alerts log and report and report a printer fault to the spooler.
+</dd>
+<p></p>
+<dt><strong><a name="item_refused_retries%3d">refused_retries=</a></strong><br />
+</dt>
+<dd>
+The option ``refused_retries='' tells the interface how many times it should
+retry a refused connexion before taking the action specified by the
+``refused='' option.  The retries occur at 2 second intervals.
+</dd>
+<p></p>
+<dt><strong><a name="item_sndbuf_size%3d">sndbuf_size=</a></strong><br />
+</dt>
+<dd>
+The option ``sndbuf_size='' can be used to set the value of the socket option
+SO_SNDBUF.  If this option is ommited, the system default is accepted.
+</dd>
+<p></p>
+<dt><strong>idle_status_interval=</strong><br />
+</dt>
+<dd>
+The option ``idle_status_interval='' will instruct the interface to send a
+control-T to the printer every so many seconds whenever the interface doesn't
+have anything else to send to the printer.  This will cause some printers to
+send back status messages which will be displayed by <strong>ppop status</strong>.  (It will
+be displayed as an indented line under the queue status).  The default for this
+option is ``15'' if <strong>feedback</strong> is <strong>true</strong> and <strong>jobbreak</strong> is <strong>control-d</strong>, 0
+otherwise.
+</dd>
+<dd>
+<p>If <strong>feedback</strong> is <strong>true</strong> and <strong>jobbreak</strong> is <strong>control-d</strong>, then the default
+for this the ``idle_status_interval='' option is 15, otherwise it is 0.  In
+previous versions of PPR, the default is always 0.</p>
+</dd>
+<dd>
+<p>This option is especially useful with HP printers with JetDirect network cards.
+These cards have TCP timeout which by default is 90 seconds.  If the card does
+not receive any characters for 90 seconds it will decide the sender has
+malfunctioned and hang up the connexion.  This is a problem because PPR will
+wait until the job is finished in case there are any PostScript error messages
+to receive.  If it takes more than 90 seconds for the printer to finish the
+job after it has received the last byte then it will hang up the network
+connexion, which PPR will interpret as a printer fault.  The result is that
+PPR will print the same job again and again.  The solution is to set an
+option of ``idle_status_interval=30'' or some other value significantly less
+them the timeout.  The control-T's will reset the JetDirect card's timeout.</p>
+</dd>
+<p></p>
+<dt><strong><a name="item_snmp_status_interval%3d">snmp_status_interval=</a></strong><br />
+</dt>
+<dd>
+This option will instruct the interface program to send SNMP printer status
+queries every so many seconds.  Unlike the control-T's sent by
+``idle_status_interval='', these queries will be sent constantly, without
+waiting for a lull in communications.  Since this is a new feature, the
+default for this option is 0 (which disables SNMP status queries), but in a
+future version of PPR the default will be changed.
+</dd>
+<p></p>
+<dt><strong><a name="item_snmp_community%3d">snmp_community=</a></strong><br />
+</dt>
+<dd>
+This option tell the interface what community name (password) to use when
+using SNMP to fetch the printer status.  The default value is ``public''. 
+Almost all printers allow read-only access with the community name ``public''.
+</dd>
+<p></p>
+<dt><strong><a name="item_appsocket_status_interval%3d">appsocket_status_interval=</a></strong><br />
+</dt>
+<dd>
+This option will instruct the interface program to send AppSocket UDP
+printer status queries every so many seconds.  This option will have no
+effect if ``snmp_status_interval='' is greater than zero.
+</dd>
+<p></p>
+<dt><strong>sleep=</strong><br />
+</dt>
+<dd>
+This option specifies the number of seconds the should interface delay
+between closing the connection and exiting.  Some TCP/IP printers may need a
+few seconds to recover after printing a job before they can accept a new
+connection.  This option was originaly intended to provide a way to give
+them this time.  It is now obsolete because the <strong>tcpip</strong> interface has
+connect retry code which takes care of this problem.  The default is
+``sleep=0''.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="lpr"><strong>lpr</strong></a></h2>
+<p>The interface <strong>lpr</strong> sends the job to another system using the Berkeley
+LPR/LPD protocol (described in RFC 1179).  The filter can be useful for
+forwarding jobs to other spoolers such as those on Unix systems or Windows NT
+(with the appropriate service installed).</p>
+<p>Most printers with Ethernet cards which claim to support TCP/IP support
+this protocol.  However, because this interface must copy the entire job to
+a temporary file before transmitting it to the printer, it is much better
+to use the <strong>tcpip</strong> interface when the printer's network card supports its
+protocol.</p>
+<p>The address format for the <strong>lpr</strong> interface is ``printer@system''.  For
+example: <a href="mailto:``pooh@sanders.trincoll.edu''.">``pooh@sanders.trincoll.edu''.</a>  If you really
+want to, you can specify a port to connect to instead of the normal <strong>lpd</strong>
+port.  Do it like this: <a href="mailto:``pooh@sanders.trincoll.edu:2000''.">``pooh@sanders.trincoll.edu:2000''.</a></p>
+<p>If the remote system has a full spooler rather than an Ethernet device
+connected directly to a printer, jobs could disappear from PPR's queue long
+before they are printed.</p>
+<p>The <strong>lpr</strong> interface supports all jobbreak methods except <strong>signal</strong> and
+<strong>signal/pjl</strong>.  The suitability of any given jobbreak method depends much on
+the remote system.  The default is <strong>control-d</strong> which is suitable for simple
+devices such as Ethernet devices which attached directly to the printer.
+When sending to a real spooler it is sometimes necessary to choose a
+jobbreak method of <strong>newinterface</strong> because the remote spooler objects to the
+control-d's in the data stream.  In such a case, the remote spooler will
+itself insert whatever control codes are necessary.</p>
+<p>PostScript errors will not be detected when using the <strong>lpr</strong> interface because
+the protocol it implements has no provision for bidirectional communication.</p>
+<p>These are the <strong>lpr</strong> interface's options:</p>
+<dl>
+<dt><strong><a name="item_banner%3d">banner=</a></strong><br />
+</dt>
+<dd>
+This tells the remote printer whether or not to attach its own banner page
+to the job.  The default is ``banner=no''.  Certain types of remote systems
+have been known to refuse to print the job unless ``banner=yes'' is used.
+</dd>
+<p></p>
+<dt><strong><a name="item_lpr_typecode%3d">lpr_typecode=</a></strong><br />
+</dt>
+<dd>
+This option specifies the file type code which should be used when
+submitting the file.  The preferable code is ``o'' which means that the file
+is PostScript, however many <strong>lpd</strong> implementations do not understand this
+code so ``f'' is the default.
+</dd>
+<p></p></dl>
+<p>This interface also has the experimental options ``chunk_size='',
+``exaggerated_size='', and ``temp_first=''.  No documentation is provided for
+these at this time.</p>
+<p>
+</p>
+<h2><a name="clispool"><strong>clispool</strong></a></h2>
+<p>The interface <strong>clispool</strong> (formerly called <strong>client</strong>) sends the job to an
+MS-DOS LAN Manager client running spooling software.  This interface is
+compatible with the client spooling system found in AT&amp;T's LAN Manager
+for Unix.  An AT&amp;T client spooler consists a an MS-DOS computer running
+LAN Manager client software, the MS-DOS background spooler PRINT, and a
+program called CLISPOOL.  CLISPOOL advertises an NetBIOS name on the
+network.  This name consists of the NetBIOS machine name with ``.P'' appended. 
+The print server writes the print data to a temporary file in a LAN Manager
+accesable directory, opens a NetBIOS connexion to CLISPOOL, and sends a
+packet giving the LAN Manager path and name of the temporary file.  CLISPOOL
+then submits the file to PRINT and waits for it to finish.  When PRINT is
+done printing the file, CLISPOOL sends a response packet to the print server
+and close the connexion.</p>
+<p>The address to use with this interface is the NetBIOS name advertised
+by CLISPOOL, but without the trailing ``.P''.  There are no options.</p>
+<p>This interface has no options.</p>
+<p>Though it will compile on System V Release 4.0 derived systems, this interface
+has not been tested in several years.</p>
+<p>PostScript errors will not be detected when using the <strong>clispool</strong> interface
+because the protocol it implements does not support bidirectional
+communication with the printer.</p>
+<p>
+</p>
+<h2><a name="smb"><strong>smb</strong></a></h2>
+<p>The interface <strong>smb</strong> uses Samba's <strong>smbclient</strong> to send the job.</p>
+<p>This interface looks in <em>/etc/ppr/ppr.conf</em> to learn the location of
+the smbclient program.</p>
+<p>The address should be the UNC name of the print queue.  It should be in
+the format ``\\<strong>server</strong>\<strong>queue</strong>''.</p>
+<p>If access restrictions require it, you may use the options ``smbuser=''
+and ``smbpassword='' to indicate the user name and password that the
+interface should use when logging on to the remote print server.  Note that
+anyone with access to the computer running PPR will be able to read
+the password.  Suggestions for a better scheme are welcome.</p>
+<p>In order for this interface to work correctly, Samba must be correctly
+configured.  If it does not work, try using <strong>smbclient</strong> to connect to the
+printer server.</p>
+<p>PostScript errors will not be detected when using the <strong>smb</strong> interface
+because the protocol it implements does not support bidirectional
+communication with the printer.</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p><code>ppad(8)</code></p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.
+It was first released to the public on 26 April 1995.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford Connecticut.</p>
+
+</body>
+
+</html>

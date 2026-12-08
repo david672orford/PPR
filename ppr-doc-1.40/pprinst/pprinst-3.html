@@ -1,0 +1,810 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>Installing and Using PPR: Adding Printers</TITLE>
+ <LINK HREF="pprinst-4.html" REL=next>
+ <LINK HREF="pprinst-2.html" REL=previous>
+ <LINK HREF="pprinst.html#toc3" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprinst-4.html">Next</A>
+<A HREF="pprinst-2.html">Previous</A>
+<A HREF="pprinst.html#toc3">Contents</A>
+<HR>
+<H2><A NAME="s3">3. Adding Printers</A></H2>
+
+<P>This section has several parts.  This is because adding printers may be a
+multiple step process.  For example, you might add a printer to PPR, them make
+it a member of a PPR group, then tell Samba about it, then add it to the
+printers shared by PPR's AppleTalk print server.
+<P>
+<H2><A NAME="ss3.1">3.1 Adding Printers to the Spooler</A>
+</H2>
+
+<P>Printers may be added without stopping the PPR spooler.  A printer is added
+is you issue a command which sets the interface of a previously unknown
+printer.  An interface is a the program PPR uses to communicate with the
+printer.  A typical interface is the one called ``<B>atalk</B>''.  The <B>atalk</B>
+interface allows PPR to print on Apple LaserWriters and other printers which
+conform to Apple's Printer Access Protocol (PAP), such as many QMS and HP
+printers.
+<P>
+<H3>Adding a Printer With an AppleTalk Interface</H3>
+
+<P>In order to add an AppleTalk printer to PPR you must know its complete
+AppleTalk name.  The complete AppleTalk name has three parts.  The first is the
+printer's individual name, this is the name you see in the Macintosh Chooser.
+The second part is the AppleTalk type which is generally ``LaserWriter''.  The
+third part is the AppleTalk zone which you can also find in the Chooser.  We
+put all this information together as in the following command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface myprn atalk "Joe's Mac Printer:LaserWriter@CC Zone"
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This command adds a printer called ``myprn''.  Its AppleTalk name, from the
+Chooser, is ``Joe's Mac Printer''.  The AppleTalk type is ``LaserWriter''.
+The zone is ``CC Zone''.
+<P>
+<H3>Hiding an AppleTalk Printer</H3>
+
+<P>If you choose to hide an AppleTalk printer, PPR will change its AppleTalk
+type.  PPR will do this the first time it sends a job to the printer. The
+AppleTalk type will revert to ``LaserWriter'' every time the printer is turned
+off and back on again.  To have PPR change the type, just enter a string other
+than ``LaserWriter'' in the type part of the address.  When PPR tries to send a
+job to the printer, it will first attempt to find it using the type you
+specify; if that fails, PPR will try again using a type of ``LaserWriter''.  If
+the printer is found with a type of ``LaserWriter'', PPR will change the type
+to whatever you specified.  For example, if we wanted to hide a printer, we
+could enter its address using this command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface myprn atalk "Joe's Mac Printer:LaserShared@CC Zone"
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The exact type name you use to hide a printer matters little unless you want
+another kind of spooler to be able to print to it at the same time.  In that
+case, you should use the same type name as that spooler will use.  The type
+``ATTShared'' is compatible with the NCR server for Macintosh Clients.  The
+name ``LaserShared'' is said to be used by certain Apple spoolers.  When the
+Windows NT spooler `captures' a printer it changes the type name of the
+printer to the computer name of the machine the NT spooler is running on.
+For example, if PPR is sharing a printer with an NT computer name ``ALICE''
+which has captured it, this would be the command to use:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface myprn atalk "Joe's Mac Printer:ALICE@CC Zone"
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H3>Adding a TCP/IP Connected Printer</H3>
+
+<P>The interface <B>tcpip</B> can be used to print to some types of
+TCP/IP connected printers.  HP printers with JetDirect cards are an
+example.  To set up an HP 4M+ we might use this command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface my4m tcpip my4m.prn.trincoll.edu:9100
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>In this example, ``my4m'' is the name of the queue we are creating.
+``my4m.prn.trincoll.edu'' is the DNS name of the printer.  We could have
+used the IP address instead if we had wished.  The number ``9100'' is the port
+that the <B>tcpip</B> interface should connect to.  (On a JetDirect card
+port ``9100'' accepts a data stream in the same format as the serial
+or parallel interface would want.)
+<P>We can also use this interface to print to Extended Systems Pocket Print
+Servers.  In their default configuration, the correct port to connect
+to on these devices is also ``9100''.  However, since these devices
+connect to the printer through a unidirectional parallel port, they can
+only send data in one direction.  Therefore we must tell PPR not to expect
+to receive messages from the printer:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface qmsps410 tcpip qmsps410.prn.trincoll.edu:9100
+# ppad feedback qmsps410 false
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The fact that no messages can be received from the printer also means that
+PostScript errors will not be detected.
+<P>
+<H3>Using a Printer Connected to a Parallel Port (Old Method)</H3>
+
+<P>A simple interface for sending to a printer connected to the print server's
+parallel port is provided.  It is called ``<B>simple</B>''.  When printing
+through a parallel port we must be sure that the user ``ppr'' has permission to
+write to the port.  This is one way you could set it up:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# chown ppr /dev/lp0
+# chmod 600 /dev/lp0
+# ppad interface nearprn simple /dev/lp0
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This interface only supports unidirection data transmission, so PPR will not
+detect PostScript errors when printing through this interface.
+<P>
+<H3>Using a Printer Connected to a Parallel Port (New Method)</H3>
+
+<P>PPR now has an interface program designed especially for parallel ports.
+It is called ``<B>parallel</B>''.  When printing through a parallel port
+we must be sure that the user ``ppr'' has permission to write to the port.
+This is one way you could set it up:
+<P>
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# chown ppr /dev/lp0
+# chmod 600 /dev/lp0
+# ppad interface nearprn parallel /dev/lp0
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If your printer and operating system support bidirectional parallel port
+operation, then you should inform PPR of the fact using a command like
+this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad feedback nearprn true
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If you do this, then PPR will be able to detect PostScript errors.
+<P>
+<H3>Using a Printer Connected to a Serial Port</H3>
+
+<P>PPR has an interface called <B>serial</B> for sending jobs to printers
+connected to the print server's serial ports. As with the parallel interface,
+we must set the file permissions on the device file in the <CODE>/dev/</CODE>
+directory so that the user ``ppr'' can write to the port.  You will also want
+to set the baud rate:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# chown ppr /dev/tty0
+# chmod 600 /dev/tty0
+# ppad interface nearprn serial /dev/tty0
+# ppad options nearprn 'speed=9600 bits=8 parity=none'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This may well be the most difficult interface to set up because of the lack of
+standards for connecting printers to RS-232 ports. To describe the RS-232
+interface, the construction of null modem cables, the use of breakout boxes for
+troubleshooting and the quirks of the serial driver in varous Unix variants
+would require a document much larger than this one and is a task to which the
+author of this document does not feel himself equal. Because of the the
+potential complexity of serial connexions, this interface has many options,
+only three of which have been hinted at here. The remainder of the options are
+described in the ppad(8) manual page.
+<P>
+<H3>Using Ghostscript with PPR</H3>
+
+<P>Using Ghostscript, a freely available PostScript interpreter, it is possible
+to print PostScript jobs on non-PostScript printers. PPR supports this through
+three interfaces, <B>gssimple</B>, <B>gstcpip</B>, and <B>gsatalk</B>.
+These interface scripts assume that you have installed Ghostscript as
+<B>/usr/bin/gs</B>.  If you have not then you should set the <B>gs=</B> option.
+<P>PPR has been tested with the 3.12 through 5.01 versions of the Aladdin
+releases of Ghostscript.  It is not know if it will work with earlier
+versions.  Most of the fonts supplied with Ghostscript prior to version 4.0
+are of very poor quality.  If you possibly can you should replace them with
+better ones.  Some operating systems include a number of PostScript type 1
+fonts, possibly as part of X-Windows.  The Adobe Acrobat Reader for Unix
+includes a basic set of 14 fonts.  If you have replacement fonts you should
+either put them in one of Ghostscript's font directories and make entries
+for them in Ghostscript's Fontmap, or copy them to or place symbolic links
+to them in the directory <CODE>/usr/ppr/cache/font</CODE>.  The <B>gs*</B>
+interface scripts set Ghostscript's FONT_PATH variable so that Ghostscript
+can find the fonts in this directory.  The name of each font file should be
+the same as the font's PostScript name.  Note that it is ok to put PFB
+format fonts in <CODE>/usr/ppr/cache/font</CODE> since both PPR and Ghostscript
+can read that format.
+<P>A number of PPD files are provided for use with Ghostscript.  These are all
+generated from one master file.  The master file contains sections to describe
+different output devices.  You should edit the makefile which generates these PPD
+files.  It is in the <CODE>ppd/ghostscript</CODE> directory of the PPR source tree.  In
+this makefile you can select the list of fonts to be included.
+<P>The interface <B>gssimple</B> will process the job using Ghostscript and send
+the output to the printer through a parallel port.  In order to set PPR up to
+print to an HP DeskJet 500 connected to the parallel port of our print server
+we could use these commands:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface my_dj500 gssimple /dev/lp0
+# ppad options my_dj500 'device=djet500 gs=/usr/local/bin/gs'
+# ppad ppd my_dj500 'HP DeskJet 500 Ghostscript'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Notice that the <B>gs=</B> option is used to tell PPR to use a Ghostscript executable
+other than <CODE>/usr/bin/gs</CODE>.
+<P>The interface <B>gstcpip</B> will process the job with Ghostscript and
+send the result to the printer using TCP/IP.  For example, in order to use an
+HP III connected to an Extended Systems Pocket Print Server, we would set it
+up with commands like these:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface your_hpiii gstcpip hpiii.prn.trincoll.edu:9100
+# ppad options your_hpiii 'device=ljet3'
+# ppad ppd your_hpiii 'HP LaserJet III Ghostscript'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>(Note: an HP III may require a memory upgrade before it can print full page
+Ghostscript output at 300DPI)
+<P>Ghostscript must have the correct Ghostscript device driver for the printer
+compiled in.  You must use the <B>driver=</B> option to indicate which of Ghostscript's output formats should be
+used.  For a complete list of options supported by the
+various Ghostscript interfaces, see the ppad(8) man page.
+<P>The interface <B>gsatalk</B> can be used to print on a printer with an
+AppleTalk interface.  For example:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface melab_colour gsatalk "M.E. Lab DeskJet 870C:DeskWriter@Acad MCEC"
+# ppad options melab_colour "device=cdj550"
+# ppad ppd melab_colour "HP DeskJet 550C Ghostscript"
+# ppad comment melab_colour "The HP DJ 870C in the ME lab"
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Since Ghostscript doesn't have a driver specifically for the 870C, we used the
+option <B>device=cdj550</B>.  Again, you must see to it that the driver ``cdj550''
+is compiled into your Ghostscript executable.
+<P>It will help to consult the Ghostscript documentation when selecting a driver.
+The files <CODE>devs.mak</CODE> and <CODE>devices.txt</CODE> contain useful information.
+<P>
+<H3>Adding Printers With Other Connexion Methods</H3>
+
+<P>To learn about the interfaces which support other means of connexion, refer
+to the ppad(8) man page.  The ppad(8) manual page also provides more details
+about the features of the interfaces described above.
+<P>
+<H3>Selecting a PPD File</H3>
+
+<P>Once the printer has been added, you should indicate its PPD file.  Likely
+you will choose one of the files in <CODE>/usr/ppr/PPDFiles</CODE>.  The files in
+this directory have descriptive names.  The PPD file name is set with the
+<B>ppad ppd</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad ppd myprn "QMS-PS 410"
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Using the correct PPD file is very important since the wrong PPD file can
+prevent printer features such as multiple input trays and duplexing from
+working.  If you can not find a PPD file which is exactly right, try to find
+one that is close.  It is important not to use the PPD file for a level 2
+PostScript printer with a level 1 PostScript printer.  Also, the PPD file
+should define the bins which really exist on your printer and should have
+the correct code for selecting them.  Finally, it is best that the font list
+be correct.  A font list which leaves some fonts out is probably better than
+one which names fonts the printer does not have. Here are some common PPD
+file names:
+<P>
+<DL>
+<P>
+<DT><B>``Apple LaserWriter II NT''</B><DD><P>Good substitute in a pinch for any printer which has only one bin.  It
+describes a level 1 PostScript printer with only one paper tray and 35
+built in fonts.
+<P>
+<DT><B>``Personal LaserWriter 320''</B><DD><P>A typical Level 2 printer with 35 fonts and one bin.
+<P>
+<DT><B>``HP LaserJet IIISi PostScript''</B><DD><P>A typical 35 font level 1 printer with 2 paper trays.  This PPD file
+will work with a 4si too.
+<P>
+<DT><B>``HP LaserJet 4Si 4SiMX PS 600dpi''</B><DD><P>Can't hurt to use the right one though.
+<P>
+<DT><B>``HP LaserJet 4''</B><DD><P>Works with 4M, supplied by HP, has strange bin names.
+<P>
+<DT><B>``HP LaserJet 4M DSC''</B><DD><P>David's, good bin names but every client must use this PPD file too or
+they won't be able to select bins.
+<P>
+<DT><B>``HP LaserJet 4 Plus''</B><DD><P>Works with 4M Plus, supplied by HP, same strange bin names.
+<P>
+<DT><B>``HP LaserJet 4M Plus DSC''</B><DD><P>Same as above, but for HP 4M Plus.
+Again, each client will need a copy of this PPD file.
+<P>
+<DT><B>``QMS-PS 410''</B><DD><P>A typical Level 1 printer with 45 fonts and up to two bins.
+<P>
+<DT><B>``QMS-PS 810''</B><DD><P>A typical Level 1 printer with 35 fonts and one bin.
+<P>
+<DT><B>``QMS-PS 820''</B><DD><P>A typical Level 1 printer with 35 fonts and two bins
+<P>
+<DT><B>``HP DeskJet 550C PPD Ghostscript''</B><DD><P>A non-PostScript inkjet printer combined with Ghostscript.
+<P>
+</DL>
+<P>If you choose either the ``HP LaserJet 4M DSC'' or ``HP LaserJet 4M Plus
+DSC'' PPD file you must equip your clients with copies of PPD file.  You
+may obtain these PPD files in distributions for Macintosh and MS-Windows
+(including Windows 95) from the place you got PPR.
+<P>If you can not find anything that is close, the printer manufacturer you may be
+able to supply a suitable PPD file. Very often it can be found on the Macintosh
+or MS-Windows driver diskettes which come with the printer. If not, you may be
+able to obtain a suitable file from <B>ftp://ftp.adobe.com/</B>.  If you are
+really determined, you can obtain the PostScript Printer Description File
+Format Specification from <B>ftp://ftp.adobe.com/</B>.  This document
+together with a good printer manual will give you the information you need to
+write your own PPD file or to modify an existing one to work with your printer.
+Any new PPD files should be converted to Unix line termination (FTP will do
+this for you if you transfer them in ASCII mode).  The files already in
+<CODE>/usr/ppr/PPDFiles</CODE> have names that are take from their <SF>*ModelName:</SF>
+lines.  You might want ot adopt this practice.  You may put new PPD files in a
+directory other than <CODE>/usr/ppr/PPDFiles</CODE>, as long as you specify the
+path in the <B>ppad ppd</B> command.  PPD file names starting with ``/'' are used
+as is, others have ``<CODE>/usr/ppr/PPDFiles/</CODE>'' prepended to them.
+<P>
+<H3>Adding a Comment</H3>
+
+<P>It is recomended that you set the comment field in each printer's
+configuration. You set it like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad comment myprn 'My very own printer, but you may use it'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H3>Viewing the Configuration</H3>
+
+<P>You may view a printer's configuration with the <B>ppad show</B> command, like
+this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad show chipmunk
+Printer name: chipmunk
+Comment: David Chappell's printer
+Interface: atalk
+Address: "Mac Laser Printer :LaserWriter@MCEC"
+Options:
+JobBreak: signal (by default)
+Feedback: yes (by default)
+Codes: Binary (by default)
+Alert interval: 13 (send alert every 13 errors)
+Alert method: mail
+Alert address: David.Chappell@trincoll.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: none
+PPDFile: QMS-PS 800 II
+Bins:
+OutputOrder: ppd
+Default Filter Options: level=1 colour=False resolution=300 freevm=402509
+    mfmode=CanonCX
+Switchset:
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Some of these configuration options have already been explained, all of them
+are described in the ppad(8) man page.
+<P>
+<H3>Deleting a Printer</H3>
+
+<P>If a printer is no longer needed it may be deleted like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad delete myprn
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H2><A NAME="ss3.2">3.2 Making Groups of Printers</A>
+</H2>
+
+<P>You may wish to form groups of printers.  A group is assigned a name and
+member printers are specified.  Jobs may be submitted to the group and PPR will
+decide which printer the job will be printed on. It is simplest if all the
+member printers are of the the same make and model, but PPR can often smooth
+over the differences, especially when using automatic bin selection and
+reasonably good printer drivers such as LaserWriter 8.  A group is formed when
+the first member is assigned.  Members are assigned to a group like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group add ourgroup myprn
+# ppad group add ourgroup yourprn
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Members may be removed from groups like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group remove ourgroup myprn
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Removing all members from a group does not delete it. A group is deleted
+like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group delete ourgroup
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Members may be added and removed even while jobs are being printed.  If a
+printer is removed while it is printing a job for that group, it will finish
+that job, but it will not print any more jobs for that group.  If a printer
+is added, it will be used as soon as it is idle and there is a job which
+needs a printer. If the group has no members, its jobs will not be printed
+until members are added.
+<P>It is recomended that you set a group's comment
+field.  The comment field is set in this manner:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group comment ourgroup 'The printers we share'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Each group has a parameter called ``<B>Rotate</B>''.  If <B>Rotate</B> is
+<B>false</B>, then when the time comes to print a job, PPR uses the first idle
+printer, starting with the first member of the group.  This will probably mean
+that the printers at the begining of the group's members list will get used
+more often.  If <B>Rotate</B> is set to <B>true</B>, PPR will try to use the
+printers in round-robin fashion.  <B>Rotate</B> is <B>true</B> by default, it may
+be set to false with a command like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group rotate ourgroup false
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The configuration of a group may be viewed with the <B>ppad group show</B>
+command, like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group show ourgroup
+Group name: ourgroup
+Comment: A printer at random
+Members: myprn, yourprn
+Rotate: True
+Default Filter Options:
+Switchset:
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H2><A NAME="ss3.3">3.3 Adding PPR Printers to LAN Manager For Unix</A>
+</H2>
+
+<P>If you are using NCR's LAN Manager for Unix, sometimes refered to as
+LANMAN/X, you can set it up to feed jobs to PPR.  A printer is added to LAN
+Manager with the <B>net share</B> command.  LAN Manager can use PPR by means
+of something called a ``print processor script'':
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# net share myprn /print
+# net print myprn /processor:ppr
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>These commands create a LAN Manager printer called ``myprn'' (the same name
+as we gave the printer in PPR).  The processor indicated as ``ppr'' is the
+script <CODE>/var/opt/lanman/customs/ppr</CODE> which is installed by the PPR
+<B>fixup</B> script.  A group of printers may be added to LAN Manager in the
+same way:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# net share ourgroup /print
+# net print ourgroup /processor:ppr
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>You could create your own versions of the print processor script to invoke the
+program <B>ppr</B> with differents sets of options.  However, it
+will generally be more convenient to set options with the <B>ppad switchset</B>
+command as described in section 
+<A HREF="pprinst-4.html#switchsets">Using Switchsets When Options Cannot Be Specified</A>.
+<P>
+<H2><A NAME="ss3.4">3.4 Adding PPR Printers to Samba</A>
+</H2>
+
+<P>If you are using the SMB server called ``Samba'' you can use it to share
+PPR printers.  It is recomended that you use Samba version 1.9.18 or later.
+For information about obtaining refer to:
+<P>
+<PRE>
+http://samba.anu.edu.au/
+</PRE>
+<P>
+<P>To share PPR printers through Samba, you must add a few lines to
+Samba's configuration file.  Samba's configuration file is often called
+<CODE>/usr/local/samba/lib/smb.conf</CODE>.
+<P>Somewhere after the section called <B>[global]</B> you should add two lines
+which read:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+include = /etc/ppr/smb-protos.conf
+include = /etc/ppr/smb-include.conf
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>After you have modified <CODE>smb.conf</CODE>, you should run
+<B>/usr/ppr/bin/ppr2samba</B> which is a utility which creates the file
+<CODE>/etc/ppr/smb-include.conf</CODE>.  This file will contain a Samba share
+definition section for each printer and group you have set up in PPR.
+You should re-run <B>ppr2samba</B> after every time you create or delete a
+printer or group in PPR.
+<P>To allow guest users to have meaningful names in the queue listing and to
+delete their jobs, you should add the Samba guest user to the access control
+file <CODE>/etc/ppr/acl/pprprox.allow</CODE>.  All that is needed is a line with
+the user name on it.
+<P>This procedure will share all PPR printers through Samba.  If you want to
+exclude certain printers you should refer to the ppr2samba(8) man page.
+<P>You should also refer to the ppr2samba(8) man page if you want to set up
+special features for public access computers or if you want to set up Samba
+so it can offer printer drivers to Microsoft Windows 95 clients for
+automatic installation.
+<P>
+<H2><A NAME="ss3.5">3.5 Adding PPR Printers to the PPR AppleTalk Server</A>
+</H2>
+
+<P>The printers to be shared by the PPR AppleTalk server (<B>papsrv</B>)
+are named in the configuration file <CODE>/etc/ppr/papsrv.conf</CODE>.  A
+complete description of the format of this file can be found in the
+<B>papsrv</B> man page.  In order to share a new printer on the AppleTalk
+network, you must edit the file and restart <B>papsrv</B>.  The
+<B>papsrv</B> configuration file has one record for each printer name
+it should advertise on the AppleTalk network.  Each record is a block of
+lines seperated from other records by a blank line.  Comment lines may be
+included as long as then have ``;'' or ``#'' in the first column.
+<P>The <B>papsrv</B> configuration file might look like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# Printers shared at this school
+[My Printer]
+PPRname=myprn
+
+[Your Printer]
+PPRname=yourprn
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The <SF>PPRname=</SF> line specifies the name of one of PPR's printers or groups.
+The line enclosed in square brackets indicates the name that <B>papsrv</B>
+should cause to appear in the Macintosh Choosers.
+<P>
+<H3><A NAME="papsrv-restart"></A> Restarting the AppleTalk Server</H3>
+
+<P>After you add or delete an entry in <CODE>/etc/ppr/papsrv.conf</CODE>, you must
+restart <B>papsrv</B>.  The shell script <B>/usr/ppr/bin/papsrv_kill</B> will
+kill the old server for you.  Here are commands that will kill and restart the
+server:
+<P>
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# /usr/ppr/bin/papsrv_kill
+Killing papsrv, PID=4691.
+Waiting while papsrv shuts down...
+Waiting while papsrv shuts down...
+Shutdown complete.
+# /usr/ppr/bin/papsrv
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If all goes well, the names in the square bracketed lines of <CODE>papsrv.conf</CODE>
+should show up on the AppleTalk network.  If they do not, look in <B>papsrv</B>'s
+log file which is <CODE>/var/spool/ppr/logs/papsrv</CODE>.  There should be error
+messages there which will hopefully make the problem clear.
+<P>
+<H3>The Default Zone</H3>
+
+<P>Normally, the printer queues will show up in the default zone.  In fact,
+most AppleTalk implementations do not permit them to appear in any other
+zone.  Netatalk is an exception.  See the man page papsrv.conf(5) to learn
+about the extended syntax for specifying the zone a printer queue is to
+appear in.  Also, Netatalk does not provide a way to manualy specify a
+default zone, the default zone being determined automatically by consulting
+the AppleTalk routers.  If the default zone assigned in this manner is
+unacceptable you can create a file called
+``<CODE>/etc/ppr/papsrv_default_zone.conf</CODE>'', this file should contain a
+single line which contains only the name of the desired default zone.
+<P>
+<H3>When You Must Specify a PPD File</H3>
+
+<P>If the name which appears on a <SF>PPRname=</SF> line is the name of a group and
+not all members of the group have the same PPD file in their individual
+configurations, then you must specify a PPD file for <B>papsrv</B> to use when
+answering the Macintosh client's questions about the group.  You might want
+to choose the PPD file from the printer which has the largest set of
+features, but if one or more of the printers is a PostScript level 1 printer
+then you should choose a PPD file for a level 1 printer.  For example, if
+you had an HP 3si (a level 1 printer) and an HP 4m (a level 2 printer) you
+might tell <B>papsrv</B> to use the PPD file for the HP 3si, like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[HP 3si and 4m]
+PPRname = hpgroup
+PPDfile = HP LaserJet 3Si PostScript
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H3>Specifying PPR Options</H3>
+
+<P>If you would like <B>papsrv</B> to include extra command line options when
+it invokes <B>ppr</B> then you should include them in a <SF>PPRparms=</SF>
+line.  For example, to prevent multiple copies, you could add a line to the example
+above:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[HP 3si and 4m]
+PPRname = hpgroup
+PPDfile = HP LaserJet 3Si PostScript
+PPRparms = -n 1
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Some of the more commonly used command line options for <B>ppr</B> are
+described in section 
+<A HREF="pprinst-4.html#job-submit">Submitting Jobs to PPR</A>.
+A complete description of <B>ppr</B>'s command line options may be found
+in the man page ppr(1).  Here are some options which might be particuliarly
+useful in a <SF>PPRparms=</SF> line:
+<P>
+<DL>
+<P>
+<DT><B><B>-S false</B></B><DD><P>Normally, PPR strips out procedure set
+definitions, places them in the cache, and later copies them from the cache in
+order to reconstruct the document.  This saves disk space but can cause
+problems with print drivers with incorrectly name procedure sets such as
+certain HP versions of the Macintosh LaserWriter driver.  If you must use such
+a driver, you should put a <SF>PPRparms:</SF> line in the <B>papsrv</B>
+configuration file which includes the switch <B>-S false</B>.
+<P>
+<DT><B><B>-w peeve</B></B><DD><P>Normally, PPR generate a warning message only when it is
+unable to correct a problem with the document's structure.  These warnings will go
+into the job's log file and will be printed on a banner or trailer page if one is
+printed.  To enable more extensive warnings, put <B>-w peeve</B> in the
+<SF>PPRparms:</SF> line; to disable all warnings, use <B>-w none</B>; the default is
+<B>-w severe</B>.
+<P>
+<DT><B><B>-Z true</B></B><DD><P>If this option is used, then jobs which do not end with a
+line which says ``<SF>%%EOF</SF>'' will be discarded.  This might be a good idea
+because jobs which do not end with that line may have been truncated.  Prior to PPR
+version 1.30, <B>papsrv</B> inserted this option automatically, but QuickDraw GX
+omits the <SF>%%EOF</SF> line, so this option is no longer used automatically.
+<P>
+</DL>
+<P>
+<H3>Overriding the ``Product'' Name</H3>
+
+<P>Another <B>papsrv</B> configuration line which may prove useful is the
+<SF>Product=</SF> line.  This specifies the string which will be returned to a Macintosh when it
+enquires as to the make and model of the printer.  LaserWriter 8 uses the answer to
+such a query to help it select a PPD file.  Normally the answer to the query is
+taken from the printer's PPD file (as defined with <B>ppad ppd</B> or a <SF>PPDFile=</SF>
+line) however you might want to instruct <B>papsrv</B> to return a different answer
+so that the Macintosh will format the document using a different PPD file.
+<P>Why would you want to do this?  You might do this if you wanted to use
+PPR's booklet making feature from a Macintosh.  If the Macintosh attempts
+to invoke a pseudo feature called "Booklet" then PPR will modify the document
+to turn it into a booklet.
+The PPD file ``PPR Generic'' which describes an imaginary printer with
+options for selecting media by colour, and making booklets.
+The PPD file ``PPR Generic Level 2'' describes an imaginary printer which
+supports PostScript Level 2 but is otherwise identical.
+<P>To instruct the Macintosh computers to use one of these PPD files
+you could use a <B>papsrv</B> configuration file entry like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[My Printer]
+PPRname = myprn
+Product = (PPR Generic)
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Notice that the parameter to the <SF>Product=</SF> line is enclosed in
+parentheses.  (The PPD file ``PPR Generic'' is part of the PPR distribution.
+You can use FTP to transfer it from <CODE>/usr/ppr/PPDFiles</CODE> to the folder
+``<CODE>System Folder:Extensions:Printer Descriptions</CODE>'' of a Macintosh which has
+LaserWriter 8.)  Remember, for a more complete description of the format the of
+<B>papsrv</B> configuration file refer to the man page papsrv.conf(5).
+<P>
+<H3>Transparent Mode</H3>
+
+<P>A few users have reported that when they include certain EPS graphics,
+<B>papsrv</B> and PPR fail to print the document.  Until this problem is
+tracked down, some have adopted a temporary solution.  This is to have
+<B>papsrv</B> invoke PPR's transparent printing mode.
+<P>You might create a special name on the network to which users can submit
+jobs which include the problematic EPS files.  In the example below, there
+is both a normal and a transparent mode entry for ``myprn''.
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[My Printer]
+PPRname = myprn
+
+[My Printer, Raw]
+PPRname = myprn
+PPRparms = -H transparent
+Query Font Cache = no
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The use of transparent mode is not encouraged when it is not necessary since
+advanced PPR features such as N-Up, page re-ordering, automatic
+bin selection, and font caching don't work in transparent mode.
+<P>
+<H2><A NAME="ss3.6">3.6 The LPD (RFC 1179) Server</A>
+</H2>
+
+<P>An LPD server, called <B>lprsrv</B> is provided with PPR.  This server conforms
+to the remote printing protocol described in RFC 1179.  When this server
+receives a job for a PPR printer, it invokes <B>ppr</B> and passes the file to
+it. If PPR's LPD server receives a job for a printer which is not defined in
+PPR, it passes the job to the system's normal print spooler.
+<P>PPR's LPD server is relatively easy to set up since simply shares all of
+your PPR printers and all of the native
+spooling system's printers.
+<P>Before using PPR's LPD server, it is necessary
+to disable any LPD server you are currently using.  The <B>inetd</B>
+configuration file may then be changed so that <B>inetd</B> will call
+<B>lprsrv</B> whenever a print request comes in.  The setup procedure is
+described in the lprsrv(8) man page.
+<P>
+<H2><A NAME="autobin"></A> <A NAME="ss3.7">3.7 Automatic Bin Selection</A>
+</H2>
+
+<P>You must decide if you want to use PPR's automatic bin selection features on
+a certain printer.  If you do, you must specify the names of the bins on the
+printer and the type of paper in each bin.  If you do not tell PPR that the
+printer has bins, PPR will ignore the subject.  It will assume that
+the printer has the proper paper to print any job you throw at it.  If you tell
+PPR the name of each bin and the kind of paper, PPR will scrutenize each job
+and print it only when the required paper is mounted on one of the bins.
+<P>The easiest way to tell PPR what bins the printer has is to instruct it to read the
+list from the PPD file.  The command to do this is:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad bins ppd myprn
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>When this is done, you can view the list you got with the command
+<B>ppad show</B>:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad show myprn
+Printer name: myprn
+Comment: My very own printer
+Interface: atalk
+Address: Keep Out:LaserWriter@Clubhouse
+Options:
+JobBreak: signal/pjl
+Feedback: yes (by default)
+Codes: Binary (by default)
+Alert interval: 5 (send alert every 5 errors)
+Alert method: mail
+Alert address: alertreaders@mail.trincoll.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: none
+PPDFile: HP LaserJet 4M DSC
+Bins: Upper, Lower, MP, Envelope
+OutputOrder: ppd
+Default Filter Options: level=2 colour=False resolution=600 freevm=679680
+    mfmode=ljfour
+Switchset:
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>You can then delete any bin names which represent hardware options you have
+not chosen to install:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad bins delete myprn Envelope
+# ppad bins delete myprn Lower
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<HR>
+<A HREF="pprinst-4.html">Next</A>
+<A HREF="pprinst-2.html">Previous</A>
+<A HREF="pprinst.html#toc3">Contents</A>
+</BODY>
+</HTML>

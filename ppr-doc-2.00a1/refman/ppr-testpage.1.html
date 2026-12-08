@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ppr-testpage - generate a test page</title>
+<link rev="made" href="mailto:root@localhost" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#example">EXAMPLE</a></li>
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p>ppr-testpage - generate a test page</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-testpage</strong> [options]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This program genenerates a PostScript testpage and prints it on standard
+output.  Normally this testpage has the PPR logo in the upper right hand
+corner, multiple margin lines as an aid in locating unprintable areas, and 
+the printers product string and PostScript version and revision numbers. 
+The test page's features may be alterned by using the options listed below.</p>
+<dl>
+<dt><strong><a name="item__2d_2dpagesize_3dpagesize">--pagesize=<em>pagesize</em></a></strong><br />
+</dt>
+<dd>
+Format the test page for the indicated page size.  Valid values include
+<strong>Letter</strong>, <strong>Legal</strong>, <strong>A4</strong>, and all the other sizes defined in the PPD file
+specification.  The default is <strong>Letter</strong>.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2deps_2dfile_3dfilename">--eps-file=<em>filename</em></a></strong><br />
+</dt>
+<dd>
+Replace the PPR logo at the upper right hand of the the test page with the
+indicated EPS file.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2deps_2dscale_3dfloat">--eps-scale=<em>float</em></a></strong><br />
+</dt>
+<dd>
+Multiply the size of the EPS file by the indicated factor.  A factor of 1.0
+will print the EPS figure at its intrisic size.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dtest_2dgrayscale">--test-grayscale</a></strong><br />
+</dt>
+<dd>
+Print a grayscale density bar.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dtest_2drgb">--test-rgb</a></strong><br />
+</dt>
+<dd>
+Print density bars for red, green, and blue.  Zero density will be black
+since zero represents no illumination.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dtest_2dcmyk">--test-cmyk</a></strong><br />
+</dt>
+<dd>
+Print density bars for cyan, magenta, yellow and black (k).  Zero density
+will be white (assuming white paper) since zero represents no ink
+appication.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dtest_2dspoked">--test-spoked</a></strong><br />
+</dt>
+<dd>
+Print a spoked wheel with a radius of 125 points.  The spokes are 365 
+spokes at 1 degree intervals.  The PostScript interpreter is asked to
+give the lines a width of zero.  This means that it should make them as thin
+as the physical capabilities of the printer permit.
+</dd>
+<dd>
+<p>Toward the center of the wheel, the lines will undergo distortion, first morie
+effects, then then will merge to solid black.  The higher the effective 
+resolution of the Ghostscript-printer combination, the closer the lines will
+get to the center of the while before these distortion become obtrusive,
+The concentric rings with radii of 25, 50, 75, 100, and 125 points are intended
+to enable one to measure distances from the center.</p>
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dversion">--version</a></strong><br />
+</dt>
+<dd>
+Print PPR version information.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dhelp">--help</a></strong><br />
+</dt>
+<dd>
+Print brief usage summary on stdout.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<hr />
+<h1><a name="example">EXAMPLE</a></h1>
+<p>Since this program doesn't actually print the test page (in the sense of
+sending it to a printer and putting marks on paper) we must pipe its output
+to a command such <strong>ppr</strong> in order to get it printed.  For example:</p>
+<pre>
+        $ ppr-testpage --test-cmyk | ppr -d myprn</pre>
+<p>This command will print a test page with CMYK color bars on myprn.</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

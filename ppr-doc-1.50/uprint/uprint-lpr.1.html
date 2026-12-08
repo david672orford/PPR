@@ -1,0 +1,368 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>uprint-lpr - selects spooler and submits print job</title>
+<link rev="made" href="mailto:chappell@mouse.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<ul>
+
+		<li><a href="#input_file_type_options">Input File Type Options</a></li>
+		<li><a href="#banner_page_options">Banner Page Options</a></li>
+		<li><a href="#other_standard_options">Other Standard Options</a></li>
+		<li><a href="#osf/1_and_digital_unix_compatibility_options">OSF/1 and Digital Unix Compatibility Options</a></li>
+	</ul>
+
+	<li><a href="#author">AUTHOR</a></li>
+	<li><a href="#bugs">BUGS</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p>uprint-lpr - selects spooler and submits print job</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>uprint-lpr</strong> <em>switches</em> [<em>filename1</em> [<em>filename2</em>] ... ]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This program is part of the PPR uprint suite.  See the <code>UPRINT(1)</code> man page
+for an explanation of what this means.</p>
+<p>This program is designed to accept all of the options accepted by the
+BSD <strong>lpr</strong> program.  It also accepts some of the options accepted by
+enhanced versions of <strong>lpr</strong> found on certain other Unix systems.
+Your system administrator may have choosen to replace <em>/usr/bin/lpr</em>
+with a link to this program.</p>
+<p>These are the option that <strong>uprint-lpr</strong> accepts:</p>
+<dl>
+<dt><strong><a name="item_%2dp_queuename"><strong>-P</strong> <em>queuename</em></a></strong><br />
+</dt>
+<dd>
+Use this option to select a print queue.  If this option is omited, then
+the queue name is read from the environment variable PRINTER.  If PRINTER
+is not defined then the queue name will be read from the ``uprint-lpr='' entry
+in the ``[default destinations] section of <em>uprint.conf</em>.  If that too is
+missing then the queue be ''lp``.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dm"><strong>-m</strong></a></strong><br />
+</dt>
+<dd>
+Send email when the job is done.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%23_n"><strong>-#</strong> <em>n</em></a></strong><br />
+</dt>
+<dd>
+Print the indicated number of copies.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="input_file_type_options">Input File Type Options</a></h2>
+<dl>
+<dt><strong><a name="item_%2dp"><strong>-p</strong></a></strong><br />
+</dt>
+<dd>
+The files are plain ASCII text which should be passed through <strong>pr</strong> before
+printing.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dl"><strong>-l</strong></a></strong><br />
+</dt>
+<dd>
+The files are in some sort of line printer format.  Control characters should
+be preserved and no attempt should be made to insert page breaks.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2df"><strong>-f</strong></a></strong><br />
+</dt>
+<dd>
+The files use FORTRAN carriage control.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dc"><strong>-c</strong></a></strong><br />
+</dt>
+<dd>
+The files are <code>cifplot(1)</code> output.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dg"><strong>-g</strong></a></strong><br />
+</dt>
+<dd>
+The files are <code>plot(1)</code> output.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dd"><strong>-d</strong></a></strong><br />
+</dt>
+<dd>
+The files are TeX DVI output.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dn"><strong>-n</strong></a></strong><br />
+</dt>
+<dd>
+The files are Ditroff (modern Troff) output.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dt"><strong>-t</strong></a></strong><br />
+</dt>
+<dd>
+The files are old Troff (CAT/4 typesetter format) output.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dv"><strong>-v</strong></a></strong><br />
+</dt>
+<dd>
+The files are raster images suitable for the ``Benson Varian'', whatever
+that is.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="banner_page_options">Banner Page Options</a></h2>
+<dl>
+<dt><strong><a name="item_%2dh"><strong>-h</strong></a></strong><br />
+</dt>
+<dd>
+Don't print a banner page.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dc_string"><strong>-C</strong> <em>string</em></a></strong><br />
+</dt>
+<dd>
+Set the job classification to be printed on the banner page.  If this switch
+is ommited then the name of the computer from which the job origionated will
+be used instead.  (Exactly what a ``job classifcation'' is is unclear.)
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dj_string"><strong>-J</strong> <em>string</em></a></strong><br />
+</dt>
+<dd>
+Set the job name for queue listings and banner pages.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dt_string"><strong>-T</strong> <em>string</em></a></strong><br />
+</dt>
+<dd>
+Select the title to appear in the running heads created by <strong>pr</strong>.  (Obviously,
+or not so obviously, this switch only makes a difference in combination
+with the <strong>-p</strong> switch.)
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="other_standard_options">Other Standard Options</a></h2>
+<dl>
+<dt><strong><a name="item_%2dr"><strong>-r</strong></a></strong><br />
+</dt>
+<dd>
+Delete the job when printing is done.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2ds"><strong>-s</strong></a></strong><br />
+</dt>
+<dd>
+Don't make a copy of the files, just make symbolic links to them.  If you use
+this then you probably shouldn't modify the files until printing is done.
+In many cases, Uprint will ignore this option and make its own copy of the
+files anyway.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d1_fontname"><strong>-1 <em>fontname</em></strong></a></strong><br />
+</dt>
+<dt><strong><a name="item_%2d2_fontname"><strong>-2 <em>fontname</em></strong></a></strong><br />
+</dt>
+<dt><strong><a name="item_%2d3_fontname"><strong>-3 <em>fontname</em></strong></a></strong><br />
+</dt>
+<dt><strong><a name="item_%2d4_fontname"><strong>-4 <em>fontname</em></strong></a></strong><br />
+</dt>
+<dd>
+Select fonts to be mounted in Troff font positions 1 through 4.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2di_n"><strong>-i</strong> <em>n</em></a></strong><br />
+</dt>
+<dd>
+Specifies a number of blanks as a left margin.  The default is supposedly 8.
+It is unclear when this switch is supposed to be effective.  It probably
+will have an effect when printing plain ASCII text (no file type switch)
+and when using the <strong>-p</strong> switch.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dw_n"><strong>-w</strong> <em>n</em></a></strong><br />
+</dt>
+<dd>
+This specifies the page width (in columns) for <strong>pr</strong>.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2du_user"><strong>-U</strong> <em>user</em></a></strong><br />
+</dt>
+<dd>
+Supposedly, this switch is used specify the owner of this job.  Only certain
+users can use it.  It is used by filters that requeue jobs.  At least that
+is what the BSD <code>lpr(1)</code> man page says.  Likely, this switch does not work
+correctly in <strong>uprint-lpr</strong>.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<h2><a name="osf/1_and_digital_unix_compatibility_options">OSF/1 and Digital Unix Compatibility Options</a></h2>
+<p>The <strong>lpr</strong> program in OSF/1 and Digital Unix has additional options.
+<strong>Uprint-lpr</strong> understands these additional options.</p>
+<dl>
+<dt><strong><a name="item_%2di_trayname"><strong>-I</strong> <em>trayname</em></a></strong><br />
+</dt>
+<dd>
+Specifies the input tray name.  Valid values depend on the queue.  For PPR
+queues this will be the tray name from the PPD file.  There will probably
+not be any warning if you select a non-existent tray.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dk_duplexmode"><strong>-K</strong> <em>duplexmode</em></a></strong><br />
+</dt>
+<dd>
+This option selects double sided printing.  It can also be used to select
+printing modes which are useful when the printing will be done on one
+side but will be photocopied onto two sides.  Here are the options:
+</dd>
+<dd>
+<p>The various duplex modes control three things.  On is how many sides of the
+page are used.  The other is, if both sides are used, how is the page flipped.
+The third thing is page layout.</p>
+</dd>
+<dd>
+<p>Page layout often changes according to how a document will be bound.
+When a document is going to be bound
+along one edge it is customary to make that margin a little wider.  If a
+document is printed on one side only and bound along the left hand edge,
+the extra space is added to the left margin.  If it is printed on two sides
+and bound on the left hand edge then the extra space is added to the left
+margin on odd numbered pages and to the right margin on even numbered pages.
+This extra space is sometimes called a gutter.  Also, if page numbers are
+printed and they are printed off center then when printing on two sides they
+are generall placed on the right on odd numbered pages and on the left on
+even numbered pages.</p>
+</dd>
+<dl>
+<dt><strong><a name="item_%3cone_sided%3e_or_1_or_one_sided_simplex">&lt;one_sided&gt; or <strong>1</strong> or <strong>one_sided_simplex</strong></a></strong><br />
+</dt>
+<dd>
+This is the default.  Page are printed on one side.  Where the spooler can
+adjust margins, it will put any ``gutter'' (extra space for the bound edge)
+on the left hand side.
+</dd>
+<p></p>
+<dt><strong><a name="item_two_sided_or_2_or_two_sided_duplex"><strong>two_sided</strong> or <strong>2</strong> or <strong>two_sided_duplex</strong></a></strong><br />
+</dt>
+<dd>
+The document is printed on both sides of the paper.  This is probabaly
+the duplex option you want.  The pages are flipped over the long edge
+(generally the left edge, like most books).  If a gutter is used,
+it will alternate between the left and right margins.
+</dd>
+<p></p>
+<dt><strong><a name="item_tumble_or_two_sided_tumble"><strong>tumble</strong> or <strong>two_sided_tumble</strong></a></strong><br />
+</dt>
+<dd>
+The document is printed on both sides of the paper.  The pages
+are flipped over the short edge (generally the top edge, like
+most calendars).  If a gutter is used, it will alternate between
+the top and buttom margins.
+</dd>
+<p></p>
+<dt><strong><a name="item_one_sided_duplex"><strong>one_sided_duplex</strong></a></strong><br />
+</dt>
+<dd>
+The document is printed on one side of the paper only, but if there
+is a gutter it alternates betwen the left and right margins.  The idea is
+that the finished pages can then be photocopied onto both sides.
+</dd>
+<p></p>
+<dt><strong><a name="item_one_sided_tumble"><strong>one_sided_tumble</strong></a></strong><br />
+</dt>
+<dd>
+This is like <strong>one_sided_duplex</strong> but the gutter alternates between the top
+and bottom margins.
+</dd>
+<p></p>
+<dt><strong><a name="item_two_sided_simplex"><strong>two_sided_simplex</strong></a></strong><br />
+</dt>
+<dd>
+The document is printed on both sides of the paper (duplexed) but the
+gutter is always added to the left margin.  It is unclear why you might want
+to do this.  The option is probably present only for the sake of completeness.
+</dd>
+<p></p></dl>
+<dt><strong><a name="item_%2do_orientation"><strong>-O</strong> <em>orientation</em></a></strong><br />
+</dt>
+<dd>
+This selects the orientation of the output.  The choices are ``portrait''
+and ``landscape''.  In the case of a PPR queue this parameter will only make
+a difference if the input file must be converted to PostScript, and then
+only if the filter understands the ``orientation='' option.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dj"><strong>-j</strong></a></strong><br />
+</dt>
+<dd>
+Print the jobid.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dn_n"><strong>-N</strong> <em>n</em></a></strong><br />
+</dt>
+<dd>
+Print the pages N-Up.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2do_n"><strong>-o</strong> <em>n</em></a></strong><br />
+</dt>
+<dt><strong><a name="item_%2do_tray"><strong>-o</strong> <em>tray</em></a></strong><br />
+</dt>
+<dd>
+This option specifies the output tray.  The Digital Unix <code>lpr(1)</code> man page says
+that the parameter should be a number, but for a PPR queue it should be an
+output tray name.  The output tray name should be one of the machine
+readable names mentioned in the PPD file.  If you select a non-existent
+output tray there will be no warning
+and the job will probably be sent to an output tray you did not intend.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2dx"><strong>-x</strong></a></strong><br />
+</dt>
+<dd>
+Indicates that the file does not require filtering before printing.
+This option may not work when printing to PPR queues.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+<p>
+</p>
+<hr />
+<h1><a name="bugs">BUGS</a></h1>
+<p>Many options are simply passed to the remote spooler without any validity
+checking.  This means that incorrect options will often simply be ignored.</p>
+
+</body>
+
+</html>

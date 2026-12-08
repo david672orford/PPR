@@ -1,0 +1,284 @@
+<HTML>
+<HEAD>
+<TITLE>lprsrv - PPR RFC 1179 server</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#NAME">NAME</A>
+	<LI><A HREF="#SYNOPSIS">SYNOPSIS</A>
+	<LI><A HREF="#DESCRIPTION">DESCRIPTION</A>
+	<UL>
+
+		<LI><A HREF="#Disabling_Other_RFC_1179_Servers">Disabling Other RFC 1179 Servers</A>
+		<LI><A HREF="#Setup_With_Inetd">Setup With Inetd</A>
+		<LI><A HREF="#Standalone_Server_Operation">Standalone Server Operation</A>
+		<LI><A HREF="#Queue_Listing_Options">Queue Listing Options</A>
+		<LI><A HREF="#Access_Control">Access Control</A>
+		<LI><A HREF="#Access_Control_Testing">Access Control Testing</A>
+		<LI><A HREF="#Other_Options">Other Options</A>
+		<LI><A HREF="#Support_for_DEC_RFC_1179_Extensi">Support for DEC RFC-1179 Extensions</A>
+		<LI><A HREF="#Support_for_Solaris_RFC_1179_Ext">Support for Solaris RFC-1179 Extensions</A>
+		<LI><A HREF="#Using_Switchsets_with_B_lprsrv_">Using Switchsets with &lt;STRONG&gt;lprsrv&lt;/STRONG&gt;</A>
+	</UL>
+
+	<LI><A HREF="#SEE_ALSO">SEE ALSO</A>
+	<LI><A HREF="#HISTORY">HISTORY</A>
+	<LI><A HREF="#AUTHORS">AUTHORS</A>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="NAME">NAME</A></H1>
+<P>
+lprsrv - PPR RFC 1179 (lpr/lpd) server
+
+<P>
+lprsrv.conf - Access control file
+
+<P>
+lprsrv-test - Access control test program
+
+<P>
+<HR>
+<H1><A NAME="SYNOPSIS">SYNOPSIS</A></H1>
+<P>
+<STRONG>lprsrv</STRONG>  <EM>options</EM>
+
+
+
+<P>
+<STRONG>lprsrv-test</STRONG>  <EM>hostname</EM> [<EM>username</EM>] ...
+
+<P>
+<HR>
+<H1><A NAME="DESCRIPTION">DESCRIPTION</A></H1>
+<P>
+The <STRONG>--help</STRONG> option prints a brief description of the options. The <STRONG>--version</STRONG> option prints the PPR version information.
+
+<P>
+<STRONG>lprsrv</STRONG> is an RFC-1179 (Berkeley lpr/lpd) compatible print server. It will accept
+print jobs over the network and hand them to the Uprint library for
+processing. By means of the Uprint library, <STRONG>lprsrv</STRONG> can deliver jobs to PPR, as well as the BSD and System V spoolers (if
+present). It can also handle requests to list print queues and to delete
+jobs.
+
+<P>
+PPR version 1.32 introduced a heavily reworked <STRONG>lprsrv</STRONG>. Most of the command line options were changed and the access control
+scheme was radically altered. The pre-1.32 <STRONG>lprsrv</STRONG> is preserved as <STRONG>olprsrv</STRONG>. It will be removed completely at some point in the future.
+
+<P>
+The Uprint configuration file <EM>/etc/ppr/uprint.conf</EM> must be correct for
+<STRONG>lprsrv</STRONG> to work. See <EM>UPRINT(1)</EM> for details.
+
+<P>
+<HR>
+<H2><A NAME="Disabling_Other_RFC_1179_Servers">Disabling Other RFC 1179 Servers</A></H2>
+<P>
+If you want to run <STRONG>lprsrv</STRONG> on the standard port (and you almost certainly do), you must disable any
+RFC 1179 server already running on that port.
+
+<P>
+If you are using IRIX 6.3, you should edit <EM>/etc/init.d/lp</EM> and find the place where <EM>/usr/lib/lpsched</EM> is started. Add the option ``-nobsd'' to the line. That will make sure LP
+doesn't grab the port at the next reboot. So that you don't have to reboot
+after making the change, run these commands:
+
+<P>
+<PRE> # /usr/lib/lpshut
+ # /usr/lib/lpsched -nobsd
+</PRE>
+<P>
+If you are using <STRONG>lpd</STRONG> from Berkely (which is popular on Linux), you must either run <STRONG>lprsrv</STRONG> on a port other than 515, or you must arrange for <STRONG>inetd</STRONG> to be started before <STRONG>lpd</STRONG>. If <STRONG>inetd</STRONG> is started before <STRONG>lpd</STRONG>,
+<STRONG>lpd</STRONG> will be unable to bind to port 515 but will still work in other respects
+and <STRONG>lprsrv</STRONG> will pass remote jobs to <STRONG>lpr</STRONG>. (Unfortunately, some versions of <STRONG>lpd</STRONG> will die when they fail to bind to the port. Can anyone give better advice
+than this?)
+
+<P>
+If you are using SunOS 5.6 (Solaris 2.6) then you need only edit
+/etc/inetd.conf and remove the line which reads:
+
+<P>
+<PRE>    printer stream tcp nowait root /usr/lib/print/in.lpd in.lpd
+</PRE>
+<P>
+Before this change will take effect, it is necessary to tell <STRONG>inetd</STRONG> to reload
+<EM>inetd.conf</EM> by sending it the HUP signal. If <STRONG>inetd</STRONG> has the process id 123, then the command for reloading <EM>inetd.conf</EM> is:
+
+<P>
+<PRE>    kill -HUP 123
+</PRE>
+<P>
+or, if your <STRONG>kill</STRONG> command doesn't support the modern syntax:
+
+<P>
+<PRE>    kill -1 123
+</PRE>
+<P>
+<HR>
+<H2><A NAME="Setup_With_Inetd">Setup With Inetd</A></H2>
+<P>
+To have <STRONG>inetd</STRONG> launch <STRONG>lprsrv</STRONG> whenever a print request arrives, make sure a line like this is in <EM>/etc/services</EM>:
+
+<P>
+<PRE>    printer             515/tcp         spooler
+</PRE>
+<P>
+Then put a line like this in <EM>/etc/inetd.conf</EM>:
+
+<P>
+<PRE>    printer stream tcp nowait root /usr/ppr/lib/lprsrv lprsrv
+</PRE>
+<P>
+Notice the above line is different from the one used with pre-1.32 versions
+of <STRONG>lprsrv</STRONG> or with <STRONG>olprsrv</STRONG>.
+
+<P>
+If you find that <STRONG>inetd</STRONG> keeps temporarily disabling <STRONG>lprsrv</STRONG> whenever it is heavily used, try using this line instead:
+
+<P>
+<PRE>    printer stream tcp nowait.400 root /usr/ppr/lib/lprsrv lprsrv
+</PRE>
+<P>
+This tells <STRONG>inetd</STRONG> that it is normal for <STRONG>lprsrv</STRONG> to receive up to 400 connections per minute. Some versions of <STRONG>inetd</STRONG> may not support this option. In that case you will have to run <STRONG>lprsrv</STRONG> in standalone mode.
+
+<P>
+Before your changes to <EM>inetd.conf</EM> will take effect, <STRONG>inetd</STRONG> must be instructed to reload <EM>inetd.conf</EM>, as explained in the previous section.
+
+<P>
+<HR>
+<H2><A NAME="Standalone_Server_Operation">Standalone Server Operation</A></H2>
+<P>
+Standalone Operation (that is, without <STRONG>inetd</STRONG>) is controled by this option:
+
+<DL>
+<DT><STRONG><A NAME="item__s">-s port</A></STRONG><DD>
+<DT><STRONG><A NAME="item__standalone_port">--standalone-port port</A></STRONG><DD>
+</DL>
+<P>
+If this switch is used, in either form, <STRONG>lprsrv</STRONG> will run as a daemon. You should use this option if for some reason you
+can't depend on <STRONG>inetd</STRONG>. The argument is the number or name of the port that <STRONG>lprsrv</STRONG> should listen on. The most common value is ``printer'' or its numberic
+equivelent ``515''.
+
+<P>
+For you convienance, the PPR rc script (which gets installed as
+<EM>/etc/init.d/ppr</EM> or
+<EM>/etc/rc.d/init.d/ppr</EM> or something like that) has a commented out line to start <STRONG>lprsrv</STRONG> in standalone mode.
+
+<P>
+<HR>
+<H2><A NAME="Queue_Listing_Options">Queue Listing Options</A></H2>
+<P>
+When a client requests a queue listing for a PPR queue, <STRONG>lprsrv</STRONG> will return the output of <STRONG>ppop lpq</STRONG> for the short format and <STRONG>ppop list</STRONG> for the long format. The <STRONG>ppop lpq</STRONG> output is designed to look similiar to the output of BSD <STRONG>lpq</STRONG>.
+
+<P>
+If the <STRONG>-A</STRONG> switch is used, <STRONG>lprsrv</STRONG> will pass the switch and its argument on to <STRONG>ppop</STRONG>. The argument is an integer which indicates an age in seconds. Arrested
+jobs older than the specified age will not be shown in queue listings.
+
+<P>
+When a client requests a queue listing for an LPR/LPD queue, <STRONG>lprsrv</STRONG>
+simply executes <STRONG>lpq</STRONG> and returns the output.
+
+<P>
+When a client requests a queue listing for a System V <STRONG>lp</STRONG> queue, <STRONG>lprsrv</STRONG>
+runs <STRONG>lpstat</STRONG>. Some <STRONG>lpq</STRONG> options are not supported for <STRONG>lp</STRONG> queues.
+
+<P>
+<HR>
+<H2><A NAME="Access_Control">Access Control</A></H2>
+<P>
+Access to queues through <STRONG>lprsrv</STRONG> is controled by the file <EM>/etc/ppr/lprsrv.conf</EM>. The only documentation currently available is in <EM>/etc/ppr/lprsrv.conf.sample</EM>.
+
+<P>
+If you use an unmodified <EM>lprsrv.conf.sample</EM> for <EM>lprsrv.conf</EM>, then tranditional BSD-style access control will be in effect. Under this
+style of access control, any computer listed in <EM>/etc/hosts.equiv</EM> or <EM>/etc/hosts.lpd</EM>
+will be allowed to submit jobs.
+
+<P>
+<HR>
+<H2><A NAME="Access_Control_Testing">Access Control Testing</A></H2>
+<P>
+The program <STRONG>lprsrv-test</STRONG> can be used to test the rules in <EM>lprsrv.conf</EM>.
+
+<P>
+You can use it to find out what sort of access certain users on a certain
+host will have. When you run it the first parameter should be a fully
+qualified hostname. The second and subsequent parameters should be
+usernames.
+
+<P>
+Since several sections of <EM>lprsrv.conf</EM> may be combined to determine the access settings for a certain host, it can
+be difficult to determine exactly what access a particular host has.  <STRONG>lprsrv-test</STRONG> solves this by printing a merged record in <EM>lprsrv.conf</EM> format which shows the final settings which apply to the host you named on
+the command line.
+
+<P>
+For each remote user you name on the command line, <STRONG>lprsrv-test</STRONG> will print the name of the local user which will be used to execute spooler
+commands on the remote user's behalf. The local user used may be different
+for each spooler.
+
+<P>
+<HR>
+<H2><A NAME="Other_Options">Other Options</A></H2>
+<DL>
+<DT><STRONG><A NAME="item__A">-A seconds</A></STRONG><DD>
+<DT><STRONG><A NAME="item__arrest_interest_interval">--arrest-interest-interval seconds</A></STRONG><DD>
+<P>
+Whenever <STRONG>lprsrv</STRONG> lists a PPR queue, the argument to either of these switches is passed to
+the <STRONG>ppop</STRONG> command as an argument for its <STRONG>-A</STRONG> switch.
+
+</DL>
+<P>
+<HR>
+<H2><A NAME="Support_for_DEC_RFC_1179_Extensi">Support for DEC RFC-1179 Extensions</A></H2>
+<P>
+The version of <STRONG>lpr</STRONG> supplied with DEC OSF/1 has many more options than the BSD version. Using
+these extra options results in extra lines in the queue file which <STRONG>lpr</STRONG> sends to <STRONG>lprsrv</STRONG>. These extensions are supported by
+<STRONG>lprsrv</STRONG> whenever possible.
+
+<P>
+<HR>
+<H2><A NAME="Support_for_Solaris_RFC_1179_Ext">Support for Solaris RFC-1179 Extensions</A></H2>
+<P>
+The print spooler in Solaris 2.6 (SunOS 5.6) is derived from the System V
+LP spooler. When it sends jobs using the RFC-1179 protocol it include extra
+control file lines which represent System V <STRONG>lp</STRONG> options. These extensions are supported by <STRONG>lprsrv</STRONG> whenever possible.
+
+<P>
+<HR>
+<H2><A NAME="Using_Switchsets_with_B_lprsrv_">Using Switchsets with &lt;STRONG&gt;lprsrv&lt;/STRONG&gt;</A></H2>
+<P>
+The <STRONG>lprsrv</STRONG> configuration file does not provided any way for setting options for
+individual queues. It is suggested that you use the <STRONG>ppad switchset</STRONG>,
+<STRONG>ppad group switchset</STRONG> and <STRONG>ppad alias switchset</STRONG> commands do do this. See the <STRONG>ppad switchset</STRONG> description for examples.
+
+<P>
+Be aware that <STRONG>lprsrv</STRONG> will sometimes override switchset options. It will always override an <STRONG>-m</STRONG> option (which shouldn't be in a switchset anyway). It will also override
+duplex, paper source, and other options if conflicting instructions are
+conveyed by means of Solaris or DEC extensions to the RFC-1179 protocol.
+
+<P>
+<HR>
+<H1><A NAME="SEE_ALSO">SEE ALSO</A></H1>
+<P>
+See <EM>UPRINT(1)</EM>.
+
+<P>
+<HR>
+<H1><A NAME="HISTORY">HISTORY</A></H1>
+<P>
+PPR was written at Trinity College during 1993--2000.
+
+<P>
+<HR>
+<H1><A NAME="AUTHORS">AUTHORS</A></H1>
+<P>
+David Chappell, Trinity College Computing Center, Hartford, Connecticut.
+
+</BODY>
+
+</HTML>

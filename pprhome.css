@@ -1,0 +1,70 @@
+/* pprhome.css */
+
+BODY {
+	background: white;
+	color: black; }
+
+/* PPR Logo */
+H1 IMG {
+	float: right;
+	}
+H1 BR {
+	clear: right;
+	}
+
+H1,H2,H3 {
+	font-family: "Comic Sans MS", serif;
+	margin: 1.5ex 0ex 0.25ex 0ex;
+	}
+H1 { font-size: 48pt; }
+H2 { font-size: 18pt; }
+H3 { font-size: 12pt; }
+H2.banner {
+	background-color: #f0f0f0;
+	color: black;
+        border-color: black;
+        border-style: solid;
+        border-width: thin;
+	margin: 2ex 0ex 0.5ex 0ex;
+	padding: 1ex;
+	}
+
+/* logos at bottom of page */
+A IMG {
+	border: none;
+	}
+
+TABLE.finelines,TABLE.finelines TH,TABLE.finelines TD {
+        border-color: black;
+        border-style: solid;
+        border-width: thin;
+	}
+
+DIV.faqentry {
+        border-color: black;
+        border-style: solid;
+        border-width: thin;
+	}
+DIV.faqentry P {
+	margin: 1ex;
+	}
+DIV.faqquestion {
+	background-color: #ffffe0; /* light yellow */
+	color: black;
+        border-color: black;
+        border-style: solid;
+        border-width: thin;
+	margin: 1ex;
+	padding: 1ex;
+	}
+DIV.faqanswer {
+	background-color: #f0f0f0;
+	color: black;
+        border-color: black;
+        border-style: solid;
+        border-width: thin;
+	margin: 1ex;
+	padding: 1ex;
+	}
+
+/* end of file */

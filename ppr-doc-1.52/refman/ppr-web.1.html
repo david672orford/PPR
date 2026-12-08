@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>B&lt;ppr-web&gt; - Open PPR's Web-based Control Panel</title>
+<link rev="made" href="mailto:chappell@mouse.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<ul>
+
+		<li><a href="#control_panel">Control Panel</a></li>
+		<li><a href="#queue_display">Queue Display</a></li>
+		<li><a href="#job_submission">Job Submission</a></li>
+		<li><a href="#desktop_icons">Desktop Icons</a></li>
+	</ul>
+
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p><strong>ppr-web</strong> - Open PPR's Web-based Control Panel</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-web</strong> [<strong>-d</strong> <em>destname</em>] [<em>filename</em>] ... ]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This command attempts to open the PPR web interface in a web browser.  If
+it is running under X-Windows and Mozilla is available, that is what will be
+used since it is the browser which best displays the PPR web interface.  It
+X-Windows is not available, Links will be used in text mode.</p>
+<p>
+</p>
+<h2><a name="control_panel">Control Panel</a></h2>
+<p>If no arguments are supplied, then the PPR control panel will be opened.</p>
+<p>
+</p>
+<h2><a name="queue_display">Queue Display</a></h2>
+<p>To skip the PPR control panel and open a queue display window, use <strong>-d</strong>
+<em>destname</em>.  For example:</p>
+<pre>
+        $ ppr-web -d myprn</pre>
+<p>
+</p>
+<h2><a name="job_submission">Job Submission</a></h2>
+<p>If <strong>-d</strong> <em>queuenname</em> is used and additional arguments follow, then they
+are understood to be the names of files to be printed on the indicated
+printer.  There will be no GUI manifestation of this operation, though a
+print dialog is planned for the future.</p>
+<p>
+</p>
+<h2><a name="desktop_icons">Desktop Icons</a></h2>
+<p>If this command is used as the action command of a KDE icon, you will be
+able to double click on it to open a queue window or drop files onto it to
+print them.  To create such an icon, click on the queue's icon in the
+Control Panel and choose the <strong>Client Configuration</strong> item.  You will be able
+to choose to create an KDE icon.  You can save the icon on your desktop (or
+anywhere else for that matter).</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

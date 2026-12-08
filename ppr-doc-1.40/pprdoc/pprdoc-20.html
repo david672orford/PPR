@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Configuration File Formats</TITLE>
+ <LINK HREF="pprdoc-21.html" REL=next>
+ <LINK HREF="pprdoc-19.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc20" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-21.html">Next</A>
+<A HREF="pprdoc-19.html">Previous</A>
+<A HREF="pprdoc.html#toc20">Contents</A>
+<HR>
+<H2><A NAME="s20">20. Configuration File Formats</A></H2>
+
+<P>This section describes the format of certain configuration files.  Other
+configuration files are documented in man pages or in comments within the
+files themselves.
+<P>
+<H2><A NAME="printer-config"></A> <A NAME="ss20.1">20.1 Format of a Printer Configuration File</A>
+</H2>
+
+<P>Each file in the directory <CODE>/usr/ppr/conf/printers</CODE> represents one
+printer.  It is permissible to create and edit these files manually, however
+the command <B>ppad</B> has been provided to do this automatically.
+<P>A new printer configuration file is created by the <B>ppad interface</B> command.
+The new configuration file is created by turning the arguments of the <B>ppad
+interface</B> command into a <SF>Interface:</SF> and an <SF>Address:</SF> line and
+appending the file <CODE>/etc/ppr/newprn.conf</CODE>.  The <CODE>newprn.conf</CODE> file
+is created by the <B>ppad new alerts</B> command.
+<P>Any lines begining with ``;'' or ``#'' are comments.  Blank lines are
+ignored.  All other lines should begin with a keyword which is followed by one
+or more values.  Only the <SF>Bin:</SF> and <SF>PPDOpt:</SF> lines should occur more
+than once.  If any other line occurs multiple times, all but the last instance
+are ignored.
+<P>Any line that begins with an unrecognized keyword is ignored.  This is so that
+you can add lines of your own which will be understood and acted on by other
+programs.  The program <B>ppr2samba</B> works on this principle.
+<P>
+<DL>
+<P>
+<DT><B><SF>Comment:</SF> <I>string</I></B><DD><P>This line contains a comment which describes the printer. The comment is
+displayed when the <B>ppad show</B> command is used to display the printer
+configuration.  This line is optional.
+<P>
+<DT><B><SF>Interface:</SF> <I>interface_path</I></B><DD><P>This line is required.  It gives the name of the program which the spooler
+should invoke in order to make contact with the printer.  If the path does not
+begin with a slash, then it refers to a subdirectory of the
+<CODE>/usr/ppr/interfaces</CODE> directory.  Common values for this line are
+``atalk'', ``tcpip'', and ``serial''.
+<P>
+<DT><B><SF>Address:</SF> <I>address_string</I></B><DD><P>The address string is passed to the interface program as its second parameter.
+The proper format for this string depends on the interface.  Reasonable values
+for use with the interfaces named in the above paragraph are ``Mac Laser
+Printer: LaserWriter@MYZONE'', ``smith.prn.myorg.org:9100'', and
+``/dev/ttys05''.  If the address contains leading or trailing spaces it should
+be enclosed in double quotes.  Technically, this line is not required, but the
+default address is the name of the printer which is unlikely to be useful.
+<P>
+<DT><B><SF>Options:</SF> <I>string</I></B><DD><P>This line is optional.  The value <I>string</I> is passed to the
+interface as its third parameter.
+<P>
+<DT><B><SF>PPDFile:</SF> <I>filename</I></B><DD><P>This line specifies the path and name of an Adobe Post Script Printer
+Description file which describes the printer.  If the name does not begin with
+a slash, it referes to a file in the directory <CODE>/usr/ppr/PPDFiles</CODE>.
+This line may not be required but it really ought to be present.
+<P>
+<DT><B><SF>Alert:</SF> <I>interval method address</I></B><DD><P>This line is optional.  If it is present, then messages will be sent to the
+designated person when faults occur on the printer.
+<P>The integer <I>interval</I> indicates how often these messages will be sent.
+For instance, if the value is 5, then a message will be sent for every 5th
+fault.
+<P>The <I>method</I> parameter indicates the method by which the message should be
+sent.  Currently, this parameter is ignored.  Set it to ``mail''.
+<P>The <I>address</I> indicates the person to whom the message should be sent.
+Since <SF>mail</SF> is currently the only supported method, this should be a email
+address.
+<P>
+<DT><B><SF>FlagPages:</SF> <I>integer integer</I></B><DD><P>This line is optional.  The first integer refers to banner pages, the second
+to trailer pages.  Four different values are allowed.  They are <SF>0</SF> for
+``never'', <SF>1</SF> for ``preferably not'', <SF>2</SF> for ``preferably yes'', and
+<SF>3</SF> for ``always''.
+<P>
+<DT><B><SF>Feedback:</SF> <I>boolean</I></B><DD><P>This line is optional.  It indicates whether or not the connexion to the
+printer allows it to send messages back to the spooler.  There is a list of
+default values for all the interfaces supplied with PPR compiled into
+<B>pprdrv</B>.  (This list is defined in <CODE>include/interfaces.h</CODE>.)  If this
+line is not present and the interface is not in the list, it is assumed to be
+<B>false</B>.  Any instances of this line which occur before the <SF>Interface:</SF>
+line are ignored.
+<P>
+<DT><B><SF>JobBreak:</SF> <I>integer</I></B><DD><P>This line is optional.  The integer is the code number of a job break method.
+This line is only necessary if a job break method other than the default for
+the interface is desired.  Default job break numbers for the interfaces which
+come with PPR are defined in the source file <CODE>include/interfaces.h</CODE>.
+The meaning of the values in <CODE>interfaces.h</CODE> can be understood by reading
+the <B>ppad jobbreak</B> section of the ppad(8) man page.  Any instances of this
+line which occur before the <SF>Interface:</SF> line are ignored.
+<P>
+<DT><B><SF>Codes:</SF> <I>integer</I></B><DD><P>This line is optional.  It indicates the range of character codes which the
+interface can transmit to the printer.  The acceptable values are 1 for Clean7Bit,
+2 for Clean8Bit, 3 for Binary and 4 for Binary if TBCP is used.
+<P>
+<DT><B><SF>GrayOK:</SF> <I>boolean</I></B><DD><P>This line is optional.  The default value is <SF>true</SF>.  If this parameter is
+set to <SF>false</SF>, the printer will refuse to print any job which does not have
+``<SF>color</SF>'' in a <SF>%%Requirements:</SF> line in its header.  A <SF>GrayOK:</SF>
+line can be used to prevent black-and-white or grayscale jobs from begin
+printed on an expensive colour printer.
+<P>
+<DT><B><SF>Charge:</SF> <I>money</I> [it/money/]</B><DD><P>This line is optional.  If this line is present, then the printer becomes a
+protected printer.  Each parameter <I>money</I> should be a positive number with
+two decimal places.  If both are ``0.00'', then the printer is protected, but
+no actual charges are mode to the user's account.  The first number is the
+amount that should be charged for each sheet of paper printed on both sides.
+The second is the amount that should be charged for each sheet printed on only
+one side.  If the second number is missing it is assumed to be the same as the
+first.
+<P>
+<DT><B><SF>OutputOrder:</SF> <I>direction</I></B><DD><P>This line is optional.  If it is absent, it is assumed that direction is
+<SF>Normal</SF>.  If direction is set to <SF>Reverse</SF>, the spooler will cause the
+pages to be printed in reverse order, if possible.  The value of this line
+can be set with the command <B>ppad outputorder printer Normal</B>, <B>ppad
+outputorder printer Reverse</B>, or <B>ppad outputorder printer ppd</B>.  The
+command <B>ppad outputorder printer ppd</B> deletes any <SF>OutputOrder:</SF>
+line which may exist.
+<P>
+<DT><B><SF>Bin:</SF> <I>binname</I></B><DD><P>The <I>binname</I> parameter is the bin name as it appears in a <SF>*InputSlot</SF>
+line of the PPD file.  Common values are ``Upper'', ``Lower'', and
+``Cassette''.  If automatic bin selection and media handling are desired, there
+should be one <SF>Bin:</SF> line for each installed bin.  Removing all the <SF>Bin:</SF>
+lines disables automatic bin selection and media handling.
+<P>
+<DT><B><SF>DefFiltOpts:</SF> <I>options</I></B><DD><P>This line is optional.  If present, it contains input filter options in the
+form of name-value pairs.  (If the user employs one or more <B>-o</B> switchs
+when submitting a job with <B>ppr</B>, then the argument of each <B>-o</B> switch
+is appended to this list.  Thus, <B>-o</B> switches can be used to override
+settings in this list.)  This line is automatically updated whenever the
+<B>ppad ppd</B> command is used to select a new PPD file or the <B>ppad ppdopts</B>
+command is used to change the PPD options.  An update may be forced at any time
+with the <B>ppad deffiltopts</B> command.
+<P>
+<DT><B><SF>Switchset:</SF> <I>switch_description</I></B><DD><P>This line is optional.  If present, it contains a compressed description of
+the switch settings which were saved with the <B>ppad switchset</B> command.
+<P>
+<DT><B><SF>PassThru:</SF> <I>type_list</I></B><DD><P>This line is optional.  If present, it contains a space separated list
+of file types which should be passed directly through to the printer.
+<P>
+<DT><B><SF>PagesLimit:</SF> <I>integer</I></B><DD><P>This line is optional.  If present it indicates the maximum number of pages
+this printer is allowed to print in a single job.  Jobs with more pages
+than the number indicated are rejected.  If the job was submitted to a group,
+it may be printed on another member of the group.  If no printer will print it,
+then it is arrested.
+<P>This line may be edited with the <B>ppad pageslimit</B> command.
+<P>
+<DT><B><SF>PageCountQuery:</SF> <I>integer</I></B><DD><P>This line can be used to enable pair of queries which fetch the printers
+lifetime page count before and after the printing of the job (exclusive
+of banner and trailer pages).
+<P>The information obtained through these queries can be logged.  See Section
+<A HREF="pprdoc-8.html#printlog">Printer Use Logging</A>.
+<P>If this line is absent or the <I>integer</I> is 0, then this feature is disabled.
+<P>If the value is 1, then then the PostScript code
+``statusdict /pagecount get exec =='' is used to get the page count.  No
+attempt is made to make sure that the print engine has come to a stop and the
+printer has updated the count before making the query.  On some printers this
+does not cause a problem because the page count is updated imediately.  On
+others it may be solved by using the <B>pjl</B> or <B>signal/pjl</B> jobbreak
+method which causes PPR to wait until all of the pages have hit the
+output bin before considering the job complete.
+<P>In the future, additional values for this parameter may be defined.  These
+additional values will use different techniques to obtain the page count.
+<P>
+<DT><B><SF>Commentator:</SF> <I>number name address options</I></B><DD><P>A printer configuration file may have zero or more of these lines.  Their
+purpose is explained in Appendix 
+<A HREF="pprdoc-16.html#commentators">Commentators</A>.
+<P>
+<DT><B><SF>PPDOpt:</SF> <I>option value</I> (<I>description</I>)</B><DD><P>A printer configuration file may have zero or more of these lines.  Each line
+describes the setting of the options listed in the PPD file.  These settings
+generally describe optional equipment which may be installed in or attatched to
+the printer such as additional paper trays or duplex attachements.  The
+<I>option</I> is the option name from the PPD file, without the translation
+string (the part which may follow a slash).  The <I>value</I> is one of the
+possible option values listed  in the PPD file, again without the translation
+string.  The description is formed by combining the translation strings for the
+option and the value.  (Option settings and the related terminology are
+explained in Adobe's PostScript Printer Description File Format
+Specification.)  These lines can be generated automatically with the <B>ppad
+ppdopts</B> command.
+<P>
+<DT><B><B>ppr2samba:</B> <I>include</I> <I>prototype</I></B><DD><P>Used by <B>ppr2samba</B>.  See the man page ppr2samba(8).
+<P>
+<DT><B><B>ppr2samba-drivername:</B> <I>name</I></B><DD><P>Used by <B>ppr2samba</B>.  See the man page ppr2samba(8).
+<P>
+<DT><B><B>ms-driver-name:</B> <I>name</I></B><DD><P>Formerly used by <B>ppr2samba</B>.  See the man page ppr2samba(8).
+<P>
+</DL>
+<P>
+<H2><A NAME="group-config"></A> <A NAME="ss20.2">20.2 Format of a Group Configuration File</A>
+</H2>
+
+<P>Each file in the <CODE>/etc/ppr/groups</CODE> directory represents a group.  It
+is permissible to create and edit these files manually, however it is generally
+more convient to use the command <B>ppad</B> to do it automatically.  The
+<SF>Printer:</SF> line is the only one which should appear more than once.  If any
+other line occurs more than once, all but the last instance are ignored.  Lines
+with ``;'' or ``#'' in the first column are comments.  The remaining lines are
+of two types:
+<P>
+<DL>
+<P>
+<DT><B><SF>Comment:</SF> <I>string</I></B><DD><P>This line contains a comment describing the group. This comment is displayed by
+the <B>ppad group show</B> command.  This line is optional.
+<P>
+<DT><B><SF>Printer:</SF> <I>name</I></B><DD><P>The <I>name</I> is the name a printer that should be a member of the group.
+There should be one line for each group member.
+<P>
+<DT><B><SF>Rotate:</SF> <I>boolean</I></B><DD><P>This value indicates if the spooler should attempt to distribute the load
+evenly among the printers.  If it is <SF>False</SF>, the spooler will always take
+the first idle printer in the group.  If it is <SF>True</SF>, the spooler will
+attempt to use each printer in turn.  The default is <SF>True</SF>.
+<P>
+<DT><B><SF>DefFiltOpts:</SF> <I>options</I></B><DD><P>This line is optional.  If present, it contains some name-value pairs to be
+prepended to any the user supplies with <B>ppr</B>'s <B>-o</B> switch. This line
+will be automatically updated by <B>ppad</B> whenever a group member is added or
+deleted.
+<P>
+<DT><B><SF>Switchset:</SF> <I>switch_description</I></B><DD><P>If this line is present, it contains a compress representation if the switches
+saved with the <B>ppad group switchset</B> command.
+<P>
+<DT><B><SF>PassThru:</SF> <I>type_list</I></B><DD><P>This line is optional.  If present, it contains a space separated list
+of file types which should be passed directly through to the printer.
+<P>
+<DT><B><SF>ms-driver-name:</SF> <I>name</I></B><DD><P>Used by ppr2samba.  See the man page ppr2samba(8).
+<P>
+<DT><B><SF>ppr2samba:</SF> <I>include</I> <I>prototype</I></B><DD><P>Used by ppr2samba.  See the man page ppr2samba(8).
+<P>
+</DL>
+<P>
+<HR>
+<A HREF="pprdoc-21.html">Next</A>
+<A HREF="pprdoc-19.html">Previous</A>
+<A HREF="pprdoc.html#toc20">Contents</A>
+</BODY>
+</HTML>

@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ppr-ttf2ps - Convert a TrueType font to PostScript format</title>
+<link rev="made" href="mailto:chappell@tantor.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p>ppr-ttf2ps - Convert a TrueType font to PostScript format</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-ttf2ps</strong> [<strong>--type3</strong>] [<strong>--type42</strong>] <em>filename</em></p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This is a demonstration program for PPR libttf library.  As such it will not
+ordinarily be required when using PPR.  It takes as input a TrueType font
+file in the format used on Microsoft Windows and Unix systems and converts
+it to one of two PostScript formats.</p>
+<dl>
+<dt><strong><a name="item_%2d%2dtype42"><strong>--type42</strong></a></strong><br />
+</dt>
+<dd>
+Generate a PostScript type 42 font file.  This keep the font data in
+TrueType format.  Such a font file will work only on PostScript printers
+with internal TrueType rasterizers.  This is the default.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dtype3"><strong>--type3</strong></a></strong><br />
+</dt>
+<dd>
+Convert the outlines to PostScript code and generate a type 3 font.  This
+conversion throws away all of the hinting, so the type quality will be a
+little crude.  However it should work on any PostScript printer.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

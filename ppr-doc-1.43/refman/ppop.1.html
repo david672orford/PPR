@@ -1,0 +1,642 @@
+<HTML>
+<HEAD>
+<TITLE>ppop - PPR operator's utility</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.cc.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<A NAME="__index__"></A>
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#name">NAME</A></LI>
+	<LI><A HREF="#synopsis">SYNOPSIS</A></LI>
+	<LI><A HREF="#description">DESCRIPTION</A></LI>
+	<UL>
+
+		<LI><A HREF="#informative switches">Informative Switches</A></LI>
+		<LI><A HREF="#other switches">Other Switches</A></LI>
+		<LI><A HREF="#destination commands">Destination Commands</A></LI>
+		<LI><A HREF="#job commands">Job Commands</A></LI>
+		<LI><A HREF="#printer commands">Printer Commands</A></LI>
+		<LI><A HREF="#media commands">Media Commands</A></LI>
+	</UL>
+
+	<LI><A HREF="#diagnostics">DIAGNOSTICS</A></LI>
+	<LI><A HREF="#see also">SEE ALSO</A></LI>
+	<LI><A HREF="#history">HISTORY</A></LI>
+	<LI><A HREF="#author">AUTHOR</A></LI>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="name">NAME</A></H1>
+<P>ppop - PPR operator's utility</P>
+<P>
+<HR>
+<H1><A NAME="synopsis">SYNOPSIS</A></H1>
+<P><STRONG>ppop</STRONG> [<EM>switches</EM>] [<EM>subcommand ... </EM>] [<EM>arguments</EM>]</P>
+<P>
+<HR>
+<H1><A NAME="description">DESCRIPTION</A></H1>
+<P>If the ppop command is invoked without sub-command arguments it will enter
+interactive mode.  In interactive mode it reads commands from stdin and
+executes them.</P>
+<P>
+<H2><A NAME="informative switches">Informative Switches</A></H2>
+<P>The <STRONG>--version</STRONG> switch prints the PPR version number.</P>
+<P>The <STRONG>--help</STRONG> switch prints abbreviated instructions for use.  It will suggest that
+the user type ``ppop help'' for further instructions.</P>
+<P>
+<H2><A NAME="other switches">Other Switches</A></H2>
+<P>There are other switches which may be used when invoking <STRONG>ppop</STRONG>, either
+with a subcommand on the command line or without one (for interactive mode).</P>
+<P>The <STRONG>-X</STRONG> or <STRONG>--proxy-for</STRONG> switch can be used to submit a proxy-for
+identification string.  Such a string is used when dealing with jobs which a
+Unix user has submited as proxy for other users.  This may be when a a network
+print server accepts jobs from remote clients.</P>
+<P>If an <STRONG>-X</STRONG> switch was used when submitting the job and a subsequent
+<STRONG>ppop</STRONG> command includes an <STRONG>-X</STRONG> switch, the proxy-for strings must match.
+If they do not, permission to perform the operation will be denied.  A network
+print server such as Samba can use this to make sure a remote user can delete
+only the jobs he submitted.</P>
+<P>The <STRONG>ppop</STRONG> command has some limited support for wildcards in principal
+strings.  For principal strings in the form ``<EM>username</EM>@<EM>hostname</EM>'', the
+<EM>username</EM>, the <EM>hostname</EM>, or both may be replaced with ``*'' which will
+match any user name or any host name.  For example,
+``<CODE>ppop -X 'smith@*' cancel myprn</CODE>'' will cancel all proxy jobs queued for
+``myprn'' which were submitted on behalf of the user ``smith'' from any
+host.  The command ``<CODE>ppop -X '*@*' cancel myprn</CODE>'' will cancel proxy jobs
+submitted on the behalf of any user from any host, but it will not
+delete any non-proxy jobs, nor will it delete proxy jobs with principal
+strings that do not contain an ``@''.  These wildcards are employed by
+<STRONG>lprsrv</STRONG>.  Careful reading of the above rules will reveal that a remote
+<STRONG>lprm</STRONG> can generally only be used to remove jobs submitted with a remote
+<STRONG>lpr</STRONG>.</P>
+<P>The <STRONG>-M</STRONG> switch should be used when another program will be parsing ppop's
+output.  The <STRONG>-M</STRONG> switch simplifies the output format as follows:  Banner
+lines which give column names are suppressed.  In interactive mode, the <STRONG>ppop</STRONG>
+banner is changed to a terse one, the prompt is suppressed, and after each
+command is executed a line in the form ``<CODE>*DONE\t%d\n</CODE>'' is printed where <CODE>%d</CODE>
+is the return code of the command.  For some subcommand which output text
+in columns, columns which would ordinarily be separated by a varying number of
+spaces may be separated by lone tabs.</P>
+<P>The <STRONG>--su</STRONG> switch can be used by an operator to cause <STRONG>ppop</STRONG> to behave as
+though it had been invoked by another user.  For example,
+<CODE>ppop --su smith cancel chipmunk</CODE> will cancel all jobs belonging to user
+``smith'' which are queued for ``chipmunk''.  Note that `becoming' another user
+in this manner is quite different than serving as a proxy for another user.
+A user maintains its own identity while serving as a proxy.</P>
+<P>The <STRONG>-A</STRONG> can cause arrested jobs to be ommited from queue listings on the
+theory that they are unimportant.  It takes an integer as its argument.
+This integer is an interval in seconds.  Jobs which were arrested more than
+<EM>integer</EM> seconds ago are ommited from queue listings.</P>
+<P>Most operations performed by the ppop command require PPR operator privileges.
+Only those operations which do not alter the spooler state (such as listing
+the queue) or only affect a user's own jobs may be performed by
+non-privileged users.  This command defines a privileged user as the
+user ``ppr'', a user with a UID of 0 (root), a user who is listed in
+the file ``<EM>/etc/ppr/acl/ppop.allow</EM>'', or (for compatibility with
+previous versions of PPR) a user who is a member of the group ``ppop''.</P>
+<P>
+<H2><A NAME="destination commands">Destination Commands</A></H2>
+<DL>
+<DT><STRONG><A NAME="item_ppop_destination_%7Bdestination%2C_all%7D_%3Ditem_"><STRONG>ppop destination</STRONG> {<EM>destination</EM>, <STRONG>all</STRONG>}
+=item <STRONG>ppop dest</STRONG> {<EM>destination</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+displays information about the indicated Idestination&gt;
+(printer or group).  This information includes whether it is a printer or a
+group, whether it is currently accepting jobs, and whether it is
+``protected''.  If you specify ``all'' instead of a destination name, you will
+be shown the aforementioned information for all destinations.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_destination%2Dcomment_%7Bdestination%2C_all%7"><STRONG>ppop destination-comment</STRONG> {<EM>destination</EM>, <STRONG>all</STRONG>}
+=item <STRONG>ppop ldest</STRONG> {<EM>destination</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+This command is identical to the <STRONG>ppop destination</STRONG> command, except that
+this command also displays the comment which is attached to each printer or
+group.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_destination%2Dcomment%2Daddress_%7Bdestinatio"><STRONG>ppop destination-comment-address</STRONG> {<EM>destination</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+This command is identical to the <STRONG>ppop destination-comment</STRONG> command, except
+that this command also displays the interface program name and the interface
+address.  (Both are displayed in a single field with a space separating them.)
+<P></P>
+<DT><STRONG><A NAME="item_ppop_accept_destination"><STRONG>ppop accept</STRONG> <EM>destination</EM></A></STRONG><BR>
+<DD>
+Instruct the indicated destination to begin accepting new print jobs.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_reject_destination"><STRONG>ppop reject</STRONG> <EM>destination</EM></A></STRONG><BR>
+<DD>
+Instructs the indicated destination to reject new print jobs.  Any jobs a
+user attempts to submit will be discarded and the user will be notified.
+Notice that setting a printer destination to ``reject'' does not prevent it
+from printing jobs for any group of which it happens to be a member, nor
+does setting a group to reject prevent its members from printing jobs
+explicitly sent to them or for other groups of which they happen to be
+members, nor
+does setting a printer or group to reject stop it from printing those
+jobs which have already been accepted.
+<P></P></DL>
+<P>
+<H2><A NAME="job commands">Job Commands</A></H2>
+<DL>
+<DT><STRONG><A NAME="item_ppop_list_%7Bdestination%2Dname%2C_all%7D"><STRONG>ppop list</STRONG> {<EM>destination-name</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+Display a somewhat detailed list of those jobs queued for the indicated
+destination or for all destinations.  If a single job name is specified,
+information is displayed for only that job.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_short_%7Bdestination%2Dname%2C_all%7D"><STRONG>ppop short</STRONG> {<EM>destination-name</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+Display a terser queue listing than that displayed by <STRONG>ppop list</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_details_%7Bdestination%2Dname%2C_job%2Did%2C_"><STRONG>ppop details</STRONG> {<EM>destination-name</EM>, <EM>job-id</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+Display an extremely verbose queue listing.  This command is used for
+debugging PPR and for the World Wide Web interface.
+<P>The output format of this command is likely to change in the future.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppop_lpq_destination%2Dname_%5Bjob%23_%2E%2E%2E%5D"><STRONG>ppop lpq</STRONG> <EM>destination-name</EM> [<EM>job#</EM> ...] [<EM>username</EM> ...]</A></STRONG><BR>
+<DD>
+Display a queue listing in a format similar to Berkeley's <STRONG>lpq</STRONG>.  If there
+are no jobs in the queue, ``no entries'' is displayed.  If there are jobs in
+the queue, the status of the printer indicated by <EM>destination-name</EM> or
+each member of <EM>destination-name</EM> if it is a group is displayed.  Then,
+a line is emmited describing each job queued for the destination.
+<P>Additional parameters are interpreted as BSD style job numbers and as user
+names.  If such additional parameters appear, only jobs which match one or
+more of them will be displayed.  A job number will match any job for which
+it equals the numberic portion of the PPR job-id.  The way <EM>username</EM>
+matching is done depends on whether the job is a proxy job.  If <STRONG>ppr</STRONG>'s
+<STRONG>-X</STRONG> switch was used when submitting it, the <EM>username</EM> must match the
+portion of the jobs principal id before the first ``@''.  If it is not a proxy
+job, the <EM>username</EM> must match the user identity as established by <STRONG>ppr</STRONG>'s
+<STRONG>-f</STRONG> switch and the PostScript ``%%For:'' comment.</P>
+<P>The <STRONG>ppop lpq</STRONG> command is designed primarily for use with Samba and
+<STRONG>lprsrv</STRONG>.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppop_progress_job%2Did"><STRONG>ppop progress</STRONG> <EM>job-id</EM></A></STRONG><BR>
+<DD>
+This command is new and experimental.  It reports the amount of an indicated
+job which has been printed.  The output is terse because it is intended for
+use by GUI front ends.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_qquery_%7Bdestination%2Dname%2C_job_id%2C_all"><STRONG>ppop qquery</STRONG> {<EM>destination-name</EM>, <EM>job_id</EM>, <STRONG>all</STRONG>} <EM>field1 ... fieldN</EM></A></STRONG><BR>
+<DD>
+This command is new and experimental.  It is designed for use by programs
+such as GUI front ends which might wish to invoke ppop in order to get
+information about print queues.
+<P>The first parameter is name name of the queue to be listed, the name of a
+job to be listed or ``all''.</P>
+<P>The output is a table.  The columns of the table are separated by tabs.  The
+second and subsequent parameters are the names of columns desired in the
+output.  These are the valid column names:</P>
+<DL>
+<DT><STRONG><A NAME="item_destname">destname</A></STRONG><BR>
+<DD>
+This is the name of the printer or group to which the job was submitted.
+If the destination node is this node, it is ommited.
+<P></P>
+<DT><STRONG><A NAME="item_jobname">jobname</A></STRONG><BR>
+<DD>
+The PPR job id.  If the subid is zero it is ommited.  If the destination
+node is this node, it is ommited.  If the home node is this node it is
+ommited.  (In the current version of PPR, the last two conditions will
+always be true.)  A typical jobname will be ``chipmunk-2001''.
+<P></P>
+<DT><STRONG><A NAME="item_fulljobname">fulljobname</A></STRONG><BR>
+<DD>
+The PPR job id in long form.  A typical fulljobname will be
+``mouse:chipmunk-2001.0(mouse)''.
+<P></P>
+<DT><STRONG><A NAME="item_lpqfilename">lpqfilename</A></STRONG><BR>
+<DD>
+For jobs received through <STRONG>lprsrv</STRONG>, the name of the origional input file, if known.
+If it is unknown, this field will contain the same string as the <STRONG>title</STRONG>
+field.  This is the information that the <STRONG>ppop lpq</STRONG> command displays in the
+``Files'' column.
+<P></P>
+<DT><STRONG><A NAME="item_for">for</A></STRONG><BR>
+<DD>
+The DSC ``%%For:'' line data.  This is the submitter identification as it
+appears in normal queue listings.
+<P></P>
+<DT><STRONG><A NAME="item_title">title</A></STRONG><BR>
+<DD>
+The DSC ``%%Title:'' line data.
+<P></P>
+<DT><STRONG><A NAME="item_status">status</A></STRONG><BR>
+<DD>
+A string describing the job status.  Typical values are ``printing'', ``waiting
+for printer'', and ``arrested''.
+<P></P>
+<DT><STRONG><A NAME="item_explain">explain</A></STRONG><BR>
+<DD>
+A string which gives furthur information about the job status.  If the job
+status is ``waiting for media'' then this field will contain a space delimited
+list of the required media.  If this job status is ``arrested'', this field
+may contain the reason.  If the job status is ``printing'', the explain field
+will contain ``on <EM>printer</EM>''.  There may be other possible values.  This
+field should be displayed near the ``status'' field.
+<P></P>
+<DT><STRONG><A NAME="item_copies">copies</A></STRONG><BR>
+<DD>
+The number of copies desired.  If the number of copies was not specified
+then this field will contain ``1?''.  The reflects the fact that the number of
+copies is probably 1 but there may be PostScript code which selects a
+different number of copies.
+<P></P>
+<DT><STRONG><A NAME="item_copiescollate">copiescollate</A></STRONG><BR>
+<DD>
+Either ``true'' or ``false'' to indicate whether multiple copies should be collated.
+<P></P>
+<DT><STRONG><A NAME="item_pagefactor">pagefactor</A></STRONG><BR>
+<DD>
+The number of page descriptions per sheet.  For duplex mode this will be 2.
+For 4-Up this will be 4.  For 4-Up and duplex it will be 8.
+<P></P>
+<DT><STRONG><A NAME="item_routing">routing</A></STRONG><BR>
+<DD>
+The DSC routing string.  If there is not ``%%Routing:'' line in the PostScript
+file, this field will be blank.
+<P></P>
+<DT><STRONG><A NAME="item_creator">creator</A></STRONG><BR>
+<DD>
+The DSC creator string.  If there is not ``%%Creator:'' line in the PostScript
+file, this field will be blank.
+<P></P>
+<DT><STRONG><A NAME="item_nupn">nupn</A></STRONG><BR>
+<DD>
+The number if page descriptions which will be printed on each side of the sheet.
+<P></P>
+<DT><STRONG><A NAME="item_nupborders">nupborders</A></STRONG><BR>
+<DD>
+Either ``true'' or ``false'' to indicate whether borders will be printed
+around virtual pages when printing in N-Up mode.
+<P></P>
+<DT><STRONG><A NAME="item_sigsheets">sigsheets</A></STRONG><BR>
+<DD>
+The number of sheets per signiture when printing in signiture mode, 0 if not
+printing in signiture mode.
+<P></P>
+<DT><STRONG><A NAME="item_sigpart">sigpart</A></STRONG><BR>
+<DD>
+The part of each signiture which should be printed.  The values are
+``Fronts'', ``Backs'', and ``Both''.  This is specified at the time a job is
+submitted by using <STRONG>ppr</STRONG>'s <STRONG>-s</STRONG> switch.
+<P></P>
+<DT><STRONG><A NAME="item_pageorder">pageorder</A></STRONG><BR>
+<DD>
+The DSC ``%%PageOrder:'' value.  The possible values are ``Ascend'', ``Descend'',
+and ``Special''.
+<P></P>
+<DT><STRONG><A NAME="item_proofmode">proofmode</A></STRONG><BR>
+<DD>
+The DSC ``%%ProofMode:'' argument.  The values are ``NotifyMe'', ``Substitute'', and
+``TrustMe''.  If no ``%%ProofMode:'' line appears in the PostScript file and
+<STRONG>ppr</STRONG>'s <STRONG>-P</STRONG> switch is not used then the value will be ``Substitute''.
+<P></P>
+<DT><STRONG><A NAME="item_priority">priority</A></STRONG><BR>
+<DD>
+The current priority of the job.  This is a number between 0 and 39
+inclusive with lower numbers indicating higher priority.  A queued job's
+priority number will drop periodically.
+<P></P>
+<DT><STRONG><A NAME="item_opriority">opriority</A></STRONG><BR>
+<DD>
+The job's priority at the time it was submitted.  This is a number between 0
+and 39 inclusive with lower number indicating higher priority.  The default
+priority is 20, but other values may be specified with <STRONG>ppr</STRONG>'s <STRONG>-q</STRONG>
+switch.
+<P></P>
+<DT><STRONG><A NAME="item_banner">banner</A></STRONG><BR>
+<DD>
+The submitter's stated preference as to banner pages.  The possible values
+are ``Yes'', ``No'', and ``Unspecified''.
+<P></P>
+<DT><STRONG><A NAME="item_trailer">trailer</A></STRONG><BR>
+<DD>
+The submitter's stated preference as to trailer pages.  The possible values
+are ``Yes'', ``No'', and ``Unspecified''.
+<P></P>
+<DT><STRONG><A NAME="item_inputbytes">inputbytes</A></STRONG><BR>
+<DD>
+The number of bytes in the input file if it was not PostScript.  If the
+input file was PostScript, this value will be 0.
+<P></P>
+<DT><STRONG><A NAME="item_postscriptbytes">postscriptbytes</A></STRONG><BR>
+<DD>
+The number of bytes in the input file if it was PostScript, or the number of
+bytes in the PostScript filter output if it was not.
+<P></P>
+<DT><STRONG><A NAME="item_prolog">prolog</A></STRONG><BR>
+<DD>
+Either ``true'' or ``false'' to indicate whether a DSC prolog section exists.
+<P></P>
+<DT><STRONG><A NAME="item_docsetup">docsetup</A></STRONG><BR>
+<DD>
+Either ``true'' or ``false'' to indicate whether a DSC document setup section
+exists.
+<P></P>
+<DT><STRONG><A NAME="item_script">script</A></STRONG><BR>
+<DD>
+Either ``true'' or ``false'' to indicate whether DSC comments delineate at least
+one page description.
+<P></P>
+<DT><STRONG><A NAME="item_orientation">orientation</A></STRONG><BR>
+<DD>
+The orientation of the document, if known.  The values are ``Portrait'',
+``LandScape'', and ``Unknown''.
+<P></P>
+<DT><STRONG><A NAME="item_draft%2Dnotice">draft-notice</A></STRONG><BR>
+<DD>
+The `draft' notice.  This is a message such as ``Draft'' or ``Confidential''
+which is overlaid diagonally on the page.
+<P></P>
+<DT><STRONG><A NAME="item_username">username</A></STRONG><BR>
+<DD>
+The name of the unix user who invoked <STRONG>ppr</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_userid">userid</A></STRONG><BR>
+<DD>
+The numberic unix id of the user who invoked <STRONG>ppr</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_proxy%2Dfor">proxy-for</A></STRONG><BR>
+<DD>
+The proxy for string.  When a user has submitted a job on behalf of another
+user, generally on a remote machine, this field will often contain a string
+identifying the user for whom the job was submitted.  (This is the value
+passed to the <STRONG>ppr</STRONG> <STRONG>-X</STRONG> or <STRONG>--proxy-for</STRONG> switch.
+<P></P>
+<DT><STRONG><A NAME="item_longsubtime">longsubtime</A></STRONG><BR>
+<DD>
+The time the job was submitted.
+<P></P>
+<DT><STRONG><A NAME="item_subtime">subtime</A></STRONG><BR>
+<DD>
+The time the job was submitted in the abreviated format used by <STRONG>ppop
+list</STRONG>.  For times less than 24 hours in the past, the hours and minutes are
+shown.  For jobs older than that, the day, month, and year are shown.
+<P></P>
+<DT><STRONG><A NAME="item_pages">pages</A></STRONG><BR>
+<DD>
+The number of page descriptions in the document.  (This should not be
+confused with the number of printed sides or the number of sheets of paper
+that will be used.  The value in this field does not take into account the
+number of copies to be printed, duplex, or N-Up.)
+<P></P>
+<DT><STRONG><A NAME="item_totalpages">totalpages</A></STRONG><BR>
+<DD>
+The number of page descriptions in the document multiplied by the number of
+pages.  (This field and the two that follow are provided for convenience.
+It is possible to derive their values from other fields.)
+<P></P>
+<DT><STRONG><A NAME="item_totalsides">totalsides</A></STRONG><BR>
+<DD>
+The number of printed sides in all copies of this document.  (That is, totalpages
+divided by the N-Up factor and rounded up to the next whole number.)
+<P></P>
+<DT><STRONG><A NAME="item_totalsheets">totalsheets</A></STRONG><BR>
+<DD>
+The number of sheets of paper which will be used to print this job.  (That
+is, totalpages divided by the N-Up factor and furthur divided by two for
+duplex mode, the whole being rounded up to the next whole number.)
+<P></P>
+<DT><STRONG><A NAME="item_filters">filters</A></STRONG><BR>
+<DD>
+A space-separated list of the filters that were run on the input file in order
+to produce PostScript.
+<P></P>
+<DT><STRONG><A NAME="item_commentary">commentary</A></STRONG><BR>
+<DD>
+This is a bitmap expressed as a binary number.  It indicates which categories
+of commentary messages should be sent to the user while this job is being
+printed.  See <STRONG>ppr --commenatary</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_commentator">commentator</A></STRONG><BR>
+<DD>
+This is the name of the commentator program which will be used.
+See <STRONG>ppr --commentator</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_commentator%2Daddress">commentator-address</A></STRONG><BR>
+<DD>
+This is the address which will be passed to the commentator program.
+See <STRONG>ppr --commentator-address</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_commentator%2Doptions">commentator-options</A></STRONG><BR>
+<DD>
+This is the space-separated list of options which will be passed to the
+commentator program.  See <STRONG>ppr --commentator-options</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_responder">responder</A></STRONG><BR>
+<DD>
+This is the name of the responder program which will be used to tell the user
+what happens to this job.  See <STRONG>ppr --responder</STRONG>,
+<P></P>
+<DT><STRONG><A NAME="item_responder%2Daddress">responder-address</A></STRONG><BR>
+<DD>
+This is the address which will be passed to the responder program.  See
+<STRONG>ppr --responder-address</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_responder%2Doptions">responder-options</A></STRONG><BR>
+<DD>
+This is the space-separated list of options which will be passed to the
+responder program.  See <STRONG>ppr --responder-options</STRONG>.
+<P></P></DL>
+<DT><STRONG><A NAME="item_ppop_move_%7Bjob%2Did%2C_destination%2Dname%7D_new"><STRONG>ppop move</STRONG> {<EM>job-id</EM>, <EM>destination-name</EM>} <EM>new_destination-name</EM></A></STRONG><BR>
+<DD>
+Move the indicated job or all jobs queued for the destination named in the
+first parameter to the destination indicated by the second parameter.  An
+ordinary user may move any job that belongs to him but may not move all jobs
+queued for a destionation.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_hold_job%2Did_%2E%2E%2E"><STRONG>ppop hold</STRONG> <EM>job-id</EM> ...</A></STRONG><BR>
+<DD>
+Place the indicated job in the ``held'' state.  If you hold a job which is
+currently being printed then printing will be stopt.  Prior to version 1.30
+it was not possible to hold a job that was being printed.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_release_job%2Did_%2E%2E%2E"><STRONG>ppop release</STRONG> <EM>job-id</EM> ...</A></STRONG><BR>
+<DD>
+Change the state of the indicated job from ``held'' or ``arrested'' to a state
+which allows it to print.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_cancel_%7Bjob%2Did%2C_destination%2Dname%2C_a"><STRONG>ppop cancel</STRONG> {<EM>job-id</EM>, <EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+This commadn cancels the indicated jobs or all jobs owned by the user
+who runs <STRONG>ppop</STRONG> which are queued for the indicated destination or
+destinations.  An exception is that an operator may use the <STRONG>--su</STRONG> switch
+to cancel all jobs queued by another user on the indicated destination or
+destinations.
+<P>It is permissible to cancel a job
+which is currently printing.  Note that canceling all jobs queued for a
+group will not cancel jobs queued specifically for the individual printers
+which are members of that group.  (Prior to version 1.30, <STRONG>ppop cancel</STRONG>
+<EM>destination-name</EM> performed the action that is now performed by <STRONG>ppop
+purge</STRONG> <EM>destination-name</EM>.)</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppop_scancel_%7Bjob%2Did%2C_destination%2Dname%2C_"><STRONG>ppop scancel</STRONG> {<EM>job-id</EM>, <EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+Just like <STRONG>ppop cancel</STRONG> except it does not notify the owners of
+the canceled jobs
+<P></P>
+<DT><STRONG><A NAME="item_ppop_purge_%7Bdestination%2Dname%2C_all%7D_%2E%2E%"><STRONG>ppop purge</STRONG> {<EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+This command may be used by an operator to delete all jobs from the
+indicated queues or from all queues if the special destination name ``all'' is
+used.  Note that canceling all jobs queued for a group will not cancel jobs
+queued specifically for the individual printers which are members of that
+group.  (Prior to version 1.30, this function was performed by <STRONG>ppop
+cancel</STRONG> <EM>destination-name</EM>.)
+<P></P>
+<DT><STRONG><A NAME="item_ppop_spurge_%7Bdestination%2Dname%2C_all%7D_%2E%2E"><STRONG>ppop spurge</STRONG> {<EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+Just like <STRONG>ppop purge</STRONG> except it does not notify the owners of the
+canceled jobs.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_cancel%2Dactive_%7Bdestination%2Dname%2C_all%"><STRONG>ppop cancel-active</STRONG> {<EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+Cancel any jobs queued for the indicated destination or destinations that are
+printing.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_cancel%2Dmy%2Dactive_%7Bdestination%2Dname%2C"><STRONG>ppop cancel-my-active</STRONG> {<EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+Cancel any jobs queued for the indicated destination or destinations that
+are printing and are owned by the invoking user.  If a principal identification
+string is specified with the <STRONG>-X</STRONG> or <STRONG>--proxy-for</STRONG> switch, it must match the
+job too.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_clean_%7Bdestination%2Dname%2C_all%7D_%2E%2E%"><STRONG>ppop clean</STRONG> {<EM>destination-name</EM>, all} ...</A></STRONG><BR>
+<DD>
+This cammand may be used by an operator to delete all arrested jobs in the
+indicated queue or queues.  The special queue name ``all'' may be used to
+delete all arrested jobs from all queues.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_rush_job_name_%2E%2E%2E"><STRONG>ppop rush</STRONG> <EM>job_name</EM> ...</A></STRONG><BR>
+<DD>
+Move the indicated job or jobs to the head of the queue.  This command will
+not interrupt any currently printing job, is simply moves the indicated jobs
+to the head of their queues so that they will be started as soon as
+the printer or one of the group's member printers becomes idle.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_log_job_name"><STRONG>ppop log</STRONG> <EM>job_name</EM></A></STRONG><BR>
+<DD>
+Display the log of the indicated job.  This log will include DSC comment
+warnings if the ``<STRONG>-w log</STRONG>'' switch was used when <STRONG>ppr</STRONG> was invoked and it will
+include any messages received from the printer while the jobs was being
+printed.  If a banner or trailer page is printed, the contents of the log
+are printed on it and the log is deleted.  The log is deleted when a job is
+removed from the queue.  Also, if a job is arrested because the printer is
+incapable of printing it, the log will contain messages indicating the
+precise reason.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_modify_job_name_name%3Dvalue"><STRONG>ppop modify</STRONG> <EM>job_name</EM> <EM>name</EM>=<EM>value</EM></A></STRONG><BR>
+<DD>
+This is a new command which can be used to modify existing jobs.  Because
+it is not yet finished, there is no documentation for it yet.
+<P></P></DL>
+<P>
+<H2><A NAME="printer commands">Printer Commands</A></H2>
+<DL>
+<DT><STRONG><A NAME="item_ppop_status_%7Bdestination%2Dname%2C_all%7D"><STRONG>ppop status</STRONG> {<EM>destination-name</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+Display the status of the indicated printer, or, if <EM>destination-name</EM> is a
+group, all printers in the indicated group, or, if ``<STRONG>all</STRONG>'' is used, all
+printers known to PPR.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_message_printer"><STRONG>ppop message</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+This command is new and experimental.  It is designed for use by
+programs which might wish to read the last error message received from
+a printer.  This command will eventually be documented in an appendix of
+<EM>PPR, a PostScript Print Spooler</EM>.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_start_printer_%2E%2E%2E"><STRONG>ppop start</STRONG> <EM>printer</EM> ...</A></STRONG><BR>
+<DD>
+Start a printer or printers which were previously stopt, are in an error
+state, or in the otherwise engaged state.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_stop_printer_%2E%2E%2E"><STRONG>ppop stop</STRONG> <EM>printer</EM> ...</A></STRONG><BR>
+<DD>
+Stop the indicated printer or printers as soon as the current job (if any)
+is done printing.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_wstop_printer"><STRONG>ppop wstop</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Stop the indicated printer as soon as the current job (if any) is done
+printing.  Does not return until the printer is stopped.  Good for use in
+shell scripts when the next operation (such as changing the mounted media)
+can not be done until the printer has stopt.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_halt_printer_%2E%2E%2E"><STRONG>ppop halt</STRONG> <EM>printer</EM> ...</A></STRONG><BR>
+<DD>
+Stop the indicated printer or printers immediately, aborting printing of any
+jobs currently being printed.  A job whose printing is aborted is returned
+to the queue and will start again from the begining as soon as a printer
+becomes available.  This means that if the job was submitted to a group and another
+member of the group is idle, one of the idle printers will immediately begin
+printing it.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_alerts_printer"><STRONG>ppop alerts</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Display the most recent alert messages concerning the indicated printer.
+By ``recent'' we mean that this log is cleared and started over when an
+alert is posted and the previous alert was posted more than one hour before.
+In such a case, the previous alert presumably was the result of another
+problem.
+<P></P></DL>
+<P>
+<H2><A NAME="media commands">Media Commands</A></H2>
+<DL>
+<DT><STRONG><A NAME="item_ppop_media_%7Bdestination%2Dname%2C_all%7D"><STRONG>ppop media</STRONG> {<EM>destination-name</EM>, <STRONG>all</STRONG>}</A></STRONG><BR>
+<DD>
+Display the name of the media mounted on each input bin of the indicated
+printer, or, if <EM>destination-name</EM> is a group, each member of the
+indicated group, or, if ``all'' is used, all printers on the system.
+<P></P>
+<DT><STRONG><A NAME="item_ppop_mount_printer_bin_medium"><STRONG>ppop mount</STRONG> <EM>printer</EM> <EM>bin</EM> <EM>medium</EM></A></STRONG><BR>
+<DD>
+Mount the indicated <EM>medium</EM> on the indicated <EM>bin</EM> of the indicated 
+<EM>printer</EM>.  All of the parameters are case sensitive.
+<P>In general, a job which requires a specific type of medium will not be
+printed until that medium is mounted on one or more bins.</P>
+<P>The first exception to this rule occurs when a printer has no bins in its
+bin list.  In this case, it will print any job immediately without regard
+to the job's media requirments.</P>
+<P>The second exception is the bin name ``AutoSelect'' which has a special
+status.  Regardless of what medium is mounted on it, all jobs will be printed
+immediately even if the proper medium is not explicitly mounted.  Pages which
+require a media which is not among those explicitly mounted will be directed
+to the AutoSelect bin.</P>
+<P>In order to dismount a medium without mounting another, leave off the
+<EM>medium</EM> parameter.  This is a reasonable thing to do if the bin will be
+left empty.</P>
+<P></P></DL>
+<P>
+<HR>
+<H1><A NAME="diagnostics">DIAGNOSTICS</A></H1>
+<P>Exit codes for <CODE>ppop(1)</CODE> are defined in the source file
+<EM>include/util_exits.h</EM>.</P>
+<P>
+<HR>
+<H1><A NAME="see also">SEE ALSO</A></H1>
+<P><EM>ppr(1)</EM>, <EM>pprd(8)</EM>, <EM>ppad(8)</EM>
+``PPR, a PostScript Print Spooler'', ``Installing and Using PPR''.</P>
+<P>
+<HR>
+<H1><A NAME="history">HISTORY</A></H1>
+<P>PPR was written at Trinity College during 1993--2000.
+It was first released to the public on 26 April 1995.</P>
+<P>
+<HR>
+<H1><A NAME="author">AUTHOR</A></H1>
+<P>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</P>
+
+</BODY>
+
+</HTML>

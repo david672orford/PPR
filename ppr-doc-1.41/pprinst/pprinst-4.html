@@ -1,0 +1,264 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>Installing and Using PPR: Submitting Jobs to PPR</TITLE>
+ <LINK HREF="pprinst-5.html" REL=next>
+ <LINK HREF="pprinst-3.html" REL=previous>
+ <LINK HREF="pprinst.html#toc4" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprinst-5.html">Next</A>
+<A HREF="pprinst-3.html">Previous</A>
+<A HREF="pprinst.html#toc4">Contents</A>
+<HR>
+<H2><A NAME="job-submit"></A> <A NAME="s4">4. Submitting Jobs to PPR</A></H2>
+
+<P>All jobs enter PPR's queue through the program <B>ppr</B>. The LANMAN/X
+print processor script invokes <B>ppr</B> as do the Macintosh print server,
+<B>papsrv</B>, Samba and the LPR/LPD compatible server <B>lprsrv</B>.
+<P>Unix users invoke <B>ppr</B> (the program, not the spooler system)
+directly. To make this easier, <CODE>/usr/bin/ppr</CODE> is a symbolic link to
+<CODE>/usr/ppr/bin/ppr</CODE>.  For a complete description of <B>ppr</B>'s
+options, see the ppr(1) man page.  A description of some of the more
+important ones follows.
+<P>
+<H2><A NAME="ss4.1">4.1 Simple Examples</A>
+</H2>
+
+<P>When invoking <B>ppr</B>, the <B>-d</B> switch may be used to specify the
+destination, that is, a printer or group of printers.  For example:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppr -d myprn report1.ps
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If <B>ppr</B> is invoked without specifying the name of a file to print,
+it reads the file from stdin.  For example, we can print a document using PPR
+on a remote system using this command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ cat report1.ps | rsh cberry 'ppr -d hisprn'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The first thing <B>ppr</B> does is analyze the input file to determine
+whether it is PostScript or not, and if not, what it is.  If it is not
+PostScript, <B>ppr</B> will attempt to convert it to PostScript before it
+is placed in the queue.  For example, ASCII text files can be printed:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ls -l /usr/bin | ppr -d myprn
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H2><A NAME="ss4.2">4.2 Choosing Options</A>
+</H2>
+
+<P>When submitting a job, you may want to specify additional options.  These
+options can do things such as select multiple copies, invoke printer features
+such as duplex, or select paper trays.
+<P>When submitting the job from the Unix shell, you just add the options to the
+<B>ppr</B> command line.  When the job arrives through a network server such
+as Samba, <B>papsrv</B>, or <B>lprsrv</B> it is more difficult to select options.
+<P>The easiest thing to do in this latter case is to set a switchset.  A switchset
+is a set of options associated with a queue.  This feature is described later in
+this section.  The switchset method has the advantage that a switchset established
+in this way applied
+to all jobs no matter how they arrive.  This consistency can prevent confusion.
+<P>With some network servers there are additional ways to specify options which apply only
+to jobs submitted through it.  These methods will be described later in this section.
+<P>
+<H3>Duplex Options</H3>
+
+<P>The available duplexing options are many and somewhat confusing.  Let us
+start with a simple one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppr -d myprn -F '*Duplex DuplexNoTumble' mydoc.ps
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This instructs PPR to extract the code from the <SF>*Duplex DuplexNoTumble</SF>
+line in the PPD file and insert it in the document setup section of
+<CODE>mydoc.ps</CODE>.  Code inserted in this way will override pre-existing
+duplex code in most cases.
+<P>Suppose though that you wish to allow users to continue to select the duplex
+mode, perhaps by using the Macintosh driver LaserWriter 8 with an appropriate
+PPD file, but you wish to make duplex printing the default.  On some printers
+you can use the front panel to select duplex, but PPR wouldn't know you had
+done this, it would believe the printer was operating in simplex mode, thus
+its printer accounting sheet counts would be thrown off.  Therefore, it would
+be better to invoke <B>ppr</B> like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppr -d myprn -R duplex:duplex mydoc.ps
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The option <B>-R duplex:duplex</B> instructs PPR to take note of comments
+within the PostScript which indicate which duplex mode is being invoked.
+The second occurence of the word ``duplex'', after the colon, means to invoke
+ordinary duplex mode if no such comments are found.
+<P>
+<H3>Multiple Copy Options</H3>
+
+<P>PPR is capable of printing multiple copies of a job. It is also capable of
+printing collated copies.  The number of copies may be selected when <B>ppr</B> is
+invoked:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppr -d myprn -n 3 mydoc.ps
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This prints 3 copies of the file <CODE>mydoc.ps</CODE>.  By default, PPR prints
+uncollated copies, that is, 3 copies of page 1, 3 copies of page 2, etc.  In
+contrast, when printing collated copies, it prints 1 copy of page one, 1
+copy of page 2, on to the end of the document and then repeats until it has
+printed the required number of copies.  We can print collated copies with
+this command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppr -d myprn -n 3 -n collate mydoc.ps
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>When there is no charge for printing pages on a particular printer, if you do not
+use an <B>-n</B> switch, PPR does not attempt to influence the number of copies to be
+printed.  This means that if the document contains code to invoke multiple copy
+features of the printer, PPR may not be able to correctly determine the number of
+pages printed.  Thus, the number of sheets quoted on the banner page and in the
+print log could be wrong.  This changes if you have specified an amount of money to
+be charged for each page which is printed on the printer that is being used.  If
+you have specified an amount, even $0.00, then the number of copies is
+forced to 1 if you do not specify it.
+<P>You may wish to allow the number of copies desired to be specified in
+the document.  If you invoke <B>ppr</B> with the <B>-R copies</B> option, PPR will
+read any <SF>%%Requirement:</SF> comments which specify the number of
+copies or collating mode and obey them.  You might use this command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppr -d myprn -n 1 -n collate -R copies mydoc.ps
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This command tells PPR to read the copies count in <CODE>mydoc.ps</CODE>, collate the
+copies even if <CODE>mydoc.ps</CODE> does not request it, and to print 1 copy unless
+<CODE>mydoc.ps</CODE> contains a comment which specifies a different number of copies.
+However, if there is no charge for printing on this printer and the <B>-n 1</B>
+switch were absent and <CODE>mydoc.ps</CODE> contained the PostScript code but not the
+comments for multiple copies it would achieve multiple copies on the sly.
+<P>
+<H3><A NAME="switchsets"></A> Using Option Switchsets</H3>
+
+<P>It is sometimes desirable to choose a set of options to be applied to all jobs
+entering a certain queue.
+<P>To set these options, use the <B>ppad switchset</B> command for a printer
+queue and the <B>ppad group switchset</B> command for a group queue.
+<P>For example, imagine that we have
+a printer called ``mcec_1''.  We want to create two queues for it called
+``mcec_sim'' and ``mcec_dup''.  We want ``mcec_sim'' to print in simplex
+mode by default and ``mcec_dup'' to print in duplex mode by default.  First
+we create the groups ``mcec_sim'' and ``mcec dup'' each of which contains
+the lone member ``mcec_1'':
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group add mcec_sim mcec_1
+# ppad group add mcec_dup mcec_1
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Now, jobs sent to either group will go to the same printer, but we will give
+each group a different set of options:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad group switchset mcec_sim -R duplex:simplex
+# ppad group switchset mcec_dup -R duplex:duplex
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Now, when a job is submitted to ``mcec_sim'' or ``mcec_dup'', the
+the option <B>-R duplex:simplex</B> or <B>-R duplex:duplex</B> to be inserted.
+<P>A switchset may be deleted by setting it to nothing.  This command deletes
+the switchset for the printer ``chipmunk'':
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad switchset chipmunk
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H3><A NAME="optsformac"></A> Options for Jobs from Macintoshs</H3>
+
+<P>If we are printing from a Macintosh, the job will enter the print server
+through <B>papsrv</B>.  If we wanted to make duplex printing the default,
+we could place the <B>-R duplex:duplex</B> option in the <CODE>papsrv.conf</CODE>.
+We could make an entry such as this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[My Printer]
+PPRname=myprn
+PPRparms=-R duplex:duplex
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>In like manner, if we wanted to make tumble duplexing the default, we could
+create an entry like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[My Printer]
+PPRname=myprn
+PPRparms=-R duplex:duplextumble
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>However, as noted earlier, it may be better to use a switchset since a switchset
+will apply to all submission methods.
+<P>
+<H3>Options for Jobs Received through Samba</H3>
+
+<P>Since Samba allows the administrator to choose any desired print command
+when creating a queue in <CODE>smb.conf</CODE>, it is possible to give a queue
+a special <B>ppr</B> command which includes the desired options.
+<P>However, this becomes clumsy if one is using <B>ppr2samba</B> to generate
+a <CODE>smb-include.conf</CODE> file to include in <CODE>smb.conf</CODE>, so this method
+is not recomended.  Use a switchset instead.
+<P>
+<H3>Options for Jobs Received through <B>Lprsrv</B></H3>
+
+<P>There is no way to specify <B>ppr</B> command line options in any of the
+<B>lprsrv</B> configuration files, so you must use switchsets to force the
+use of options.
+<P>However, certain options, such as the number of copies, can be selected by the
+client and passed to <B>lprsrv</B> using the RFC 1179 protocol.  Some operating
+systems, such as OSF and SunOS/Solaris extend the protocol to allow for furthur
+options.  When <B>lprsrv</B> receives these options it attempts to convert them
+into appropriate <B>ppr</B> command line options.
+<P>
+<H2><A NAME="ss4.3">4.3 Submitting Jobs Through Uprint</A>
+</H2>
+
+<P>If you have Unix users, they are probably accustomed to submitting jobs
+with <B>lpr</B> or <B>lp</B>.  You may also find that while some of your
+applications allow you to specify the command to be used for printing,
+others insist on using <B>lpr</B> or <B>lp</B>.  In these cases, you might
+want to try PPR's Uprint system.
+<P>Uprint is a set of programs which mimic <B>lp</B>, <B>lpr</B>, <B>lpq</B>,
+and <B>lprm</B>.  You can rename the versions of these
+programs that came with your system
+and replace them with the Uprint substitutes.  When a Uprint substitute
+program is used, if the requested print queue is one that belongs to the
+system spooler, the renamed origional program will be invoked.  If however
+the requested queue is a PPR queue, an appropriate command for <B>ppr</B>
+or <B>ppop</B> will be created and run.
+<P>For instructions for setting up Uprint, see the UPRINT(8) man page.
+<P>
+<HR>
+<A HREF="pprinst-5.html">Next</A>
+<A HREF="pprinst-3.html">Previous</A>
+<A HREF="pprinst.html#toc4">Contents</A>
+</BODY>
+</HTML>

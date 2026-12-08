@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>Installing and Using PPR: Installation</TITLE>
+ <LINK HREF="pprinst-2.html" REL=next>
+
+ <LINK HREF="pprinst.html#toc1" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprinst-2.html">Next</A>
+Previous
+<A HREF="pprinst.html#toc1">Contents</A>
+<HR>
+<H2><A NAME="s1">1. Installation</A></H2>
+
+<H2><A NAME="ss1.1">1.1 Obtaining the PPR Source Code</A>
+</H2>
+
+<P>The PPR source code may be obtained by anonymous FTP from:
+<P><B>ftp://ppr-dist.trincoll.edu/pub/ppr/</B>
+<P>
+<H2><A NAME="ss1.2">1.2 Unpacking, Compiling, and Installing PPR</A>
+</H2>
+
+<P>The PPR source code comes as a tar archive compressed with gzip. To unpack
+it use this command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# gunzip -c ppr-src-1.41.tar.gz | tar xvf -
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This will uncompress and unpack the source code and deposit it in a directory
+called ``<CODE>ppr-1.41</CODE>'' which it will create in the current directory.
+Compiling and installing PPR consists of 4 basic steps:
+<P>
+<OL>
+<LI>Running the <B>Configure</B> script</LI>
+<LI>Running <B>make</B></LI>
+<LI>Running <B>make install</B></LI>
+<LI>Running the <B>fixup</B> script.</LI>
+</OL>
+<P>These steps are described in detail in the file <CODE>INSTALL.txt</CODE> which may
+be found in the top level source code directory.
+<P>
+<H2><A NAME="ss1.3">1.3 Setting a Default Alert Destination</A>
+</H2>
+
+<P>An operator can be informed by email when something goes wrong with a printer.
+For each printer, an operator's email address may be specified as well as an
+option which indicates how long the problem must persist before the operator is
+alerted.  As soon as you have installed the spooler you should set the default
+alert settings which will be applied to new printers.  You do it with a command
+like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad new alerts 5 mail alertreaders@myorg.org
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>After this command has been executed, then the configuration of each printer
+you add will be set so that on every fifth printer fault a notice will be
+mailed to ``<B>alertreaders@myorg.org</B>''.
+<P>
+<H2><A NAME="ss1.4">1.4 Filter Setup</A>
+</H2>
+
+<P>The last thing the <B>fixup</B> script does is run the script
+<CODE>/usr/ppr/fixup/fixup_filters</CODE>.  The <B>setup_filters</B> script
+searches for certain programs which it will be able to use to convert files
+you may want printed to PostScript.  These programs include Troff, TeX,
+DVIPS, the NetPBM utilities, and the Adobe Acrobat Reader.  For those that
+are found in the current path, PPR generates small
+shell scripts in <CODE>/usr/ppr/lib</CODE>.  Later, PPR calls these shell
+scripts to automatically convert input files to PostScript.  If you later
+add or remove programs which PPR uses or could use as filters,
+you should re-run <B>setup_filters</B>.
+<P>
+<HR>
+<A HREF="pprinst-2.html">Next</A>
+Previous
+<A HREF="pprinst.html#toc1">Contents</A>
+</BODY>
+</HTML>

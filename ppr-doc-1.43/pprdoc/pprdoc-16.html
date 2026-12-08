@@ -1,0 +1,340 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Commentators</TITLE>
+ <LINK HREF="pprdoc-17.html" REL=next>
+ <LINK HREF="pprdoc-15.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc16" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-17.html">Next</A>
+<A HREF="pprdoc-15.html">Previous</A>
+<A HREF="pprdoc.html#toc16">Contents</A>
+<HR>
+<H2><A NAME="commentators"></A> <A NAME="s16">16. Commentators</A></H2>
+
+<P>A commentator is a file or external program which is fed information which
+allows it to keep up a running commentary on the activities of PPR as they
+relate to a certain printer.
+<P>A commentator may be activated full-time for a certain printer.  In this case,
+it will send messages whenever a selected event occurs on a specific printer
+queue regardless of whose job is being printed.
+<P>In contrast, a user can ask for commentary at the time he submits a job.  The
+commentary messages will only be sent while that job is printing and no matter
+which printer it is printed on.
+<P>
+<H2><A NAME="ss16.1">16.1 Activating a Full-Time Commentator</A>
+</H2>
+
+<P>A full-time commentator may be activated by editing a printer's configuration
+file and adding a line like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+Commentator: 5 audio yourpc.trincoll.edu:15009 "level=3 voice=male1"
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+Commentator: 15 samba yourpc ""
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>In the first example, whenever something interesting happens (what is
+interesting is defined by the number 5) the program
+<B>/usr/ppr/commentators/audio</B> is invoked.  In the second example, the
+number which descibes what the commentator wants to hear about is different.
+The commentator program is also different:  <CODE>/usr/ppr/commentators/samba</CODE>
+will be invoked.  You may put as many <SF>Commentator:</SF> lines in a printer
+configuration file as you wish.
+<P>In these examples, the first parameter, (5 and 15 in the examples) is a
+bitmask which defines what we find interesting.  You should determine
+this value by adding together the values which stand for the types of
+events you are interested in.  The value 5 is formed by adding 1, for
+printer errors, and 4 for printer stalls.
+<P>Here are the values which should be added together to form the first parameter:
+<P>
+<UL>
+<LI>COM_PRINTER_ERROR 1
+Printer status messages when are prefixed with ``PrinterError: ''.
+</LI>
+<LI>COM_PRINTER_STATUS 2
+Other printer status messages.
+</LI>
+<LI>COM_STALL 4
+Printer is accepting data too slowly.
+</LI>
+<LI>COM_EXIT 8
+The printer driver program (<B>pprdrv</B>) has exited due to some unuasual circumstance.
+</LI>
+<LI>COM_PRINTER_ERROR_UPDATE 16
+May be combined with 1 to report on status updates caused by setting the
+status_update_interval= option for the <B>atalk</B> interface.
+</LI>
+<LI>COM_PRINTER_STATUS_UPDATE 32
+May be combined with 2 to report on status updates caused by
+setting the status_update_interval= option for the <B>atalk</B> interface.
+</LI>
+<LI>COM_EXIT_MUNDANE 128
+May be combined with 8 to indicate that the printer driver program
+(<B>pprdrv</B>) has exited after printing the job or after
+determining that the printer is incapable of printing the job.
+</LI>
+</UL>
+<P>Whenever an even occurs and all of its categories to which it belongs to
+are specified by the number in the first  field of the <SF>Commentator:</SF>
+line, the commentator program specified in the second parameter is invoked.
+If no path is specified, the commentator program is assumed to reside in
+<CODE>/usr/ppr/commentators</CODE>.
+<P>
+<H2><A NAME="ss16.2">16.2 Activating a Commentator for a Specific Job</A>
+</H2>
+
+<P>[This section has not been written yet.]
+<P>
+<P>
+<H2><A NAME="ss16.3">16.3 How Commentator Programs Work</A>
+</H2>
+
+<P>The commentator program is invoked with the following arguments:
+<P>
+<OL>
+<LI>1) The address from the third field of the <SF>Commentator:</SF> line.
+</LI>
+<LI>2) The commentator options (<SF>Commentator:</SF> line field three).
+</LI>
+<LI>3) The name of the printer.
+</LI>
+<LI>4) The category values which matched the category mask
+</LI>
+<LI>5) A text message describing the event, suitable for presenting to the user.
+</LI>
+<LI>6 &amp; 7) An unprocessed or raw form of the information in the text message.  At
+times the raw data fields will contain information which is not preserved in
+the fifth argument.
+</LI>
+<LI>8) PPR's assessment of the serverity of the situation.  This
+assessment takes the form of a number between 1 and 10 with 1 being
+not at all serious and 10 being very serious (something that will
+probably require the attention of the system administrator.)
+</LI>
+</OL>
+<P>Thus, a commentator might be invoked like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/audio yourpc.trincoll.edu:15009 'level=3 voice=male1' yourprn 4
+'stalled for 12 minutes' '12' 'WRITE'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>when the printer has not been accepting data or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/audio yourpc.trincoll.edu:15009 'level=3 voice=male1' yourprn 4 'no
+longer stalled' '-12' 'WRITE'
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>when it begins accepting data again, or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 16 'has printed a job' 'EXIT_PRINTED' ''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>whenever a job is printed, or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 8 'job error' 'EXIT_JOBERR' ''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>if there is something wrong with a job, or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 8 'PostScript error' 'EXIT_JOBERR' ''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>when the specific thing wrong with the job is a PostScript error, or like
+this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 8 'interface program killed' 'EXIT_SIGNAL'
+''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>when somebody kills the interface program, or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 8 'printing halted' 'EXIT_SIGNAL' ''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>when PPR killed the interface program itself, or like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 1 'out of paper' 'Out of Paper' ''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>In this example, the first raw data field contains a message received from the
+printer.  The normal message field contains a standard version of this
+message.  (Believe it or not, printers don't all phrase these messages the
+same.)  The various forms are converted to standardized forms using the
+information in the file <CODE>/etc/ppr/lw_messages.conf</CODE>.
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+commentators/samba yourpc '' yourprn 1 '' 'Fatal error 1001' ''
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Notice that in this last example the field which ought to contain the message
+for the user is blank.  However, first raw data field contains the message
+exactly as it was received from the printer.  Appearenly, PPR did find a
+standard form of this message in its data files.
+<P>Also notice that in the last two examples the second raw data field is blank.
+The second raw data field is currently blank for this type of message but in a
+future version of PPR will contain the translated version of this message from
+the printer's PPD file.  The language will be indicated by the first word of
+the message.
+<P>If the program name in the printer configuration file is ``file'', the event is
+appended to the file which is named in the address field.  When the file is
+opened, the PPR home directory, (usually /usr/ppr) is the current directory.
+You can rely on this or you can begin your file name with a ``/''.  If the
+commentator program name is not ``file'' and does not begin with a ``/'', it is
+understood to be a program in the <CODE>/usr/ppr/commentators</CODE> directory.  If
+you want to use a program in another directory, you must begin its name with a
+``/''.  Commentators should exit as soon as possible because <B>pprdrv</B> will
+wait for up to 60 seconds for all the commentators it has launced to exit.  If
+necessary, commentators should place their work in the background or in a queue
+and then exit.
+<P>
+<H2><A NAME="ss16.4">16.4 The Samba Commentator</A>
+</H2>
+
+<P>This commentator uses Samba's <B>smbclient</B> to send a popup message.  The
+address is the NetBIOS name of the machine to send the message to.  If you think
+<B>smbclient</B> is going to have trouble determining the IP address, you can
+append a hyphen and the IP address.
+<P>
+<H2><A NAME="ss16.5">16.5 The X-Windows Commentator</A>
+</H2>
+
+<P>This commentator uses <B>xmessage</B> or <B>xterm</B> to display a message.  The
+address is an X-Windows display name.  The user ``ppr'' must have permission to
+create windows on the display.  This can be granted with
+<B>xhost</B>
+<BLOCKQUOTE>Part
+of X-Windows.  See xhost(1).</BLOCKQUOTE>
+ or <B>ppr-xgrant</B>
+<BLOCKQUOTE>See the
+ppr-xgrant(1) man page for a description of the <B>ppr-xgrant</B> command.</BLOCKQUOTE>
+.
+<P>
+<H2><A NAME="ss16.6">16.6 The Audio Commentator</A>
+</H2>
+
+<P>This is the most elaborate commentator by far.  It makes spoken
+announcements concerning the printer's condition.  To use the audio commentator
+you must have Perl 5.  You must also install the sound files.  To install the
+sound files, get <CODE>ppr-speach-1.30.tar.gz</CODE> and unpack it in the PPR home
+directory (which is usually <CODE>/usr/ppr</CODE>).  To set up the audio
+commentator you need a commentator line like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+Commentator: 13 audio /dev/xxx level=8
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Or like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+Commentator: 13 audio smith.pc.myorg.org:15009 level=10
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Both these lines This will cause events of certain types (indicated by the
+bitmask 13 or 31) to be reported using the audio commentator.  The commentator
+is also passed the option <SF>level=10</SF> which it uses to furthur filter the
+events which have been selected by the bitmask.  A level of 10 will result in
+the reporting of all events, even the sucessful printing of a job.  Lower
+numbers will exclude mundane events.  Remember, the bitmask is formed by
+summing the desired catagories of messages.  The catagories are:
+<P>
+<DL>
+<DT><B>1</B><DD><P>printer errors, such as paper jams
+<DT><B>2</B><DD><P>printer status messages such as off line
+<DT><B>4</B><DD><P>notices that the printer isn't accepting data
+<DT><B>8</B><DD><P><B>pprdrv</B> exited, returning a code which indicates an abnormal
+condition such as communications error or PostScript error or the job was
+canceled
+<DT><B>16</B><DD><P><B>pprdrv</B> exited but for a rather booring reason, such as ``job was
+printed''
+</DL>
+<P>The address indicates the means of playing the sound file.  The current version
+of the audio commentator provides two ways to do this.  If the address begins
+with ``/'', as in the first example, then the sound is played on the local
+machine.  The code to accomplish this is in the file
+<CODE>/usr/ppr/lib/play_local.pl</CODE>.  This code is presently very redimentry
+and requires a program which will take the name of the file to be played as its
+argument.  As distributed, the program <B>/usr/local/bin/play</B> is used and
+the address is ignored.  Because the address is ignored, the silly address
+``/dev/xxx'' is used in the example above.  Any help with improving this would
+be greatly appreciated.
+<P>In the second example, the audio commentator is passed the address
+``smith.pc.myorg.org:15009''.  This indicates that the sound is to be played on
+the machine ``smith.pc.myorg.org'' and the program which will play the sound is
+listening for requests on TCP/IP port number 15009.  Playing the sound on a
+remote
+machine requires Samba and a MS-Windows 95 computer equiped with <B>Tcl/Tk</B>
+and the script <B>pprpopup.tcl</B> which may be found in the <CODE>misc</CODE> directory
+of
+the PPR source code.  When the audio commentator wants the MS-Windows 95
+computer
+to play a sound file it places the file in a directory which is shared through
+Samba.  The audio commentator then opens a TCP/IP connexion to the remote
+computer.  The script <B>pprpopup.tcl</B> will be listening on that port and will
+receive a request to play the audio file whose location is specified by a UNC
+path
+such as
+``\\mjagger.serve\pprclipr\smith-pc-myorg-org-15009-3001''.
+The <B>pprpopup.tcl</B> script will launch a program to play the file and report
+back when it is done.  The audio commentator will then remove the temporary file
+and exit.  In order for this to work, you must edit your <CODE>smb.conf</CODE> file and
+add a section to share PPR's client spooling directory.  Add the following
+lines:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+[pprclipr]
+  comment = PPR client spooling directory
+  path = /var/spool/ppr/pprclipr
+  printable = no
+  writable = no
+  public = yes
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>You must also obtain <B>Tcl/Tk</B> for MS-Windows
+(<CODE>ftp://ppr-dist.trincoll.edu/pub/ppr/win41p1.exe</CODE>) an install it.  The
+script <B>pprpopup.tcl</B> should be copied from the PPR source directory
+<CODE>misc</CODE> to your MS-Windows machine.  You should then run the script.  The
+script <B>pprpopup.tcl</B> uses the Netscape audio player to play the file.  This
+player is used because many people already have it installed and because the
+version for MS-Windows 95 can handle UNC paths with long filename components.
+The script can be easily modified to work with other audio players.  Information
+about other programs which can be used for this purpose would be greatly
+appreciated.  Whatever method of playing the sound you select, the easiest way
+to test the commentator is to set the bitmask to 31, the options to ``level=10''
+and print a job. You should hear something like, ``The printer emm cee ee cee
+underscore one has just printed a document.''
+<P>
+<HR>
+<A HREF="pprdoc-17.html">Next</A>
+<A HREF="pprdoc-15.html">Previous</A>
+<A HREF="pprdoc.html#toc16">Contents</A>
+</BODY>
+</HTML>

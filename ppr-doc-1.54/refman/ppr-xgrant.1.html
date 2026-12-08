@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ppr-xgrant - Grant PPR spooler access to X display</title>
+<link rev="made" href="mailto:chappell@tantor.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p>ppr-xgrant - Grant PPR spooler access to X display</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-xgrant</strong></p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>The program <strong>ppr-xgrant</strong> resides in <em>/usr/lib/ppr/bin</em>.</p>
+<p>The xwin responder will not work unless the user ``ppr'' has permission to pop
+up windows on your X-Windows display.  You could use the <strong>xhost</strong> command to
+allow all processes on the computer to pop up windows, but on a multi-user
+system it is probably better to run <strong>ppr-xgrant</strong> to copy the magic cookie
+from your <em>.Xauthority</em> file to ppr's <em>.Xauthority</em> file.  That way, an
+unnecessarily broad grant of access is avoided.</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.
+It was first released to the public on 26 April 1995.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

@@ -1,0 +1,856 @@
+<HTML>
+<HEAD>
+<TITLE>ppad - PPR administrator's utility</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.cc.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<A NAME="__index__"></A>
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#name">NAME</A></LI>
+	<LI><A HREF="#synopsis">SYNOPSIS</A></LI>
+	<LI><A HREF="#description">DESCRIPTION</A></LI>
+	<UL>
+
+		<LI><A HREF="#printer management subcommands">Printer Management Subcommands</A></LI>
+		<LI><A HREF="#group management subcommands">Group Management Subcommands</A></LI>
+		<LI><A HREF="#alias management subcommands">Alias Management Subcommands</A></LI>
+		<LI><A HREF="#media database commands">Media Database Commands</A></LI>
+		<LI><A HREF="#error notice commands">Error Notice Commands</A></LI>
+	</UL>
+
+	<LI><A HREF="#diagnostics">DIAGNOSTICS</A></LI>
+	<LI><A HREF="#see also">SEE ALSO</A></LI>
+	<LI><A HREF="#history">HISTORY</A></LI>
+	<LI><A HREF="#author">AUTHOR</A></LI>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="name">NAME</A></H1>
+<P>ppad - PPR administrator's utility</P>
+<P>
+<HR>
+<H1><A NAME="synopsis">SYNOPSIS</A></H1>
+<P><STRONG>ppad</STRONG> [<STRONG>--help</STRONG>] [<STRONG>--version</STRONG>] [<STRONG>-M</STRONG>] [<STRONG>-d</STRONG> <EM>debuglevel</EM>] [<EM>subcommand</EM>] [<EM>parameters</EM> ...]</P>
+<P>
+<HR>
+<H1><A NAME="description">DESCRIPTION</A></H1>
+<P><STRONG>Ppad</STRONG> is the utility used to manage PPR, that is, to create and delete
+printers and groups, to set their parameters, and to define known types of
+media.</P>
+<P>The <STRONG>--version</STRONG> switch prints the PPR version number.</P>
+<P>The <STRONG>--help</STRONG> switch prints abreviated instructions for use and direction for
+obtaining additional help.</P>
+<P>The <STRONG>-d</STRONG> option can be used to turn on messages which describe what <STRONG>ppad</STRONG>
+is doing.  The default level is 0.  Using <STRONG>-d 1</STRONG> will cause <STRONG>ppad</STRONG> to tell
+what printer and group configuration files it is examining and editing.
+Higher levels display more information.  A level 2 and above <STRONG>ppad</STRONG> will
+display information about what it learns from PPD files and
+<EM>/usr/share/ppr/lib/mfmodes.conf</EM>.  At level 3 and above it will display every mode
+line in <EM>mfmodes.conf</EM> and every line read from or written to the
+printer or group configuration file.  Level 6 and above shows most of the
+lines in every PPD file that is read.</P>
+<P>Most operations performed by this command require PPR administrator
+privileges.  Only those operations which make no changes to the spooler
+configuration may be performed by non-privileged users.  This command
+defines a privileged user as the user ``ppr'', a user with a UID of 0 (root),
+a user listed in the file ``<EM>/etc/ppr/acl/ppad.allow</EM>'', or (for compatibility
+with previous versions of PPR) a user who is a member of the group ``ppad''.</P>
+<P><STRONG>Ppad</STRONG> has a number of subcommands.  Each subcommand has zero or more
+parameters.  The subcommands are described below.</P>
+<P>If the <STRONG>ppad</STRONG> command is invoked without sub-command arguments it will enter
+interactive mode.  In interactive mode it reads commands from stdin and
+executes them.</P>
+<P>If the <STRONG>-M</STRONG> switch is used, <STRONG>ppad</STRONG> will adopt a terser style of output, more
+suitable to parsing by other programs.</P>
+<P>
+<H2><A NAME="printer management subcommands">Printer Management Subcommands</A></H2>
+<DL>
+<DT><STRONG><A NAME="item_ppad_show_printer"><STRONG>ppad show</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Displays the configuration of the indicated printer.  The option selections
+described by the output of this command may be changed using the commands
+described below.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_comment_printer_comment"><STRONG>ppad comment</STRONG> <EM>printer comment</EM></A></STRONG><BR>
+<DD>
+Sets the comment field of the indicated printer.  Highly recommended!  This
+comment field is often displayed in user interfaces which allow the user
+to choose a printer.  You should set this field to something that will help
+the user to identify the printer.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_location_printer_location"><STRONG>ppad location</STRONG> <EM>printer location</EM></A></STRONG><BR>
+<DD>
+This command can be used to attach a location description to the printer
+queue.  This information could be useful to field service personel who want
+to visit the printer.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_department_printer_department"><STRONG>ppad department</STRONG> <EM>printer department</EM></A></STRONG><BR>
+<DD>
+This command can be used to indicate the department of your organization
+which uses the printer.  This information is for the edification of human
+operators and field service personel.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_contact_printer_contact"><STRONG>ppad contact</STRONG> <EM>printer contact</EM></A></STRONG><BR>
+<DD>
+This command provides a way to specify the name and telephone number of a
+person that a human operator may want to contact when he notices a problem
+with the printer.  This should be a person who works near the printer.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_interface_printer_interface_address"><STRONG>ppad interface</STRONG> <EM>printer interface address</EM></A></STRONG><BR>
+<DD>
+specifies the means by which PPR will send the jobs to the printer and the
+physical address of the printer.  If the print queue <EM>printer</EM> does not
+already exist, it is created.  The <EM>interface</EM> is the name of a program in
+<EM>/usr/lib/ppr/interfaces</EM> which can open a connection to the printer, perhaps
+over the network or over a serial cable.  The <EM>address</EM> is a parameter
+which is passed to the interface program.  The precise meaning and format of
+the <EM>address</EM> parameter depend on the interface program selected.  It might
+be the device name of a serial port, or the AppleTalk name of the printer.
+<P>The interfaces supplied with the current distribution are
+<STRONG>simple</STRONG>,
+<STRONG>serial</STRONG>,
+<STRONG>parallel</STRONG>,
+<STRONG>dummy</STRONG>,
+<STRONG>atalk</STRONG>,
+<STRONG>tcpip</STRONG>,
+<STRONG>lpr</STRONG>,
+<STRONG>clispool</STRONG>,
+<STRONG>smb</STRONG>,
+<STRONG>gssimple</STRONG>,
+<STRONG>gsserial</STRONG>,
+<STRONG>gsparallel</STRONG>,
+<STRONG>gsatalk</STRONG>.
+<STRONG>gstcpip</STRONG>,
+<STRONG>gslpr</STRONG>,
+and <STRONG>gssmb</STRONG>.</P>
+<P>These interfaces are described in the <STRONG>ppad-interfaces(8)</STRONG> manpage.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_options_printer_options"><STRONG>ppad options</STRONG> <EM>printer</EM> <EM>options</EM></A></STRONG><BR>
+<DD>
+sets the options string which will be passed to the interface program.  Most
+interface programs ignore this parameter.  The options string is a sequence of
+space separated <EM>name</EM>=<EM>value</EM> pairs.  The <EM>name</EM>=<EM>value</EM> pair recognized
+by each interface supplied with PPR are described in the <STRONG>ppad interface</STRONG>
+section of this man page.
+<P>Here is a sample ``ppad options'' command.  This one sets the options for a
+printer with a serial interface:</P>
+<P><CODE>$ ppad options myprn 'speed=19200 bits=7 parity=even'</CODE></P>
+<P>The available options depend on which interface was selected.  See the
+appropriate section in the <EM>ppad_interfaces(8)</EM> manpage to learn what
+options are available for any given interface.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_jobbreak_printer_%7Bnone%2C_signal%2C_signal%"><STRONG>ppad jobbreak <EM>printer</EM> {none, signal, signal/pjl, control-d, pjl, save/restore, newinterface, default}</STRONG>&gt;</A></STRONG><BR>
+<DD>
+Specifies the method used to indicate the end of one job and the start of
+another to the interface program.  A printer considers a banner page
+and the print job proper to be two separate print jobs.  PPR knows
+reasonable default job break methods for the standard set of interfaces,
+but if you supply your own interface you may have to set this parameter.
+<P>The possible settings are as follows:</P>
+<DL>
+<DT><STRONG><A NAME="item_default"><STRONG>default</STRONG></A></STRONG><BR>
+<DD>
+If you set this mode, then the actual jobbreak method is determined each
+time a job is printed by consulting PPR's internal table and the printer's
+PPD file.  You can use the <STRONG>ppad show</STRONG> command to determine the actual
+jobbreak method decided on.
+<P></P>
+<DT><STRONG><A NAME="item_control%2Dd"><STRONG>control-d</STRONG></A></STRONG><BR>
+<DD>
+In this mode a control-D character is sent at the start and end of the job
+in order to separate it from other jobs.  This is the default for many
+of the interfaces supplied with PPR.
+<P></P>
+<DT><STRONG><A NAME="item_pjl"><STRONG>pjl</STRONG></A></STRONG><BR>
+<DD>
+Send control-d's and HP PJL commands to indicate job breaks and to
+set the display message.  For many of the interfaces supplied with PPR
+this will be the default if the PPD file indicates that the printer
+supports PJL.
+<P></P>
+<DT><STRONG><A NAME="item_signal"><STRONG>signal</STRONG></A></STRONG><BR>
+<DD>
+The default for the interface <STRONG>atalk</STRONG>, this method uses a call and response
+protocol involving SIGUSR1.  This is the default for the <STRONG>atalk</STRONG> interface
+if the PPD file does not indicate that the printer supports PJL.
+<P></P>
+<DT><STRONG><A NAME="item_signal%2Fpjl"><STRONG>signal/pjl</STRONG></A></STRONG><BR>
+<DD>
+This selects the SIGUSR1 protocol with the addition of certain HP PJL
+commands which do such things as set the printer display panel message to
+the name of the user.  This will be the default for the <STRONG>atalk</STRONG> interface
+if the PPD file indicates that the printer supports PJL.
+<P></P>
+<DT><STRONG><A NAME="item_newinterface"><STRONG>newinterface</STRONG></A></STRONG><BR>
+<DD>
+Launches a new copy of the interface program for each segment of the job.
+This is the default for the interfaces whose names start with ``gs''.  For them,
+it is also the only setting that makes sense.
+<P></P>
+<DT><STRONG><A NAME="item_none"><STRONG>none</STRONG></A></STRONG><BR>
+<DD>
+Do not indicate job breaks.  Doing this will make flag pages and multiple copies
+produced by certain methods very unreliable.  Do not use this except for
+testing.
+<P></P>
+<DT><STRONG><A NAME="item_save%2Frestore"><STRONG>save/restore</STRONG></A></STRONG><BR>
+<DD>
+Enclose each section of the job in save/restore.  This is only a little
+better than <STRONG>none</STRONG>.  Don't use it.
+<P></P></DL>
+<P>To return to the default job break method, set it to ``default''.</P>
+<DT><STRONG><A NAME="item_ppad_feedback_printer_%7Btrue%2C_False%2C_default%"><STRONG>ppad feedback</STRONG> <EM>printer</EM> {<STRONG>true</STRONG>, <STRONG>False</STRONG>, <STRONG>default</STRONG>}</A></STRONG><BR>
+<DD>
+Indicates whether the interface program is capable of returning messages
+from the printer.  Sometimes this is not possible, as in the case of a
+unidirectional interface.  PPR has default feedback settings for the
+standard set of interfaces.  To return to the default setting, set it
+to <STRONG>default</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_codes_printer_%7BClean7Bit%2C_Clean8Bit%2C_Bi"><STRONG>ppad codes</STRONG> <EM>printer</EM> {<STRONG>Clean7Bit</STRONG>, <STRONG>Clean8Bit</STRONG>, <STRONG>Binary</STRONG>, <STRONG>TBCP</STRONG>, <STRONG>UNKNOWN</STRONG>, <STRONG>default</STRONG>}</A></STRONG><BR>
+<DD>
+This setting indicates which subset of the 256 possible byte values the
+communications chanel will pass through to the printer's PostScript
+interpreter.
+<P>For any given printer interface program and PPD file there is a default
+setting for <STRONG>ppad codes</STRONG>.  To revert to the default setting for the
+interface and PPD file, set use the command <STRONG>ppad codes</STRONG> <EM>printer</EM> <STRONG>default</STRONG>.</P>
+<P>The <STRONG>ppad codes</STRONG> setting is new in PPR version 1.40.  Setting it to <STRONG>UNKNOWN</STRONG>
+causes PPR to behave as it did in previous versions.  If the setting is
+anything other than <STRONG>UNKNOWN</STRONG> then PPR will not attempt to print PostScript
+files which claim to require a more extensive byte value set.  For example, if
+a printer's codes setting is <STRONG>Clean8Bit</STRONG> and the print job contains a
+DSC comment which says ``%%DocumentData: Binary'' then PPR will not attempt to
+print the job on that printer.  Hopefully the job was submitted to a group
+and some other member will have a less restrictive codes setting.</P>
+<P>Here are the possible settings:</P>
+<DL>
+<DT><STRONG><A NAME="item_Clean7Bit"><STRONG>Clean7Bit</STRONG></A></STRONG><BR>
+<DD>
+The PostScript code may contain only the characters 0x1B through 0x7E as well
+as the three charters 0x0A, 0x0D, and 0x09.  Whenever the last three
+appear they must represent line-feed, carriage-return, and tab respectively.
+<P></P>
+<DT><STRONG><A NAME="item_Clean8Bit"><STRONG>Clean8Bit</STRONG></A></STRONG><BR>
+<DD>
+The same as <STRONG>Clean7Bit</STRONG> except that the characters 0x80 through 0xFF are
+also allowed.  This the the default for interfaces including <STRONG>serial</STRONG>,
+<STRONG>parallel</STRONG> and <STRONG>tcpip</STRONG>.  These interfaces do not meet the requirements
+of <STRONG>Binary</STRONG> because certain code values (such as control-D are used
+for control functions.
+<P></P>
+<DT><STRONG><A NAME="item_Binary"><STRONG>Binary</STRONG></A></STRONG><BR>
+<DD>
+Any byte value is passed through to the PostScript interpreter.  This seems
+to be true of all PostScript printers connected over AppleTalk.  It is also
+true of interfaces which run Ghostscript.
+<P></P>
+<DT><STRONG><A NAME="item_TBCP"><STRONG>TBCP</STRONG></A></STRONG><BR>
+<DD>
+This setting informs PPR that any byte value may be passed through to the
+PostScript interpreter as long as control characters are encoded using the
+Tagged Binary Communications Protocol.  TBCP is useful when the
+communications chanel reserves certain byte values for control purpose.
+Often these include control-s, control-q, control-d, and control-t.  With
+TBCP it is possible to encode these control codes as two-byte escape sequences.
+In the printer, the encoding is undone just before the data is passed to
+the PostScript interpreter.
+<P></P>
+<DT><STRONG><A NAME="item_UNKNOWN"><STRONG>UNKNOWN</STRONG></A></STRONG><BR>
+<DD>
+Assume that nothing is known about the character code transmission
+capabilities of the communications channel.  If a printer's codes
+setting is set to this value than PPR will not turn a job away from
+that printer on the basis of the job's character codes usage.
+This was the behavior of PPR prior to version 1.40.
+<P></P>
+<DT><STRONG><STRONG>default</STRONG></STRONG><BR>
+<DD>
+The setting is determined each time a job is printed by consulting PPR's
+internal table and the printer's PPD file.  You can use the <STRONG>ppad show</STRONG>
+command to see the resulting setting.  Different interface programs
+will have different defaults.  The default may also change according to
+whether the printer's PPD file indicates that the printer supports TBCP.
+<P></P></DL>
+<DT><STRONG><A NAME="item_ppad_ppd_printer_filename"><STRONG>ppad ppd</STRONG> <EM>printer</EM> <EM>filename</EM></A></STRONG><BR>
+<DD>
+specifies the PPD file name for the printer.  If <EM>filename</EM> does not begin
+with a slash, then it is relative to the directory <EM>/usr/share/ppr/PPDFiles</EM>.  If
+you create a printer queue with the <STRONG>ppad interface</STRONG> command but do not set
+the PPD file, PPR will will use a default PPD file, however, it probably
+will not deal with bins properly, may print the pages in the wrong order,
+and may attempt to use fonts the printer does not possess and fail to
+recognized the presence of fonts it has.
+<P>Using the ``ppad ppd'' command has the side effect of
+undoing any previous ``ppad ppdopts'' command.  Therefor, you should run ``ppad
+ppdopts'' after using ``ppad ppd'' to set the PPD file.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alerts_printer_frequency_method_address"><STRONG>ppad alerts</STRONG> <EM>printer</EM> <EM>frequency</EM> <EM>method</EM> <EM>address</EM></A></STRONG><BR>
+<DD>
+This command specifies how PPR is to get printer error alert messages to an
+operator.  This parameter is set on a per-printer basis.  For the specified
+<EM>printer</EM>, alerts are dispatched after every <EM>frequency</EM> faults.
+They are dispatched by method <EM>method</EM> for which the only currently
+defined value is ``mail''.  The message is mailed the the address
+<EM>address</EM>.  When a new printer queue is created with the ``ppad
+interface'' command, a default alert setting is copied into its definition.
+This default setting is set with the ``ppad new alerts'' command.
+<P>If the alert frequency is negative, it has special meaning.  The absolute
+value is used.  When that many alerts have been posted, a message is
+despatched by the method described above.  The posting of additional alerts
+do not result in more messages.  When and if the printer successfully prints
+a job, a message is sent indicating that the error has cleared up.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_frequency_printer_frequency"><STRONG>ppad frequency</STRONG> <EM>printer</EM> <EM>frequency</EM></A></STRONG><BR>
+<DD>
+Sets the alert <EM>frequency</EM> for the specified <EM>printer</EM> without
+changing any of the other alert parameters.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_flags_printer_%7Bnever%2C_no%2C_yes%2C_always"><STRONG>ppad flags</STRONG> <EM>printer</EM> {<STRONG>never</STRONG>, <STRONG>no</STRONG>, <STRONG>yes</STRONG>, <STRONG>always</STRONG>} {<STRONG>never</STRONG>, <STRONG>no</STRONG>, <STRONG>yes</STRONG>, <STRONG>always</STRONG>}</A></STRONG><BR>
+<DD>
+Indicates whether flag pages should be printed.  The first parameter after
+<EM>printer</EM> is for banner pages, the second is for trailer pages.
+<P>A setting of ``never'' means to not print the flag page even if the user
+requests it.  A setting of ``no'' means to not print the flag page unless the
+user specifically requests it.  A setting of ``yes'' means to print the
+flag page unless the user specifically requests that be suppressed.  A
+setting of ``always'' means to print the flag page even if the user tries to
+suppress it.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_outputorder_printer_%7BNormal%2C_Reverse%2C_P"><STRONG>ppad outputorder</STRONG> <EM>printer</EM> {<STRONG>Normal</STRONG>, <STRONG>Reverse</STRONG>, <STRONG>PPD</STRONG>}</A></STRONG><BR>
+<DD>
+Sets the order in which pages will be printed so as to achieve correct
+collation.  If your printer stacks printed pages face up, you might want to
+set outputorder to ``Reverse''.  If you set outputorder to ``PPD'', then the
+setting of the output order will be determined by information in the
+printer's PPD file.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_bins_ppd_printer"><STRONG>ppad bins ppd</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Sets the printer's list of bins to all the bins listed in its PPD file.  You
+might create a new print queue and set its bin list
+with these steps:  1) use <STRONG>ppad interface</STRONG> to
+create the queue, 2) use <STRONG>ppad ppd</STRONG> to set the PPD file, 3) use
+``ppad bins ppd'' 4) use <STRONG>ppad show</STRONG> to see what bin names were copied from
+the PPD file, 5) use <STRONG>ppad bins delete</STRONG> to remove the names of bins that
+are not actually installed on the printer.
+<P>In general, a job which requires a specific type of medium will not be
+printed until that medium is mounted on one or more bins.  (A medium is
+mounted using the <STRONG>ppop mount</STRONG> command.)</P>
+<P>The first exception to this rule occurs when a printer has no bins in its
+bin list.  In this case, it will print any job immediately without regard
+to the job's media requirments.</P>
+<P>The second exception is the bin name ``AutoSelect'' which has a special status.
+Regardless of what medium is mounted on it, all jobs will be printed immediately
+even if the proper medium is not explicitly mounted.  Pages which require a
+medium which is not among those explicitly mounted will be directed to the
+AutoSelect bin.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_bins_add_printer_bin1_%5Bbin2_%2E%2E%2E%5D"><STRONG>ppad bins add</STRONG> <EM>printer</EM> <EM>bin1</EM> [<EM>bin2</EM> ...]</A></STRONG><BR>
+<DD>
+Adds the indicated bin names to the indicated <EM>printer</EM>.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_bins_delete_printer_bin_%5Bbin2_%2E%2E%2E%5D"><STRONG>ppad bins delete</STRONG> <EM>printer</EM> <EM>bin</EM> [<EM>bin2</EM> ...]</A></STRONG><BR>
+<DD>
+Deletes the indicated names from the indicated <EM>printer</EM>.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_delete_printer"><STRONG>ppad delete</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Deletes the indicated printer.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_touch_printer"><STRONG>ppad touch</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Sends a notification to <STRONG>pprd</STRONG> which causes it to re-read the configuration
+file for the indicated printer.  If you edit or create a PPR printer
+configuration file by hand, you should use <STRONG>ppad touch</STRONG> to tell <STRONG>pprd</STRONG>
+that you have done so.
+<P>For example, if you keep duplicate print servers and have set up a printers
+on one of them, you can then copy the configuration file to the second server
+and run <STRONG>ppad touch</STRONG> to tell <STRONG>pprd</STRONG> about the new printer.</P>
+<P>You can also use <STRONG>ppad touch</STRONG> to duplicate a queue.  For example, if you have
+a printer called ``lab_1'', you might use these commands to create ``lab_2'':</P>
+<PRE>
+    $ cp /etc/ppr/printers/lab_1 /etc/ppr/printers/lab_2
+    $ ppad touch lab_2
+    $ ppad interface lab_2 tcpip lab_2.prn.myorg.org:9100</PRE>
+<P>Of course, there really should be a command to do this, but there isn't.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_switchset_printer_switches"><STRONG>ppad switchset</STRONG> <EM>printer</EM> <EM>switches</EM></A></STRONG><BR>
+<DD>
+Stores the indicated <STRONG>ppr</STRONG> <EM>switches</EM> in the printer's configuration file.
+Whenever a job is sent to the <EM>printer</EM>, the <EM>switches</EM> will be parsed
+by <STRONG>ppr</STRONG> before it parses the options on its command line.
+<P>If the <EM>switches</EM> are omited, then the switchset is deleted.</P>
+<P>Switchsets can be used to set defaults for a printer which the user can
+generally override with contradictory options on the <STRONG>ppr</STRONG> command line.
+They are also handy when the user can't select the desired options directly,
+such as when the job is being submitted through Samba, <STRONG>lprsrv</STRONG>, or <STRONG>papsrv</STRONG>.</P>
+<P>Notice that if the job is submitted to a group of which this printer is a
+member, the printer's switchset will not be used, rather, the switchset from
+the group (if there are any) will be used.  Switchsets for groups are
+established with the <STRONG>ppad group switchset</STRONG> command.</P>
+<P>Here are some examples.  If we have a printer ``myprn'' and want to make duplex
+the default we can do this:</P>
+<PRE>
+        $ ppad switchset myprn -F '*Duplex DuplexNoTumble'</PRE>
+<P>Now, if we use the command:</P>
+<PRE>
+        $ ppr -d myprn /etc/profile</PRE>
+<P>the file will be printed in duplex mode.  We will get the results we could
+get formerly by typing.</P>
+<PRE>
+        $ ppr -F '*Duplex DuplexNoTumble' -d myprn /etc/profile</PRE>
+<P>But suppose we want to print in simplex mode?  We can make a group that
+contains only ``myprn'' and give that group a different switchset:</P>
+<PRE>
+        $ ppad group add myprn_sim myprn
+        $ ppad group switchset -F '*Duplex None&quot;</PRE>
+<P>Now, if we use the command:</P>
+<PRE>
+        $ ppr -d myprn_sim /etc/profile</PRE>
+<P>then the switchset from the group ``myprn_sim'' will be used.</P>
+<P>So you see, groups with one member can be used as printer aliases.  A set
+of <STRONG>ppr</STRONG> options can then be assigned to each of these aliases.</P>
+<P>PPR version 1.40 introduces alaises.  An alias could be used in the above
+example instead of a single member group.  Switchsets for aliases are set
+with the <STRONG>ppad alias switchset</STRONG> command.  However, while alias support in the
+PPR core is complete, <STRONG>ppr2samba</STRONG> and <STRONG>papsrv</STRONG> don't support them yet, so
+you should probably avoid them for now.</P>
+<P>It is possible to abuse the <STRONG>ppad switchset</STRONG>, <STRONG>ppad group switchset</STRONG>,
+and <STRONG>ppad alias switchset</STRONG>
+commands.  In the most obvious case, one could include <STRONG>-d</STRONG> option (presumably
+in attempt to redirect the print jobs to a different queue).
+Furtunately, <STRONG>ppr</STRONG> will ignore it.</P>
+<P>Another option one should not include in a switchset is <STRONG>-m</STRONG> (which sets the
+responder method).  Why?  Because the method by which PPR should send messages
+to the person who submitted the job depends very much on how the job arrived.
+For example, if the job was submitted by a Unix shell user on the server, then
+the <STRONG>write</STRONG> command can be used to send a message to his terminal.  But if
+the user is Microsoft Windows user connecting through Samba, then the
+<STRONG>smbclient</STRONG> program should be used to send messages.  For this reason, network
+servers such as Samba, <STRONG>lprsrv</STRONG>, and <STRONG>papsrv</STRONG> set the <STRONG>-m</STRONG> and <STRONG>-r</STRONG> options
+themselves thereby overriding any settings in the switchset.</P>
+<P>If you want to disable responder messages, don't put <STRONG>-r none</STRONG> in the
+switchset.  Instead put an appropriate <STRONG>--responder-options</STRONG> in the switchset.
+These option should work with whatever responder is selected.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_passthru_printer_list"><STRONG>ppad passthru</STRONG> <EM>printer</EM> <EM>list</EM></A></STRONG><BR>
+<DD>
+This command sets a list of file types which should be passed through to the
+printer without conversion to PostScript.  For example,
+<PRE>
+        $ ppad passthru adshp4m pcl hpgl2</PRE>
+<P>will set the printer queue ``adshp4m'' so that it passes files in HP's PCL and
+HPGL2 printer languages directly through to the printer.</P>
+<P>The file type names are the same as those one would use with the
+<STRONG>ppr -T</STRONG> switch.  (Except MIME type names, even though the <STRONG>-T</STRONG>
+switch now supports some.)</P>
+<P>There is no need to use the <STRONG>ppr -T</STRONG> switch in order for a passthru setting
+to be effective.  If PPR's automatic file type detection is working with
+your files, then using the <STRONG>ppr -T</STRONG> switch is unnecessary and potentially
+confusing.</P>
+<P>Some have tried to create a `transparent' print queue by setting a passthru
+list which contains some type, say ``pcl'', and then setting a <STRONG>-T</STRONG> option, say
+<STRONG>-T pcl</STRONG> in the switchset.  They hope that through this queue they will be
+able to print files, of all the types which the printer can interpret, without
+PPR re-writing the files in any way.  They are supprised when PostScript files
+sent through this queue are interpreted as though they were PCL.  They have
+outsmarted themselves.  It does not do to lyingly tell PPR that a file is
+PCL, because PPR will, if possible, pass this information on to the printer
+and the printer will believe.  If one wants transparent mode, one
+should use the <STRONG>ppr -H transparent</STRONG> option.</P>
+<P>Note that the passthru setting of a printer queue does not apply to jobs
+submitted to a group of which the printer is a member.  In that case, the
+passthru setting for the group applies.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_deffiltopts_printer"><STRONG>ppad deffiltopts</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+Instructs ppad to re-read the printer's PPD file and generate a new
+``DefFiltOpts:'' line.  Normally, this operation is invoked automatically
+whenever necessary.  You might want to use command if you have modified the
+PPD file, have manually changed the printer's ``PPDFile:'' line, or are
+upgrading from a version of PPR which did not automatically generate
+``DefFiltOpts:'' lines.  (That is, from PPR version 1.10 or earlier.)
+<P>The ``DefFiltOpts:'' line contains a list of default options which will be
+passed to filters which are invoked to convert other file formats to
+PostScript.  These default options are amoung the information displayed by
+the ``ppad show'' command.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_ppdopts_printer"><STRONG>ppad ppdopts</STRONG> <EM>printer</EM></A></STRONG><BR>
+<DD>
+This command examines a printers PPD file and asks for information on the
+presence or absence of optional printer features.  Obviously, a PPD file
+should be selected with the ``ppad ppd'' command before this command is
+used.  The information which the user supplies is used to answer queries
+from Macintosh clients.  It is likely that this information will be used for
+other purposes in the future.  <EM>papsrv</EM> will not pick up new information until
+it is restarted.  Running ``ppad ppd'' will undo ``ppad ppdopts'', leaving all
+of the feature information unspecified.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_charge_printer_amount_%5Bamount%5D"><STRONG>ppad charge</STRONG> <EM>printer</EM> <EM>amount</EM> [<EM>amount</EM>]</A></STRONG><BR>
+<DD>
+This command sets the per-sheet charge for a printer.  The parameter
+<EM>amount</EM> is the amount of money to be charged per sheet.  The amount may
+be expresed in standard decimal currency notation.  For instance, ``0.05''
+could represent 5 cents or 5 new pence sterling.
+<P>If you wish to charge a different amount for a duplex sheet as opposed to a
+simplex sheet you may specify two amounts.  The first is the amount to charge
+for each sheet printed on both sides, the second is the amount to charge for
+each sheet printed on one side.  For instance, if you want to provide a small
+incentive to use duplex mode you can do this:</P>
+<P><CODE>$ ppad charge myprn 0.07 0.05</CODE></P>
+<P>On the other hand, if you want to charge per side you can do this:</P>
+<P><CODE>$ ppad charge myprn 0.10 0.05</CODE></P>
+<P>If a printer has a per-page charge, even if it is zero, it is considered a
+protected printer.  If a printer is protected, then only users who appear
+in the PPR accounts database may print on it.</P>
+<P>The per page charge may be removed from a printer by setting it to ``none''.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_pageslimit_printer_number"><STRONG>ppad pageslimit</STRONG> <EM>printer</EM> <EM>number</EM></A></STRONG><BR>
+<DD>
+This command has been removed as of PPR version 1.41.  It has been replaced
+with <STRONG>ppad limitpages</STRONG>.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_limitpages_printer_lower_number_upper_number"><STRONG>ppad limitpages</STRONG> <EM>printer</EM> <EM>lower_number</EM> <EM>upper_number</EM></A></STRONG><BR>
+<DD>
+This command sets a lower and upper limit on the number of pages that may be
+printed on a printer.  Jobs with fewer or more than the specified number of
+pages will be turned away to other members of the printer's group.  If the job
+ was submitted to an individual printer or all members of the group reject it,
+the job will be arrested.
+<P>Either the upper or lower limit or both may be removed by setting it to zero.</P>
+<P>In the current implementation, the number of PostScript page descriptions
+in the job is compared to the pages limits.  Future implementations will
+likely take multiple copies and n-up into account.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_limitkilobytes_printer_lower_number_upper_num"><STRONG>ppad limitkilobytes</STRONG> <EM>printer</EM> <EM>lower_number</EM> <EM>upper_number</EM></A></STRONG><BR>
+<DD>
+This command sets a lower and an upper limit on the size of the files that this
+printer may print.  The sizes are expressed in kilobytes.  Any file the size
+of which is equal to or greater than the lower limit and less than or equal to
+the upper limit may be printed.  Jobs outside the limits will be turned away,
+hopefully to other members of the printer's group.  If the job was submitted
+to the printer directly, or if the other group members reject it too, the job
+will be arrested.
+<P>Either the upper or lower limit or both may be removed by setting it to zero.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_grayok_printer_boolean"><STRONG>ppad grayok</STRONG> <EM>printer</EM> <EM>boolean</EM></A></STRONG><BR>
+<DD>
+This commands sets a parameter which determines whether or not this printer is
+allowed to print jobs which do not claim to require colour.
+<P>The purpose of this parameter is to keep grayscale jobs off of an expensive
+colour printer.  If both a colour printer with ``grayok'' set to false and a
+grayscale printer are in the same group and jobs are submitted to the group,
+only the colour printer will be eligible for printing the jobs which declare
+themselves to be colour and only the grayscale printer will be eligible for
+printing those jobs which do not declare themselves to be colour.</P>
+<P>Unfortunately, very few printer drivers label colour jobs as colour jobs, so
+the value of this feature is presently doubtful.  On possible solution is to
+develop editps filters for each printer driver.  These filters would have to
+detect the commands or procedure sets associated with colour printing and
+add a ``%%Requirements: color'' line to the job's header comments.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_pagetimelimit_printer_seconds"><STRONG>ppad pagetimelimit</STRONG> <EM>printer</EM> <EM>seconds</EM></A></STRONG><BR>
+<DD>
+This option sets a limit on the number of seconds of printer time each page
+of a job may consume.  If a page takes longer than the specified number of
+seconds, then printing of the job is aborted and the job is placed in the
+``arrested'' state.
+<P>This limit will only be enforced if PPR can determine when the printer goes
+on-line or off-line and when it finishes each page.  Currently this is only
+possible with printers which implement HP's PJL, including the status reporting
+features.</P>
+<P>If the printer meets the above requirements, then PPR will run a ``stopwatch''
+while it is printing a job.  This stopwatch will be reset every time the printer
+reports that it has completed a page.  The stopwatch will be stopped whenever
+the printer goes off-line and started again when the printer goes back on-line.
+If the stopwatch reaches the limit, then printing is aborted.</P>
+<P>If your printer supports this ``stopwatch'' feature, then you will be able to
+see the stopwatch in the <STRONG>ppop status</STRONG> output.</P>
+<P>To remove this limit, set it to 0.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_acls_printer_acl_%2E%2E%2E"><STRONG>ppad acls</STRONG> <EM>printer</EM> <EM>acl</EM> ...</A></STRONG><BR>
+<DD>
+This option sets a list of PPR access control lists for the indicated printer.
+A user must be in at least one of these ACLs in order to submit jobs directly
+to the printer.
+<P>PPR ACLs are stored in files in <STRONG>/etc/ppr/acl</STRONG>.  The ACL system is still under
+development, so no furthur information is available at this time.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_userparams_printer_options"><STRONG>ppad userparams <EM>printer</EM> <EM>options</EM></STRONG></A></STRONG><BR>
+<DD>
+This can be used to set a list of name=value pairs of options.  These
+options are for the PostScript interpreter and are set with the PostScript
+setuserparams operator (on level 2 and higher interpreters) or by executing
+operators in statusdict (on level 1 interpreters).
+<P>This is a new feature, so the list of allowed options has not yet been
+established.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_addon_printer_name_string"><STRONG>ppad addon</STRONG> <EM>printer</EM> <EM>name</EM> <EM>string</EM></A></STRONG><BR>
+<DD>
+The addon on parameter <EM>name</EM> is set to the value <EM>value</EM> in the printer's
+configuration file.  If <EM>value</EM> is ommited, then the parameter is removed
+from the printers's configuration file.
+<P>Addon parameters are used by programs which are not part of PPR's core services.
+For example, <STRONG>ppr2samba</STRONG> uses the parameter ``ppr2samba:'' to tell whether
+it should share a given queue with Samba.  This command will set the parameter to
+exclude the printer ``privateprn'':</P>
+<PRE>
+        $ ppad addon privateprn ppr2samba 0</PRE>
+<P>Next time <STRONG>ppr2samba</STRONG> is run, it will exclude this queue from the <STRONG>smb-include.conf</STRONG>
+file that it generates.</P>
+<P></P></DL>
+<P>
+<H2><A NAME="group management subcommands">Group Management Subcommands</A></H2>
+<P>These subcommands are used to create, modify and destroy printer groups.</P>
+<DL>
+<DT><STRONG><A NAME="item_ppad_group_show_group"><STRONG>ppad group show</STRONG> <EM>group</EM></A></STRONG><BR>
+<DD>
+Shows the configuration of the indicated group.  The configuration is
+modified by the commands described below.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_comment_group_comment"><STRONG>ppad group comment</STRONG> <EM>group</EM> <EM>comment</EM></A></STRONG><BR>
+<DD>
+Sets a group's comment field.  Highly recommended!
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_rotate_group_%7Btrue%2C_false%7D"><STRONG>ppad group rotate</STRONG> <EM>group</EM> {<STRONG>true</STRONG>, <STRONG>false</STRONG>}</A></STRONG><BR>
+<DD>
+Sets the rotate option of the indicated <EM>group</EM>.  If rotate is true,
+then PPR will attempt to evenly distribute the printing load; if rotate is
+false, it will use the printers at the start of the group list more heavily
+since printers at the end of the list will only be used when those at the
+head of the list are busy.  By default, rotate is true.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_members_group_printer_%2E%2E%2E"><STRONG>ppad group members</STRONG> <EM>group</EM> <EM>printer</EM> ...</A></STRONG><BR>
+<DD>
+Sets the membership list of the group <EM>group</EM> to the <EM>printer</EM> list
+specified.  Any existing members are removed.  If the <EM>group</EM> does
+not exist, it is created.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_add_group_printer_%2E%2E%2E"><STRONG>ppad group add</STRONG> <EM>group</EM> <EM>printer</EM> ...</A></STRONG><BR>
+<DD>
+Adds the specified <EM>printer</EM> list to members list of the indicated
+<EM>group</EM>.  If <EM>group</EM> does not exist, it is created.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_remove_group_printer_%2E%2E%2E"><STRONG>ppad group remove</STRONG> <EM>group</EM> <EM>printer</EM> ...</A></STRONG><BR>
+<DD>
+Removes the printers indicated by the <EM>printer</EM> list from membership in the
+indicated <EM>group</EM>.
+<P>Even though all members may be deleted from a group, it will
+continue to exist and jobs may still be queued for it, they just won't
+print until it has some idle members again.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_delete_group"><STRONG>ppad group delete <EM>group</EM></STRONG></A></STRONG><BR>
+<DD>
+Deletes the indicated <EM>group</EM>.  Any pending jobs will be deleted.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_touch_groupname"><STRONG>ppad group touch <EM>groupname</EM></STRONG></A></STRONG><BR>
+<DD>
+Sends <STRONG>pprd</STRONG> a notification which causes it to re-read the configuration
+file for the indicated group.  See <STRONG>ppad touch</STRONG> for an explanation of
+why this might be necessary.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_switchset_group_switches"><STRONG>ppad group switchset</STRONG> <EM>group</EM> <EM>switches</EM></A></STRONG><BR>
+<DD>
+Stores the indicated <STRONG>ppr</STRONG> <EM>switches</EM> in the group's configuration file.
+<P>To remove a switchset, set it but ommit the <EM>switches</EM>.</P>
+<P>Please see <STRONG>ppad switchset</STRONG> for an explaination of printer and group
+switchsets.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_passthru_group_list"><STRONG>ppad group passthru</STRONG> <EM>group</EM> <EM>list</EM></A></STRONG><BR>
+<DD>
+This command sets a list of files types which should be passed directly
+through to the printer when jobs are submitted to this group.  See the
+<STRONG>ppad passthru</STRONG> command for examples.
+<P>Notice that a printer might have a language such as PCL passed through to it
+when the job is submitted to one group of which it is a member but not when
+the job is submitted to another group of which it is also a member.  In
+fact, groups with only one member may be used as printer aliases, aliases
+with different passthru rules.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_acls_acl_%2E%2E%2E"><STRONG>ppad group acls</STRONG> <EM>acl</EM> ...</A></STRONG><BR>
+<DD>
+This option sets a list of PPR access control lists for the indicated group.
+A user must be in at least one of these ACLs in order to submit jobs to the
+group.  When submitting jobs to a group, the ACLs of the group are what matter,
+the ACLs of the individual printers do not.
+<P>See <STRONG>ppad acls</STRONG> for more information about ACLs.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_deffiltopts_group"><STRONG>ppad group deffiltopts</STRONG> <EM>group</EM></A></STRONG><BR>
+<DD>
+Instructs ppad to re-read all PPD files for all the member printers  and
+generate a new ``DefFiltOpts:'' line.  You might want to use this if you have
+modified the PPD file; have manually edited the group configuration file,
+changing the group membership; or have manually changed the ``PPDFile:'' line
+in one of the member printer configuration file; or are upgrading from a
+version of PPR which did not automatically generate ``DefFiltOpts:''
+lines (version 1.10 or earlier).
+<P></P>
+<DT><STRONG><A NAME="item_ppad_group_addon_name_value"><STRONG>ppad group addon</STRONG> <EM>name</EM> <EM>value</EM></A></STRONG><BR>
+<DD>
+The addon on parameter <EM>name</EM> is set to the value <EM>value</EM> in the groups's
+configuration file.  If <EM>value</EM> is ommited, then the parameter is removed
+from the groups's configuration file.
+<P>See <STRONG>ppad addon</STRONG> for an explanation of this this command's purpose.</P>
+<P></P></DL>
+<P>
+<H2><A NAME="alias management subcommands">Alias Management Subcommands</A></H2>
+<P>The <STRONG>ppad alias</STRONG> commands are used to create, edit, and delete aliases
+for queues.</P>
+<DL>
+<DT><STRONG><A NAME="item_ppad_alias_forwhat_alias_queue"><STRONG>ppad alias forwhat</STRONG> <EM>alias</EM> <EM>queue</EM></A></STRONG><BR>
+<DD>
+If the <EM>alias</EM> does not exist, it is created as an alias for <EM>queue</EM>.  If it
+does exist, it is changed to be an alias for <EM>queue</EM>.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alias_delete_alias"><STRONG>ppad alias delete</STRONG> <EM>alias</EM></A></STRONG><BR>
+<DD>
+The <EM>alias</EM> is deleted.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alias_show_alias"><STRONG>ppad alias show</STRONG> <EM>alias</EM></A></STRONG><BR>
+<DD>
+The settings of the alias are displayed.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alias_comment_alias_string"><STRONG>ppad alias comment</STRONG> <EM>alias</EM> <EM>string</EM></A></STRONG><BR>
+<DD>
+The descriptive comment for alias <EM>alias</EM> is set to <EM>string</EM>.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alias_switchset_alias_list"><STRONG>ppad alias switchset</STRONG> <EM>alias</EM> <EM>list</EM></A></STRONG><BR>
+<DD>
+The switchset of alias <EM>alias</EM> is set to <EM>list</EM>.  If list is ommited, then
+the switchset is deleted.
+<P>For an explanation of the purposes of switchsets, see <STRONG>ppad switchset</STRONG>.</P>
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alias_passthru_alias_list"><STRONG>ppad alias passthru</STRONG> <EM>alias</EM> <EM>list</EM></A></STRONG><BR>
+<DD>
+The list of file types to be passed through to the printer unfiltered is set
+to <EM>list</EM>.  If <EM>list</EM> is ommited, then the passthru list is deleted.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_alias_addon_name_value"><STRONG>ppad alias addon</STRONG> <EM>name</EM> <EM>value</EM></A></STRONG><BR>
+<DD>
+The addon on parameter <EM>name</EM> is set to the value <EM>value</EM> in the alias's
+configuration file.  If <EM>value</EM> is ommited, then the parameter is removed
+from the alias's configuration file.
+<P>See <STRONG>ppad addon</STRONG> for an explanation of this this command's purpose.</P>
+<P></P></DL>
+<P>
+<H2><A NAME="media database commands">Media Database Commands</A></H2>
+<P>The <STRONG>ppad media</STRONG> commands are used to manipulate the media database.  The
+media database is a list of media types such as ``US letter size 20 lb.
+white paper''.  Each of these types is assigned a name.  These names are
+used as arguments to the <STRONG>ppop mount</STRONG> command and the <STRONG>ppr -D</STRONG> switch.</P>
+<DL>
+<DT><STRONG><A NAME="item_ppad_media_show_%5Bname%5D"><STRONG>ppad media show</STRONG> [<EM>name</EM>]</A></STRONG><BR>
+<DD>
+Display the characteristics of the medium whose name is specified.  If <EM>name</EM>
+is omitted, you will be prompted for it.  If the special name <STRONG>all</STRONG> is used
+then the entire database will be shown.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_media_put_%5Bname_%5Bwidth_%5Bheight_%5Bweigh"><STRONG>ppad media put</STRONG> [<EM>name</EM> [<EM>width</EM> [<EM>height</EM> [<EM>weight</EM> [<EM>colour</EM> [<EM>type</EM> [<EM>banner</EM>]]]]]]]</A></STRONG><BR>
+<DD>
+This command adds and entry to the media database or replaces an entry.  If
+not all of the parameters are supplied, you will be printed for those that
+are missing.  These are the parameters:
+<DL>
+<DT><STRONG><A NAME="item_name"><EM>name</EM></A></STRONG><BR>
+<DD>
+The name of the medium description to add or replace.  Typical values are
+``letter'', ``a4'', and ``comm10''.  When adding new media types, you may choose
+the names.
+<P></P>
+<DT><STRONG><A NAME="item_width"><EM>width</EM></A></STRONG><BR>
+<DD>
+<DT><STRONG><A NAME="item_height"><EM>height</EM></A></STRONG><BR>
+<DD>
+The parameters give the dimensions of the medium.  These are floating point
+values.  You may append a unit separator such as ``in'', ``cm'', ``mm'', or ``psu''
+PostScript Units).
+<P></P>
+<DT><STRONG><A NAME="item_weight"><EM>weight</EM></A></STRONG><BR>
+<DD>
+This is the weight of the medium in grams per square meter.  If you don't know
+it, enter ``0''.
+<P></P>
+<DT><STRONG><A NAME="item_colour"><EM>colour</EM></A></STRONG><BR>
+<DD>
+This indicates the colour of the medium.  It is ok to leave this blank.  These
+colour names are generally in lower case.
+<P></P>
+<DT><STRONG><A NAME="item_type"><EM>type</EM></A></STRONG><BR>
+<DD>
+This is a medium type code.  You may leave this blank.  If <STRONG>ppad</STRONG> has to
+prompt you for a value, it will show a list of recomended values from
+the Adobe Document Structuring Convention version 3.0.  For plain paper this
+should be left blank
+<P></P>
+<DT><STRONG><A NAME="item_banner"><EM>banner</EM></A></STRONG><BR>
+<DD>
+This parameter is a value between 1 and 10.  It indicate how suitable this
+medium is for printing banner pages.  When it comes time to print a banner
+page, the currently mounted medium with the highest banner value will be
+used.  Good quality plain paper is generally given a value of ``7''.  If
+a mounted medium has a banner value of 1 it will never be used to print
+banner pages, even if this means that the banner page can't be printed.
+<P></P></DL>
+<DT><STRONG><A NAME="item_ppad_media_delete_%5Bname%5D"><STRONG>ppad media delete</STRONG> [<EM>name</EM>]</A></STRONG><BR>
+<DD>
+The specified medium is removed from the database.  If <EM>name</EM> is omitted, you
+will be prompted for it.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_media_export"><STRONG>ppad media export</STRONG></A></STRONG><BR>
+<DD>
+This command writes a Borne shell script to stdout.  This shell script consists
+of a series of <STRONG>ppad media put</STRONG> commands which will re-create the current
+media database.
+<P></P></DL>
+<P>
+<H2><A NAME="error notice commands">Error Notice Commands</A></H2>
+<DL>
+<DT><STRONG><A NAME="item_ppad_new_alerts_interval_method_address"><STRONG>ppad new alerts <EM>interval method address</EM></STRONG></A></STRONG><BR>
+<DD>
+defines a default set of alert settings which will be copied into new
+printer definitions created with the ``ppad interface'' command.  See the
+``ppad alerts'' command for an explanation of the meaning of the parameters.
+<P></P>
+<DT><STRONG><A NAME="item_ppad_remind"><STRONG>ppad remind</STRONG></A></STRONG><BR>
+<DD>
+if any printers are in a fault state, this command sends a mail message, to
+the user ``ppr'', summarizing the problems.  You might want to invoke this
+command periodically from cron and put a list of people to receive the
+messages in <EM>~ppr/.forward</EM>.  For instance, this command could be invoked at
+10 AM so that the system administrator could be reminded of any
+printers that are not working at the beginning of the work day and again at 4
+PM so that before he goes home he can fix any printer problems so that
+people who are working late will have working printers.
+<P></P></DL>
+<P>
+<HR>
+<H1><A NAME="diagnostics">DIAGNOSTICS</A></H1>
+<P>Exit codes for <STRONG>ppad</STRONG> are defined in the source code file
+<EM>include/util_exits.h</EM>.</P>
+<P>
+<HR>
+<H1><A NAME="see also">SEE ALSO</A></H1>
+<P>ppop(1), ppr(1), papsrv.conf(5), mfmodes.conf(5), papsrv(8), papsrv(8),
+lprsrv(8), <CODE>ppuser(8)</CODE> ``PPR, a PostScript Print Spooler'', ``Installing and
+Using PPR''.</P>
+<P>
+<HR>
+<H1><A NAME="history">HISTORY</A></H1>
+<P>PPR was written at Trinity College during 1993--2000.
+It was first released to the public on 26 April 1995.</P>
+<P>
+<HR>
+<H1><A NAME="author">AUTHOR</A></H1>
+<P>David Chappell, Trinity College Computing Center, Hartford Connecticut.</P>
+
+</BODY>
+
+</HTML>

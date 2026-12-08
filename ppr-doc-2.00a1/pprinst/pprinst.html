@@ -1,0 +1,1740 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Installing and Using PPR</title><meta name="generator" content="DocBook XSL Stylesheets V1.60.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="article" lang="en"><div class="titlepage"><div><div><h1 class="title"><a name="id2419081"></a>Installing and Using PPR</h1></div><div><div class="author"><h3 class="author"><span class="firstname">David</span> <span class="surname">Chappell</span></h3></div></div><div><p class="copyright">Copyright © 1995--2004 Trinity College Computing Center</p></div><div><p class="pubdate">29 January 2004</p></div></div><div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><a href="#install">Installation</a></dt><dd><dl><dt><a href="#install-obtaining">Obtaining the PPR Source Code</a></dt><dt><a href="#install-building">Unpacking, Compiling, and Installing PPR</a></dt><dt><a href="#install-default-alert-destination">Setting a Default Alert Destination</a></dt><dt><a href="#install-filter-setup">Filter Setup</a></dt></dl></dd><dt><a href="#start-restart">Starting and Restarting the PPR Spooler</a></dt><dd><dl><dt><a href="#id2420136">The Manual Way</a></dt><dt><a href="#id2467734">The Automatic Way</a></dt></dl></dd><dt><a href="#cmdline-and-web">PPR's User, Operator, and Administrator Interfaces</a></dt><dd><dl><dt><a href="#id2467330">The Command Line Interface</a></dt><dt><a href="#id2468159">The Web-Browse Interface</a></dt><dt><a href="#id2468447">The Perl/Tk Interface</a></dt></dl></dd><dt><a href="#adding">Adding Printers</a></dt><dd><dl><dt><a href="#adding-spooler">Adding Printers to the Spooler</a></dt><dt><a href="#adding-groups">Making Groups of Printers</a></dt><dt><a href="#adding-samba">Adding PPR Printers to Samba</a></dt><dt><a href="#adding-papd">Adding PPR Printers to the PPR AppleTalk Server</a></dt><dt><a href="#adding-lprsrv">PPR's LPD (RFC 1179) Server</a></dt><dt><a href="#adding-autobin">Automatic Bin Selection
+</a></dt></dl></dd><dt><a href="#job-submit">Submitting Jobs to PPR</a></dt><dd><dl><dt><a href="#id2473958">Simple Examples</a></dt><dt><a href="#id2474030">Choosing Options</a></dt><dt><a href="#job-submit-panel">Submitting Jobs Through Uprint</a></dt><dt><a href="#id2474741">Submitting Jobs Using the Perl/Tk Interface</a></dt></dl></dd><dt><a href="#user-notification">User Notification</a></dt><dd><dl><dt><a href="#id2475874">Notifying X Windows Users</a></dt><dt><a href="#id2475916">Notifying Samba Users</a></dt><dt><a href="#id2475942">Notifying lprsrv Users</a></dt></dl></dd><dt><a href="#id2475730">Queue Manipulation</a></dt><dd><dl><dt><a href="#viewing-queue">Viewing the Queue</a></dt><dt><a href="#canceling-jobs">Canceling Jobs</a></dt></dl></dd><dt><a href="#operators-duties">Operator's Duties for the PPR Spooler</a></dt><dd><dl><dt><a href="#id2475670">Deleting Jobs</a></dt><dt><a href="#id2475704">Mounting Media</a></dt><dt><a href="#id2476644">Stopping and Starting Printers</a></dt><dt><a href="#id2476921">More On Mounting Media</a></dt><dt><a href="#printerfaults">Dealing With Printer Faults
+</a></dt><dt><a href="#id2477098">Holding and Releasing Jobs</a></dt><dt><a href="#id2477154">PostScript Errors and Arrested Jobs</a></dt></dl></dd><dt><a href="#backup">Backing Up PPR's Data</a></dt><dt><a href="#removing">Removing PPR</a></dt><dt><a href="#replacing-printer">Replacing a Printer</a></dt><dd><dl><dt><a href="#id2477840">Basic Queue Modifications</a></dt><dt><a href="#id2479171">Changes for Samba</a></dt></dl></dd><dt><a href="#legal">Sundry Notices</a></dt><dd><dl><dt><a href="#id2478738">Copyright and Disclaimer</a></dt><dt><a href="#id2479698">Trademark Acknowledgements</a></dt><dt><a href="#id2479817">Other Acknowledgements</a></dt></dl></dd></dl></div><div class="abstract"><p class="title"><b>Abstract</b></p><p>This document is intended to help you to get PPR up and running as
+quicly as possible.  It does not attempt to describe all of PPR's features
+or theory of operation.  More information can be found in <a href="../pprdoc/pprdoc.html" target="_top"><i class="citetitle">PPR, a Print Spooler for
+PostScript</i></a>, the <a href="../refman/" target="_top"><i class="citetitle">PPR
+Reference Manual</i></a>, and the <a href="../pprhack/pprhack.html" target="_top"><i class="citetitle">PPR Hackers
+Guide</i></a>.</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="install"></a>Installation</h2></div></div><div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="install-obtaining"></a>Obtaining the <span class="application">PPR</span> Source Code</h3></div></div><div></div></div><p>
+The <span class="application">PPR</span> source code may be obtained by anonymous FTP from
+<a href="ftp://ppr-dist.trincoll.edu/pub/ppr/" target="_top">
+ftp://ppr-dist.trincoll.edu/pub/ppr/</a>.  If you prefer to use
+HTTP, the URL is <a href="http://ppr-dist.trincoll.edu/pub/ppr/" target="_top">
+http://ppr-dist.trincoll.edu/pub/ppr/</a>.
+The file size is about 4 megabytes.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="install-building"></a>Unpacking, Compiling, and Installing <span class="application">PPR</span></h3></div></div><div></div></div><p>
+The <span class="application">PPR</span> source code comes as a tar archive compressed with
+gzip. To unpack it use this command:
+
+</p><pre class="screen">
+# gunzip -c ppr-X.XX.tar.gz | tar xvf -
+</pre><p>
+
+Where X.XX is the <span class="application">PPR</span> version number.  This
+command will uncompress and unpack the source code and deposit it in a
+directory called <tt class="filename">ppr-1.50</tt> which it
+will create in the current directory.</p><p>
+Compiling and installing <span class="application">PPR</span> consists of 4 basic steps:
+
+</p><div class="orderedlist"><ol type="1"><li><p>Running the <b class="command">Configure</b> script</p></li><li><p>Running <b class="command">make</b></p></li><li><p>Running <b class="command">make install</b></p></li></ol></div><p>
+
+These steps are described in detail in the file <a href="../misc/INSTALL.txt" target="_top"><tt class="filename">INSTALL.txt</tt></a> which may
+be found in the top level source code directory.  There you will find list
+the of packages which it is required or recomended that you install before
+building and runing <span class="application">PPR</span>.  That file also has and
+has notes about how PPR gets along with various operating systems.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="install-default-alert-destination"></a>Setting a Default Alert Destination</h3></div></div><div></div></div><p>When <span class="application">PPR</span> detects that something is wrong
+with a printer, it can inform an operator by e-mail. The e-mail address of
+the operator to be informed is specified for each individual printer.  Also
+specified is how long a problem must persist before the operator should be
+alerted.  There are default settings which are copied into the configuration
+of each newly created printer.  As soon as you have installed the spooler
+you should set the default alert settings which will be applied to new
+printers.  You do it with a command like this one:
+
+</p><pre class="screen">
+# ppad new alerts 5 mail alertreaders@myorg.org
+</pre><p>
+
+After this command has been executed, then the configuration of each printer
+you add will be set so that on every fifth printer fault a notice will be
+mailed to <tt class="email">&lt;<a href="mailto:alertreaders@myorg.org">alertreaders@myorg.org</a>&gt;</tt>.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="install-filter-setup"></a>Filter Setup</h3></div></div><div></div></div><p> One of the last things <b class="command">make install</b> does is run
+<b class="command">ppr-index filters</b> The <b class="command">ppr-index filters</b>
+command searches for certain programs which it will be able to use to
+convert files you may want printed to PostScript.  These programs include
+<span class="application">Troff</span>, <span class="application">TeX</span>,
+<span class="application">DVIPS</span>, the <span class="application">NetPBM</span>
+utilities, and the <span class="application">Adobe Acrobat Reader</span>.  For
+those that are found in the current path, PPR generates small shell scripts
+in <tt class="filename">/usr/lib/ppr/filters/</tt>. Later, PPR calls these shell
+scripts to automatically convert input files to PostScript.</p><p>
+If you later add or remove programs which PPR uses or could use as filters,
+you should re-run <tt class="filename">ppr-index filters</tt>.
+</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="start-restart"></a>Starting and Restarting the PPR Spooler</h2></div></div><div></div></div><p>
+When you have finished running the spooler install script, you are ready
+to start the spooler daemons for the first time.
+</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2420136"></a>The Manual Way</h3></div></div><div></div></div><p>
+You can start it manually with the following commands:
+</p><pre class="screen">
+# /usr/lib/ppr/bin/pprd
+# /usr/lib/ppr/bin/papd
+</pre><p>
+The first command starts the spooler daemon, the second starts the server
+for Macintosh clients.  Any daemons needed for AppleTalk should be started
+before starting <b class="command">papd</b>.  For example, if AppleTalk is provided be Netatalk,
+you should start Netatalk's daemon <b class="command">atalkd</b> before starting 
+<b class="command">papd</b>.
+</p><p>
+To shut them down, use these commands:
+</p><pre class="screen">
+# /usr/lib/ppr/bin/papd --stop
+Sending SIGTERM to papd (PID=10163).
+Waiting while papd shuts down....
+Shutdown complete.
+# /usr/lib/ppr/bin/pprd --stop
+Sending SIGTERM to pprd (PID=25524).
+Waiting while pprd shuts down....
+Shutdown complete.
+</pre><p>
+</p><p>
+You may of course use the <b class="command">kill</b> command to kill the processes.
+If you do though, remember that it is important to never kill
+<b class="command">papd</b>
+with the command <b class="command">kill -9</b> or <b class="command">kill -KILL</b> unless gentler means 
+have already failed.
+</p><p>One reason this is important is because, depending on which AppleTalk
+implementation you are using, <b class="command">papd</b> may have to call
+shutdown code to remove the advertised names from the AppleTalk network. If
+killed by SIGKILL, <b class="command">papd</b> will be unable to call the
+shutdown code and the names will remain.  You might then have to stop and
+restart the AppleTalk protocol stack to get rid of them. Until you get rid
+of them, you will be unable to restart <b class="command">papd</b> and any
+Macintosh clients which attempt to print to the now dead names will probably
+crash.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2467734"></a>The Automatic Way</h3></div></div><div></div></div><p>The above paragraphs describe how to start and stop the PPR daemons
+individually with simple Unix commands.  There are other, more automated
+ways to do it. For example, if your system uses a System V style
+<b class="command">init</b>, you can stop all of the PPR daemons and once by
+finding the <tt class="filename">init.d</tt> directory (which is in different
+places in different operating systems) and running the
+<b class="command">ppr</b> script which PPR installed there with the parameter
+<b class="command">stop</b>.  The example below will work on most System V
+derived and recent Linux systems.  Here we start and then stop the PPR daemons:
+
+</p><pre class="screen">
+# /etc/init.d/ppr start
+Starting PPR daemons: pprd papd
+# /etc/init.d/ppr stop
+Stopping PPR daemons: pprd papd
+</pre><p>
+</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cmdline-and-web"></a>PPR's User, Operator, and Administrator Interfaces</h2></div></div><div></div></div><p>There are three principal ways of interacting with
+<span class="application">PPR</span>.  These are the command-line interface, the
+web-browser interface, and the Perl/Tk interface.
+</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2467330"></a>The Command Line Interface</h3></div></div><div></div></div><p>The command-line interface is the most complete.  All of the other
+interfaces use the command-line interface in the background.  The principal
+commands are <b class="command">ppr</b>, <b class="command">ppop</b>, and
+<b class="command">ppad</b>.</p><p>The <b class="command">ppr</b> command is used to submit print jobs.  It
+works much like <b class="command">lpr</b> or <b class="command">lp</b>. If a
+filename is specified on the command line, it is printed, otherwise the data
+to be printed is ready from stdin.  The <tt class="option">-d</tt> is used to
+specify the queue to which to submit the job.  Other options are available
+to control such things as multiple copies, duplexing, and user notification
+of the job's fate.</p><p>The <b class="command">ppop</b> command is the command which users and
+operators use to control the spooler.  All users can list queues delete,
+move, hold, etc. their own jobs.  Users who have been granted operator's
+rights can do the same to anyone's job.  They can also mount forms, start
+and stop printers, and perform similiar tasks that don't alter the spooler
+configuration.  A user can be granted operator access by adding his username
+to <tt class="filename">/etc/ppr/acl/ppop.allow</tt>. </p><p>The <b class="command">ppop</b> command is structured as a series of
+subcommands.  For example, <b class="command">ppop list</b> will list a queue
+while <b class="command">ppop cancel</b> will cancel a job.</p><p>The <b class="command">ppad</b> command is the one which the system
+administrator uses to alter the spooler's configuration.  Ordinary users 
+can use it to view but not alter the spooler configuration.  Users who have
+been granted spooler administrator access by adding their usernames to 
+<tt class="filename">/etc/ppr/acl/ppad.allow</tt> can alter the spooler
+configuration.  For example, they can add and delete printers.</p><p>Like the <b class="command">ppop</b> command, the <b class="command">ppad</b>
+command is a container for many subcommands.  For example, <b class="command">ppad
+show</b> will display the configuration of a printer while
+<b class="command">ppad comment</b> will change its description.</p><p>This manual will provide many examples of the use of these commands.
+Complete explanations of all of their options and subcommands can be found
+in their man pages.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2468159"></a>The Web-Browse Interface</h3></div></div><div></div></div><p>The web-browser interface is the second most complete.  It provides a
+way to manage jobs and create, modify, and delete print queues.  It does not
+provide a way to submit jobs other than test pages.  In a modern browser
+such as <span class="application">Mozilla</span>, the interface looks more like a
+modern GUI than a typical web-browser interface. </p><p>One reaches the web-browser interface by connecting to port 15010 on
+the print server.  This is illustrated in figure <a href="#web-start" title="Figure 1. Opening the PPRWeb-Browser Interface">Figure 1</a>
+below.</p><div class="figure"><a name="web-start"></a><p class="title"><b>Figure 1. Opening the <span class="application">PPR</span>Web-Browser Interface</b></p><div class="screenshot"><div><img src="web_start.png" alt="Opening the PPRWeb-Browser Interface"></div></div></div><p>The first page which one sees provides links to a number of things
+including <span class="application">PPR</span> documentation and the PPR
+web-browser interface.  The web browser interface is shown in figure
+<a href="#web-control" title="Figure 2. PPR's Web Control Panel">Figure 2</a> below.</p><div class="figure"><a name="web-control"></a><p class="title"><b>Figure 2. <span class="application">PPR</span>'s Web Control Panel</b></p><div class="screenshot"><div><img src="web_control.png" alt="PPR's Web Control Panel"></div></div></div><p>Some of the operations which you can perform using the web interface
+require authentication and authorization.  If you are running the web
+browser on a Linux system and connecting to the same system using the
+address <tt class="literal">localhost</tt>, then <span class="application">PPR</span>
+will be able to determine which user is on the other browser side of the
+connection.  Under any other circumstance, you will have to present a
+username and password.</p><p>The PPR web-browser interface will not accept your system password. 
+It could only do so if you were to send your password over the net where it
+would be succeptible to eavesdropping.  Instead it uses what is known as
+"digest" HTTP authentication.  In this sceme, your browser proves to the
+server that you have told it your password by treating it as a number and
+answering obscure questions about its mathmatical properties.  However, in
+order to participate in this game, the server needs to have your password
+encoded in a particular way.  The upshot is that you must use a special
+password setting program to set the password for the PPR web-browser
+interface.  Actually, the first time, a system administrator (root or
+someone listed in <tt class="filename">/etc/ppr/acl/passwd.allow</tt> must do
+this for you, like this:
+
+</p><pre class="screen">
+# ppr-passwd --add jjones
+</pre><p>
+
+</p><p>All authenticated users have the same level of access as they would
+have at the command line.  This means that they can do things to their own
+jobs, but everthing else, such as the spooler configuration, is read-only
+for them.  A user can be granted a greater level of access by adding him to
+the access control lists for the <b class="command">ppop</b> and
+<b class="command">ppad</b> commands as described above.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2468447"></a>The Perl/Tk Interface</h3></div></div><div></div></div><p>The Perl/Tk interface is the least mature.  It currently provides a
+way to print files, view and manage queues, view printer status, and start
+and stop printers.  It does not provide any way to alter the spooler
+configuration.  There are also some gaps in the functions which it does
+provide.</p><div class="figure"><a name="perltk-control"></a><p class="title"><b>Figure 3. The Perl/Tk Control Panel</b></p><div class="screenshot"><div><img src="perltk_control.png" alt="The Perl/Tk Control Panel"></div></div></div></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="adding"></a>Adding Printers</h2></div></div><div></div></div><p>This section has several parts. This is because adding printers
+may be a multi-step process. For example, you might add a printer
+to <span class="application">PPR</span>, them make it a member of a
+<span class="application">PPR</span> group, then tell
+<span class="application">Samba</span> about it, then add it to the printers
+shared by PPR's AppleTalk print server.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="adding-spooler"></a>Adding Printers to the Spooler</h3></div></div><div></div></div><p>Printers may be added without stopping the
+<span class="application">PPR</span> spooler. A new printer queue is created
+using the command <b class="command">ppad interface</b>. This command sets
+the interface program and address for a printer queue. An interface is
+a the program which <span class="application">PPR</span> uses to communicate
+with the printer. A good example is the one called
+<tt class="literal">atalk</tt>. The <tt class="literal">atalk</tt> interface
+allows <span class="application">PPR</span> to print on <span class="productname">Apple
+LaserWriters</span>&#8482; and other printers which implement Apple's
+Printer Access Protocol (PAP), such as many QMS and HP
+printers.</p><p>Interface may sometimes require the settings of options in
+addition to the address. In the sections below, a few of the more
+often required options will be mentioned, but you may later wish to
+have a look at the <a href="../refman/ppad-interfaces.8.html" target="_top">ppad-interfaces(8)
+manpage</a> which is the definitive reference for interface
+programs and their options. It also describes additional interface
+programs which are not mentioned here.</p><p>In the sections below we will discuss some of the more popular
+interface programs and explain how to use them. We will show you how
+to use the <b class="command">ppad</b> to create a new printer queue,
+choose an interface, and set other options.</p><p>However, you may find it easier to use the web interface.
+<span class="application">PPR</span>'s web interface provides an add printer
+wizard which will present you with a series of questions and then
+compose and execute the necessary <b class="command">ppad</b> commands. It
+will even show you the commands it executes in case you are curious or
+wish to incorporate them into a script. An early screen of the Add
+Printer Wizard is shown in figure <a href="#web-prn-addwiz" title="Figure 4. Choosing the Interface in the Add Printer Wizard">Figure 4</a>. To
+reach the Add Printer Wizard, go to the PPR Web Control Panel and
+click on the icon labeled "Add a Printer".</p><div class="figure"><a name="web-prn-addwiz"></a><p class="title"><b>Figure 4. Choosing the Interface in the Add Printer Wizard</b></p><div class="screenshot"><div><img src="web_prn_addwiz.png" alt="Choosing the Interface in the Add Printer Wizard"></div></div></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-atalk"></a>Adding a Printer With an AppleTalk Interface</h4></div></div><div></div></div><p>Before you can add an AppleTalk connected printer to
+<span class="application">PPR</span> you must determine its complete AppleTalk name.
+The complete AppleTalk name has three parts. The first is the printer's
+individual name, this is the name you see in the Macintosh Chooser. The second
+part is the AppleTalk type which is almost certainly
+<tt class="literal">LaserWriter</tt>. The third part is the AppleTalk zone which you
+can also find in the Chooser. HP printers with Jetdirect cards will list their
+AppleTalk names and zones on the test page. Having determined this informatoin
+we put it all together as part of the <b class="command">ppad interface</b>
+command, like so:
+
+</p><pre class="screen">
+# ppad interface myprn atalk "Joe's Mac Printer:LaserWriter@CC Zone"
+</pre><p>
+
+Assuming it does not exist already, this command creates a new printer
+queue called <tt class="literal">myprn</tt>.  Its AppleTalk name, from the
+Chooser, is <tt class="literal">Joe's Mac Printer</tt>.  The AppleTalk type is
+<tt class="literal">LaserWriter</tt>. The zone is <tt class="literal">CC Zone</tt>.  (If
+the printer queue did exist already, its configuration would be modified. 
+This will be covered in a later section.)</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-interface-atalk-hiding"></a>Hiding an AppleTalk Printer</h4></div></div><div></div></div><p>You may wish to prevent Macintosh users from bypassing the
+<span class="application">PPR</span> print queue and printing to the printer
+directly as they could do if they could choose it in the Chooser.  You can
+hinder them by hidding the printer from the Chooser. 
+<span class="application">PPR</span> hides an AppleTalk printer from the chooser
+by changing its AppleTalk type.  This works because the Macintosh
+LaserWriter driver only lists network names with a type of
+<tt class="literal">LaserWriter</tt>.  If you ask <span class="application">PPR</span>
+to hide a printer, then every time it sends a job to the printer it will
+check if it is hidden and hide it if it is not.  However, the AppleTalk type
+will revert to <tt class="literal">LaserWriter</tt> and the printer will thus
+become unhidden every time the printer is turned off and back on
+again.</p><p>To instruct <span class="application">PPR</span> to hide the printer, simply
+enter a string other than <tt class="literal">LaserWriter</tt> for the
+<i class="replaceable"><tt>type</tt></i> part of the address.  Whenever
+<span class="application">PPR</span> tries to send a job to the printer, it will
+first attempt to find it using the type you specify.  If that fails,
+<span class="application">PPR</span> will try again using a type of
+<tt class="literal">LaserWriter</tt>.  If the printer is found with a type of
+<tt class="literal">LaserWriter</tt> (i.e., it isn't hidden),
+<span class="application">PPR</span> will change the type to whatever you
+specified.  For example, if we wanted to hide a printer, we could enter its
+address using this command:
+
+</p><pre class="screen">
+# ppad interface myprn atalk "Joe's Mac Printer:LaserShared@CC Zone"
+</pre><p>
+
+</p><p>The exact type name you use to hide a printer matters little unless
+you want another spooler to be able to print to it at the same time.  In
+that case, you should use the same type name as that spooler will use.  The
+type <tt class="literal">ATTShared</tt> is compatible with the NCR server for
+Macintosh Clients.  The name <tt class="literal">LaserShared</tt> is said to be
+used by certain Apple spoolers.  When the Windows NT spooler 'captures' a
+printer it changes the type name of the printer to the computer name of the
+machine the NT spooler is running on. For example, if
+<span class="application">PPR</span> is sharing our example printer with an NT
+computer name <tt class="literal">ALICE</tt> which has captured it, this would be
+the command to use:
+
+</p><pre class="screen">
+# ppad interface myprn atalk "Joe's Mac Printer:ALICE@CC Zone"
+</pre><p>
+
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-tcpip"></a>Adding a TCP/IP Connected Printer</h4></div></div><div></div></div><p>The interface <tt class="literal">tcpip</tt> can be used to print to TCP/IP
+connected printers using the SocketAPI and AppSocket protocols.  HP printers
+with <span class="productname">JetDirect</span>&#8482; cards implement SocketAPI.  To set
+up an <span class="productname">HP 4M+</span>&#8482; we might use this command:
+
+</p><pre class="screen">
+# ppad interface my4m tcpip my4m.prn.trincoll.edu:9100
+</pre><p>
+
+In this example, <tt class="literal">my4m</tt> is the name of the queue we are
+creating. <tt class="systemitem"> my4m.prn.trincoll.edu</tt>
+is the DNS name of the printer.  We could have used the IP address instead
+if we had wished.  The number <tt class="literal">9100</tt> is the port that the
+<tt class="literal">tcpip</tt> interface should connect to.  (On a JetDirect card
+port 9100 accepts a data stream in the same format as the serial or parallel
+interface would want.)</p><p>We can also use this interface to print to Extended Systems Pocket
+Print Servers.  These devices are small boxes with an Ethernet port on one
+end and a parallel port connector on the other.  In their default
+configuration, they listen for SocketAPI connections on TCP port 9100. 
+However, since the parallel port on these print server is unidirectional,
+they can only convey data from the spooler to the printer and not from the
+printer to the spooler.  Therefore we must tell
+<span class="application">PPR</span> not to expect to expect to receive any sort
+of data in reply from the printer.  Here are the commands:
+
+</p><pre class="screen">
+# ppad interface qmsps410 tcpip qmsps410.prn.trincoll.edu:9100
+# ppad feedback qmsps410 false
+</pre><p>
+
+</p><p>Setting <tt class="option">feedback</tt> to <tt class="literal">false</tt> if the
+communications channel does not support two-way communication is very
+important.  If you fail to do so, <span class="application">PPR</span> will almost
+certainly attempt operations, such as queries and handshaking, which require
+two way communications.  The result will be that the queue will get stuck,
+either before printing anything, or after the first job has been printed. 
+If this happens, you must forcibly halt the queue, change the setting, and
+restart the queue, like this:
+
+</p><pre class="screen">
+# ppop halt qmsps410
+# ppad feedback qmsps410 false
+# ppop start qmsps410
+</pre><p>
+
+</p><p>However, you should not get in the habit of setting
+<tt class="option">feedback</tt> to <tt class="literal">false</tt> for no reason.  Setups
+with <tt class="option">feedback</tt> set to <tt class="literal">false</tt> should be
+considered crippled.  If a printer doesn't support two-way communication
+with a given interface, such as <tt class="literal">tcpip</tt>, you should
+consider usinging a different interface, such as <tt class="literal">atalk</tt>. 
+Among the harmful effects of lack of two-way communication is that failure
+of the job due to PostScript errors will not be detected.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-simple"></a>Using a Printer Connected to a Parallel or USB Port (Old Method)</h4></div></div><div></div></div><p><span class="application">PPR</span> provides a simple (even simplistic)
+interface program which can be used to communicate with a printer connected
+a port on the print server, such as a parallel or USB port.  It is called
+<tt class="literal">simple</tt>.  When printing through a server port port one
+must be sure that the user <tt class="literal">ppr</tt> has permission to write to
+the port.  This is one way you could set it up a print queue for a parallel
+port:
+
+</p><pre class="screen">
+# chown ppr /dev/lp0
+# chmod 600 /dev/lp0
+# ppad interface nearprn simple /dev/lp0
+</pre><p>
+
+</p><p>This interface program does not support bidirectional communication,
+so <span class="application">PPR</span> will not detect PostScript errors when
+printing through this interface.  The default <tt class="option">feedback</tt>
+setting for this interface program is <tt class="literal">false</tt>, so there is
+no need to set it with <b class="command">ppad feed</b>.  The
+<tt class="literal">simple</tt> interface program is not able to read the printer
+status lines of a parallel port.  These status lines often convey valuable
+information such as that the printer is out of paper.  Due these
+limitations, you should use the <tt class="literal">simple</tt> interface to print
+to parallel and USB ports only if the <tt class="literal">parallel</tt> and
+<tt class="literal">usblp</tt> interface programs won't work on your
+system.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-parallel"></a>Using a Printer Connected to a Parallel Port (New Method)</h4></div></div><div></div></div><p><span class="application">PPR</span> also has an interface program designed
+especially for parallel ports. It is called <tt class="literal">parallel</tt>. 
+When printing through a <span class="hardware">parallel port</span> we must be sure
+that the user <tt class="literal">ppr</tt> has permission to write to the port.
+This is one way you could set it up:
+
+</p><pre class="screen">
+# chown ppr /dev/lp0
+# chmod 600 /dev/lp0
+# ppad interface nearprn parallel /dev/lp0
+</pre><p>
+
+</p><p>The default for this interface is <tt class="option">feedback</tt>
+<tt class="literal">false</tt>.  If your printer and operating system support
+bidirectional parallel port operation, then you should definitely inform
+<span class="application">PPR</span> of the fact using a command like this one:
+
+</p><pre class="screen">
+# ppad feedback nearprn true
+</pre><p>
+
+If you do this, then <span class="application">PPR</span> will be able to detect
+job failures due PostScript errors.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-usblp"></a>Using a Printer Connected to a USB Port (New Method)</h4></div></div><div></div></div><p><span class="application">PPR</span> provides an interface for USB-connected
+printers.  It is still experimental and its features subject to change, so
+about all we can say about it is that you might set it up like this:
+
+</p><pre class="screen">
+# chown ppr /dev/usb/lp0
+# chmod 600 /dev/usb/lp0
+# ppad interface nearprn usblp /dev/usb/lp0
+</pre><p>
+
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-serial"></a>Using a Printer Connected to a Serial Port</h4></div></div><div></div></div><p><span class="application">PPR</span> has an interface called <tt class="literal">serial</tt> for sending jobs
+to printers connected to the print server's serial ports.  As with the
+<tt class="literal">parallel</tt> interface, you must set the file permissions on
+the device file in the <tt class="filename">/dev/</tt>
+directory so that the user <tt class="literal">ppr</tt> can write to the port. 
+You will also want to set the baud rate:
+
+</p><pre class="screen">
+# chown ppr /dev/tty0
+# chmod 600 /dev/tty0
+# ppad interface nearprn serial /dev/tty0
+# ppad options nearprn 'speed=9600 bits=8 parity=none'
+</pre><p>
+
+</p><p> This may well be the most difficult interface to set up because of
+the lack of standards for connecting printers to RS-232 ports.  The problem
+is that RS-232 was originally designed with but one purpose and that was to
+connect a teletype machine to a modem.  It says nothing about connecting
+printers to computers.  Thus there is a lack of consistency in the way
+RS-232 connection printers implement handshaking and flow control.  To
+describe the RS-232 interface, the construction of null modem cables, the
+use of breakout boxes for troubleshooting and the quirks of the serial
+driver in varous Unix variants would require a document much larger than
+this one and is a task to which the author of this document does not feel
+himself equal.  Because of the the potential complexity of serial connexions,
+this interface has many options, only three of which have been hinted at
+in the example above.  The remainder of the options are described in the 
+<a href="../refman/ppad.8.html" target="_top">ppad(8) manpage</a>.
+</p><p>RS-232 ports are invariably bidirectional, so the default for
+<tt class="option">feedback</tt> for this interface is
+<tt class="literal">true</tt>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-inteface-other"></a>Adding Printers With Other Connexion Methods</h4></div></div><div></div></div><p>To learn about the interfaces which support other means of connexion,
+refer to the <a href="../refman/ppad-interfaces.8.html" target="_top">ppad-interfaces(8) manpage</a>. 
+The manpage also provides more details about the features and options of the
+interfaces described above.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-ppd"></a>Selecting a PPD File</h4></div></div><div></div></div><p>Once the printer has been added, you should choose a PPD file that
+accurately describes and inform <span class="application">PPR</span> of your
+choice.  Likely you will choose one of the files in <tt class="filename">/usr/share/ppr/ppd/</tt>.  The files in this
+directory have descriptive names.  A print queue's PPD filename is set with the
+<b class="command">ppad ppd</b> command:
+
+</p><pre class="screen">
+# ppad ppd myprn "QMS-PS 410"
+</pre><p>
+
+</p><p>Using the correct PPD file is very important since the wrong PPD file
+can prevent printer features such as multiple input trays and duplexing from
+working.  If you cannot find a PPD file which was designed for the precise
+make and model of your printer, try to find one that is close.  It is
+important not to use the PPD file for a level 2 PostScript printer with a
+level 1 PostScript printer.  Also, the PPD file should define the bins which
+really exist on your printer and should have the correct code for selecting
+them.  Finally, it is best that the font list be correct.  A font list which
+leaves some fonts out is probably better than one which names fonts the
+printer does not have.  Here are some PPD files you might try if you don't
+have anything closer:</p><div class="variablelist"><dl><dt><span class="term"><tt class="filename">Apple LaserWriter II NT</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">Personal LaserWriter 320</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet IIISi PostScript</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet 4Si 4SiMX PS 600dpi</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet 4</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet 4M DSC</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet 4 Plus</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet 4M Plus DSC</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">QMS-PS 410</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">QMS-PS 810</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">QMS-PS 820</tt></span></dt><dd></dd></dl></div><p>If you choose either the <tt class="filename">HP LaserJet 4M DSC</tt> or
+<tt class="filename">HP LaserJet 4M Plus DSC</tt> PPD file you must make sure
+your clients are using the vary same PPD file and not the one supplied by
+HP.  If you forget, your users won't be able to select bins
+correctly.</p><p>If you can not find anything that is close, the printer manufacturer
+may be able to supply a suitable PPD file.  Very often it can be found on
+the Macintosh or MS-Windows driver diskettes which come with the printer.  If
+not, you may be able to obtain a suitable file from <a href="ftp://ftp.adobe.com/" target="_top">ftp://ftp.adobe.com/</a>.</p><p>If you are really, abitious, you can obtain the 
+PostScript Printer Description File Format Specification from
+<a href="http://partners.adobe.com/asn/developer/PDFS/TN/5003.PPD_Spec_v4.3.pdf" target="_top">
+http://partners.adobe.com/asn/developer/PDFS/TN/5003.PPD_Spec_v4.3.pdf</a>. 
+That document, together with a good printer manual, will give you the
+information you need to write your own PPD file or to modify an existing one
+to work with your printer.</p><p>Any new PPD files should be converted to Unix line termination (FTP
+will do this for you if you transfer them in ASCII mode). 
+You may put new PPD files in a directory
+other than <tt class="filename">/usr/share/ppr/ppd/</tt>,
+as long as you specify the path in the <b class="command">ppad ppd</b> command. 
+When <span class="application">PPR</span> opens the PPD file, PPD file names
+starting with <tt class="filename">/</tt> are used as is, others are looked up
+in the PPD file index created by <b class="command">ppr-index ppds</b>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-comment"></a>Adding a Comment</h4></div></div><div></div></div><p>
+It is recomended that you set the comment field in each printer's
+configuration. You set it like this:
+
+</p><pre class="screen">
+# ppad comment myprn 'My very own printer, but you may use it'
+</pre><p>
+
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-ghostscript"></a>Using <span class="application">Ghostscript</span> with <span class="application">PPR</span></h4></div></div><div></div></div><p>Using <span class="application">Ghostscript</span>, a freely available
+PostScript interpreter, it is possible to print PostScript jobs on
+non-PostScript printers.  This is especially useful for driving inexpensive
+inkjet printers connected over parallel or USB cables.  Of course, large
+laser printers and network printers will also work.  The only requirement is
+that the communications path have sufficient bandwidth to quickly transfer
+the large bitmaps produced by <span class="application">Ghostscript</span>.</p><p>Previous versions of <span class="application">PPR</span> had special
+printer interface wrapper programs which accepted PostScript from PPR,
+processed it with <span class="application">Ghostscript</span>, and sent the <span class="application">Ghostscript</span> output to the
+printer by using one of the real interface programs.  However, these special
+interface wrapper programs are obsolete.  We will describe only the new
+mechanism here.</p><p><span class="application">PPR</span>assumes that you have installed
+<span class="application">Ghostscript</span> and the
+<span class="application">Ghostscript</span> printer drivers that you intend to
+use. <span class="application">PPR</span> can use any compiled-in
+<span class="application">Ghostscript</span> driver as well as CUPS and IJS
+drivers including those from HP and the Gimp Print project.</p><p>It is easiest to configure a printer queue to use
+<span class="application">Ghostscript</span> is to use a special PPD file.  These
+PPD files describe the capabilities of the
+printer-<span class="application">Ghostscript</span>-driver combination and have a
+special line begining with <tt class="literal">*pprRIP:</tt> which tells
+<span class="application">PPR</span> to use Ghostscript as the RIP (Raster Image
+Processor) and which driver and options to select.  For example, these
+commands will set up an <span class="productname">Epson Stylus C62</span>&#8482; attached
+to the first parallel port:
+
+</p><pre class="screen">
+# ppad interface color_inkjet /dev/lp0
+# ppad ppd color_inkjet "Epson Stylus C62 Ghostscript"
+</pre><p>
+
+Assuming you have the <span class="application">Gimp Print</span> IJS drivers
+installed, that is all you have to do.
+</p><p>Here are the special PPD files supplied with
+<span class="application">PPR</span>:
+
+</p><div class="variablelist"><dl><dt><span class="term"><tt class="filename">HP DeskJet 500 Ghostscript</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP DeskJet 550C Ghostscript</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">HP LaserJet III Ghostscript</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">Epson Stylus C62 Ghostscript</tt></span></dt><dd></dd><dt><span class="term"><tt class="filename">NEC Pinwriter 6 Ghostscript</tt></span></dt><dd></dd></dl></div><p>
+
+If this selection seems a little limited, it is because these PPD files were
+built by hand for the printers which <span class="application">PPR</span>'s author
+used.  He hopes to include a broader selection in the future.</p><p>If you have <a href="http://www.cups.org" target="_top">CUPS</a> installed,
+you can use its drivers for HP PCL, Epson-compatible dotmatrix, and Epson
+Stylus printers simply by selecting the cooresponding PPD file as supplied
+with CUPS.  These are the PPD files supplied with CUPS version 1.1.16:
+
+</p><pre class="screen">
+/usr/share/cups/model/deskjet.ppd
+/usr/share/cups/model/deskjet2.ppd
+/usr/share/cups/model/dymo.ppd
+/usr/share/cups/model/epson24.ppd
+/usr/share/cups/model/epson9.ppd
+/usr/share/cups/model/laserjet.ppd
+/usr/share/cups/model/okidat24.ppd
+/usr/share/cups/model/okidata9.ppd
+/usr/share/cups/model/stcolor.ppd
+/usr/share/cups/model/stcolor2.ppd
+/usr/share/cups/model/stphoto.ppd
+/usr/share/cups/model/stphoto2.ppd
+</pre><p>
+
+</p><p><span class="application">PPR</span> understands the extra information in a
+<span class="application">CUPS</span>-<span class="application">Ghostscript</span> PPD
+file and can invoke the correct driver without additional help.  For
+example, if we want to drive a <span class="productname">HP LaserJet 4</span>&#8482; that
+doesn't have the PostScript option installed, but does have a JetDirect
+card, we could set it up with these commands:
+
+</p><pre class="screen">
+# ppad interface johnsprn tcpip johnsprn.prn.notacorp.com:9100
+# ppad ppd johnsprn /usr/share/cups/model/laserjet.ppd
+</pre><p>
+
+That really is all there is to it.
+</p><p>We absolutely must mention the Foomatic project. Foomatic is an effort to
+catalog as many printers and Ghostscript drivers as possible in an XML
+database. This database is used to generate PPD file which, when used together
+with a special Perl script that invokes Ghostscript, can support a huge list of
+printers. Instructions for using Foomatic with PPR can be found at <a href="http://www.linuxprinting.org/ppr-doc.html" target="_top">
+http://www.linuxprinting.org/ppr-doc.html</a>.</p><p>Your final option for <span class="application">Ghostscript</span> RIP
+support is to choose a generic PPD file such as <tt class="filename">HP LaserJet 4M
+DSC</tt> and then use the <b class="command">ppad rip</b> command to
+select the <span class="application">Ghostscript</span> driver and options.  For
+example:
+
+</p><pre class="screen">
+# ppad ppd myprn "HP LaserJet 4M Plus DSC"
+# ppad rip ppr-gs -sDEVICE=ljet4
+</pre><p>
+
+You should refer to the <a href="../refman/ppad.8.html" target="_top">ppad(8)
+manpage</a> for a more complete discussion of <b class="command">ppad
+rip</b>.
+
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="adding-viewing-config"></a>Viewing the Configuration</h4></div></div><div></div></div><p>
+You may view a printer's configuration with the <b class="command">ppad show</b> command, like
+this:
+
+</p><pre class="screen">
+# ppad show chipmunk
+Printer name: chipmunk
+  Comment: David Chappell's printer
+Interface: atalk
+  Address: "Mac Laser Printer :LaserWriter@MCEC"
+  Options:
+  JobBreak: signal (by default)
+  Feedback: yes (by default)
+  Codes: Binary (by default)
+PPDFile: QMS-PS 800 II
+  Default Filter Options: level=1 colour=False resolution=300 freevm=402509
+    mfmode=CanonCX
+  Bins:
+  OutputOrder: ppd
+Alert interval: 13 (send alert every 13 errors)
+  Alert method: mail
+  Alert address: David.Chappell@trincoll.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: no charge
+Switchset:
+</pre><p>
+
+</p><p>Some of these configuration options which you see in the <b class="command">ppad
+show</b> output have already been explained, all of them
+are described in the <a href="../refman/ppad.8.html" target="_top">ppad(8)
+manpage</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2470703"></a>Deleting a Printer</h4></div></div><div></div></div><p>If a printer queue is no longer needed it may be deleted like this:
+</p><pre class="screen">
+# ppad delete myprn
+</pre><p>
+</p></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="adding-groups"></a>Making Groups of Printers</h3></div></div><div></div></div><p>
+You may wish to form groups of printers.  A group is assigned a name and
+member printers are specified.  Jobs may be submitted to the group and PPR will
+decide which printer the job will be printed on. It is simplest if all the
+member printers are of the the same make and model, but PPR can often smooth
+over the differences, especially when using automatic bin selection and
+reasonably good printer drivers such as LaserWriter 8.  A group is formed when
+the first member is assigned.  Members are assigned to a group like this:
+</p><p>
+</p><pre class="screen">
+# ppad group add ourgroup myprn
+# ppad group add ourgroup yourprn
+</pre><p>
+</p><p>
+Members may be removed from groups like this:
+</p><p>
+
+</p><pre class="screen">
+# ppad group remove ourgroup myprn
+</pre><p>
+
+</p><p>
+Removing all members from a group does not delete it. A group is deleted
+like this:
+</p><p>
+
+</p><pre class="screen">
+# ppad group delete ourgroup
+</pre><p>
+
+</p><p>
+Members may be added and removed even while jobs are being printed.  If a
+printer is removed while it is printing a job for that group, it will finish
+that job, but it will not print any more jobs for that group.  If a printer
+is added, it will be used as soon as it is idle and there is a job which
+needs a printer. If the group has no members, its jobs will not be printed
+until members are added.
+</p><p>
+It is recomended that you set a group's comment
+field.  The comment field is set in this manner:
+</p><p>
+
+</p><pre class="screen">
+# ppad group comment ourgroup 'The printers we share'
+</pre><p>
+
+</p><p>
+Each group has a parameter called <tt class="option">Rotate</tt>.  If
+<tt class="option">Rotate</tt> is
+<tt class="literal">false</tt>, then when the time comes to print a job,
+<span class="application">PPR</span> uses the first idle
+printer, starting with the first member of the group.  This will probably mean
+that the printers at the begining of the group's members list will get used
+more often.  If <tt class="option">Rotate</tt> is set to <tt class="literal">true</tt>, PPR will try to use the
+printers in round-robin fashion.  <tt class="option">Rotate</tt> is
+<tt class="literal">true</tt> by default, it may
+be set to <tt class="literal">false</tt> with a command like this one:
+</p><p>
+
+</p><pre class="screen">
+# ppad group rotate ourgroup false
+</pre><p>
+
+</p><p>
+The configuration of a group may be viewed with the <b class="command">ppad group
+show</b>
+command, like this:
+</p><p>
+
+</p><pre class="screen">
+# ppad group show ourgroup
+Group name: ourgroup
+Comment: A printer at random
+Members: myprn, yourprn
+Rotate: True
+Default Filter Options:
+Switchset:
+</pre><p>
+
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="adding-samba"></a>Adding <span class="application">PPR</span> Printers to <span class="application">Samba</span></h3></div></div><div></div></div><p>If you are using the SMB server called
+<span class="application"><span class="application">Samba</span></span> you can use it to share <span class="application">PPR</span> printers.  It
+is recomended that you use <span class="application">Samba</span> version 1.9.18 or later.  For information
+about obtaining refer to <a href="http://www.samba.org/" target="_top">http://www.samba.org/</a>.</p><p>
+To share <span class="application">PPR</span> printers through <span class="application">Samba</span>, you must add a few lines to
+<span class="application">Samba</span>'s configuration file.  <span class="application">Samba</span>'s configuration file is often called
+<tt class="filename">/usr/local/samba/lib/smb.conf</tt>.
+</p><p>
+Somewhere after the section called <tt class="literal">[global]</tt> you should add two lines
+which read:
+</p><p>
+
+</p><pre class="screen">
+include = /usr/lib/ppr/lib/smb-protos.conf
+include = /etc/ppr/smb-include.conf
+</pre><p>
+
+</p><p>
+After you have modified <tt class="filename">smb.conf</tt>, you should run
+<b class="command">ppr2samba</b> which is a utility which creates the file
+<tt class="filename">/etc/ppr/smb-include.conf</tt>.  This file will contain a
+<span class="application"><span class="application">Samba</span></span> share
+definition section for each printer and group you have set up in <span class="application">PPR</span>.
+You should re-run <b class="command">ppr2samba</b> after every time you create or delete a
+printer or group in <span class="application">PPR</span>.
+</p><p>
+To allow guest users to have meaningful names in the queue listing and to
+delete their jobs, you should add the <span class="application">Samba</span> guest user to the access control
+file <tt class="filename">/etc/ppr/acl/pprprox.allow</tt>.  All that is needed is a line with
+the user name on it.
+</p><p>
+This procedure will share all <span class="application">PPR</span> printers through <span class="application">Samba</span>.  If you want to
+exclude certain printers you should refer to the ppr2samba(8) man page.
+</p><p>You should also refer to <a href="../refman/ppr2samba.8.html" target="_top">the
+ppr2samba(8) man page</a> if you want to set up special features for
+public access computers or if you want to set up <span class="application">Samba</span> so it can offer
+printer drivers to <tt class="systemitem">Microsoft Windows
+95</tt> clients for automatic installation.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="adding-papd"></a>Adding PPR Printers to the PPR AppleTalk Server</h3></div></div><div></div></div><p>Sharing a printer with Macintosh clients over AppleTalk is simple.  Simply
+use a command like this:
+</p><p>
+</p><pre class="screen">
+# ppad addon myprn "My Printer"
+</pre><p>
+</p><p>To share a group, do this:</p><p>
+</p><pre class="screen">
+# ppad group addon ourgroup papname "Our Group"
+</pre><p>
+</p><p>If you can't see the new names in the chooser within a minute or so, make sure that
+<b class="command">papd</b> is running.  If it is, it may not be able to automatically detect
+that the configuration has changed.  Try doing this:
+</p><p>
+</p><pre class="screen">
+# /usr/lib/ppr/bin/papd --reload
+</pre><p>
+</p><p>If that doesn't do the trick, you may find clues in
+<tt class="filename">/var/spool/ppr/logs/papd</tt>.  You can use this command to
+display the end of it:</p><p>
+</p><pre class="screen">
+# /usr/lib/ppr/bin/papd --tail
+</pre><p>
+</p>
+
+This will display the last few lines of the file and then wait, displaying new
+lines as they are added.
+
+</div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="adding-lprsrv"></a><span class="application">PPR</span>'s LPD (RFC 1179) Server</h3></div></div><div></div></div><p> An LPD server, called <b class="command">lprsrv</b> is provided with PPR. 
+This server conforms to the remote printing protocol described in RFC 1179. 
+When this server receives a job for a PPR printer, it invokes
+<b class="command">ppr</b> and passes the file to it.  If
+<span class="application">PPR</span>'s LPD server receives a job for queue which
+is not defined in PPR, it passes the job to the system's normal print
+spooler. </p><p><span class="application">PPR</span>'s LPD server doesn't require much
+set up since it simply shares all of your <span class="application">PPR</span>
+printers and all of the native spooling system's printers. </p><p>Before using <span class="application">PPR</span>'s LPD server, it is
+necessary to disable any LPD server you are currently using.  
+Once any pre-existing LPD server is disabled, restart <b class="command">pprd</b>
+so that it can start accepting connexions on port 515 and launching
+<b class="command">lprsrv</b> to handle them.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="adding-autobin"></a>Automatic Bin Selection
+</h3></div></div><div></div></div><p>You must decide if you want to use PPR's automatic bin selection features on
+a certain printer.  If you do, you must specify the names of the bins on the
+printer and the type of paper in each bin.  If you do not tell PPR that the
+printer has bins, PPR will ignore the subject.  It will assume that
+the printer has the proper paper to print any job you throw at it.  If you tell
+PPR the name of each bin and the kind of paper, PPR will scrutenize each job
+and print it only when the required paper is mounted on one of the bins.</p><p>The easiest way to tell PPR what bins the printer has is to instruct it to read the
+list from the PPD file.  The command to do this is:
+
+</p><pre class="screen">
+# ppad bins ppd myprn
+</pre><p>
+</p><p>When this is done, you can view the list you got with the command
+<b class="command">ppad show</b>:
+
+</p><pre class="screen">
+# ppad show myprn
+Printer name: myprn
+Comment: My very own printer
+Interface: atalk
+Address: Keep Out:LaserWriter@Clubhouse
+Options:
+JobBreak: signal/pjl
+Feedback: yes (by default)
+Codes: Binary (by default)
+Alert interval: 5 (send alert every 5 errors)
+Alert method: mail
+Alert address: alertreaders@oldivy.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: none
+PPDFile: HP LaserJet 4M DSC
+Bins: Upper, Lower, MP, Envelope
+OutputOrder: ppd
+Default Filter Options: level=2 colour=False resolution=600 freevm=679680
+    mfmode=ljfour
+Switchset:
+</pre><p>
+</p><p>
+You can then delete any bin names which represent hardware options you have
+not chosen to install:
+
+</p><pre class="screen">
+# ppad bins delete myprn Envelope
+# ppad bins delete myprn Lower
+</pre><p>
+</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="job-submit"></a>Submitting Jobs to PPR</h2></div></div><div></div></div><p>All jobs enter <span class="application">PPR</span>'s queue through the program
+<b class="command">ppr</b>.  The Macintosh print server <b class="command">papd</b> invokes 
+<b class="command">ppr</b> as do, <a href="http://www.samba.org" target="_top"><span class="application">Samba</span></a> and the
+LPR/LPD compatible server <b class="command">lprsrv</b>.</p><p>Unix users invoke <b class="command">ppr</b> (the program, not the spooler
+system) directly. To make this easier, <tt class="filename">/usr/bin/ppr
+</tt> is a symbolic link to <tt class="filename">/usr/ppr/bin/ppr</tt>. For a
+complete description of <b class="command">ppr</b>'s options, see the <a href="../refman/ppr.1.html" target="_top">ppr(1) man page</a>. A description of some of
+the more important ones follows.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2473958"></a>Simple Examples</h3></div></div><div></div></div><p>When invoking <b class="command">ppr</b>, the <tt class="option">-d</tt> switch may be used to specify the
+destination, that is, a printer or group of printers.  For example:
+</p><pre class="screen">
+$ ppr -d myprn report1.ps
+</pre><p>
+</p><p>If <b class="command">ppr</b> is invoked without specifying the name of a file to print,
+it reads the file from stdin.  For example, we can print a document using PPR
+on a remote system using this command:
+</p><pre class="screen">
+$ cat report1.ps | rsh cberry 'ppr -d hisprn'
+</pre><p>
+</p><p>The first thing <b class="command">ppr</b> does is analyze the input file
+to determine whether it is PostScript or not, and if not, what it is.  If it
+is not PostScript, <b class="command">ppr</b> will attempt to convert it to
+PostScript before it is placed in the queue.  For example, ASCII text files
+can be printed:
+</p><pre class="screen">
+$ ls -l /usr/bin | ppr -d myprn
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2474030"></a>Choosing Options</h3></div></div><div></div></div><p>When submitting a job, you may want to specify additional options. These
+options can do things such as select multiple copies, invoke printer features
+such as duplex, or select paper trays.</p><p>When submitting the job from the Unix shell, you just add the options to
+the <b class="command">ppr</b> command line. When the job arrives through a network
+server such as Samba, <b class="command">papd</b>, or <b class="command">lprsrv</b>
+it is more difficult to select options.</p><p>The easiest thing to do in this latter case is to set a switchset. A
+switchset is a set of options associated with a queue. This feature is
+described later in this section. The switchset method has the advantage that a
+switchset established in this way applied to all jobs no matter how they
+arrive. This consistency can prevent confusion.</p><p>With some network servers there are additional ways to specify options
+which apply only to jobs submitted through it. These methods will be described
+later in this section.</p><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2474081"></a>Duplex Options</h4></div></div><div></div></div><p>The available duplexing options are many and somewhat confusing. Let us
+start with a simple one:
+</p><pre class="screen">
+$ ppr -d myprn --feature Duplex=DuplexNoTumble mydoc.ps
+</pre><p>
+</p><p> This instructs PPR to extract the code from the <tt class="literal">*Duplex
+DuplexNoTumble</tt> line in the PPD file and insert it in the document
+setup section of <tt class="filename">mydoc.ps</tt>.  Code inserted in this way
+will override pre-existing duplex code in most cases. </p><p>Suppose though that you wish to allow users to continue to select the duplex
+mode, perhaps by using the Macintosh driver LaserWriter 8 with an appropriate
+PPD file, but you wish to make duplex printing the default.  On some printers
+you can use the front panel to select duplex, but PPR wouldn't know you had
+done this, it would believe the printer was operating in simplex mode, thus
+its printer accounting sheet counts would be thrown off.  Therefore, it would
+be better to invoke <b class="command">ppr</b> like this:
+</p><pre class="screen">
+$ ppr -d myprn -R duplex:duplex mydoc.ps
+</pre><p>
+</p><p>The option <tt class="option">-R duplex:duplex</tt> instructs PPR to take
+note of comments within the PostScript which indicate which duplex mode is
+being invoked. The second occurence of the word <tt class="literal">duplex</tt>,
+after the colon, means to invoke ordinary duplex mode if no such comments
+are found.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2474159"></a>Other Printer Options</h4></div></div><div></div></div><p>In addition to duplexing, you can control any feature described in the
+printer's PPD file.  You do this by using the <tt class="option">--feature</tt>
+option with an appropriate value.  The list of available feature depends on
+your printer, or more precisely, on the PPD file which you have told
+<span class="application">PPR</span> to use.  To see the full list of printer
+features described in the PPD file and the <tt class="option">--feature</tt> need
+to activate then, do this:
+</p><pre class="screen">
+$ ppr -d myprn --feature
+PageSize
+ --&gt;Letter 8 1/2 x 11 in          --feature PageSize=Letter
+    Legal 8 1/2 x 14 in           --feature PageSize=Legal
+    A4 210 x 297 mm               --feature PageSize=A4
+    Executive 7 1/4 x 10 1/2 in   --feature PageSize=Executive
+    Env Comm10 4 1/8 x 9 1/2 in   --feature PageSize=Comm10
+    Env Monarch 3 7/8 x 7 1/2 in  --feature PageSize=Monarch
+    Env DL 110 x 220 mm           --feature PageSize=DL
+
+PageRegion
+ --&gt;Letter 8 1/2 x 11 in          --feature PageRegion=Letter
+    Legal 8 1/2 x 14 in           --feature PageRegion=Legal
+    A4 210 x 297 mm               --feature PageRegion=A4
+    Executive 7 1/4 x 10 1/2 in   --feature PageRegion=Executive
+    Env Comm10 4 1/8 x 9 1/2 in   --feature PageRegion=Comm10
+    Env Monarch 3 7/8 x 7 1/2 in  --feature PageRegion=Monarch
+    Env DL 110 x 220 mm           --feature PageRegion=DL
+
+InputSlot
+ --&gt;Upper Tray                    --feature InputSlot=Upper
+    Lower Tray                    --feature InputSlot=Lower
+    Envelope Feeder               --feature InputSlot=Envelope
+
+Manual Feed
+    True                          --feature ManualFeed=True
+ --&gt;False                         --feature ManualFeed=False
+
+Duplex
+ --&gt;None                          --feature Duplex=None
+    Long Edge Binding             --feature Duplex=DuplexNoTumble
+    Short Edge Binding            --feature Duplex=DuplexTumble
+
+Output Bin
+ --&gt;Upper - Face Down             --feature OutputBin=Upper
+    Lower - Face Up               --feature OutputBin=Rear
+
+Resolution Enhancement
+ --&gt;Printer Default               --feature Smoothing=PrinterDefault
+    On                            --feature Smoothing=True
+    Off                           --feature Smoothing=False
+</pre><p>
+As you can see, the list of possible settings is shown below each feature.  The setting
+is described on the left and the <tt class="option">--feature</tt> option needed to invoke
+it will be shown on the right.  For example, we can see that in order to
+print from the lower tray, we would use a command like this:
+</p><pre class="screen">
+$ ppr -d myprn --feature InputSlot=Lower mydoc.ps
+</pre><p>
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2474238"></a>Multiple Copy Options</h4></div></div><div></div></div><p>PPR is capable of printing multiple copies of a job. It is also capable
+of printing collated copies. The number of copies may be selected when
+<b class="command">ppr</b> is invoked:
+</p><pre class="screen">
+$ ppr -d myprn -n 3 mydoc.ps
+</pre><p>
+</p><p>This prints 3 copies of the file <tt class="filename">mydoc.ps</tt>.  By
+default, PPR prints uncollated copies, that is, 3 copies of page 1, 3 copies
+of page 2, etc.  In contrast, when printing collated copies, it prints 1
+copy of page one, 1 copy of page 2, on to the end of the document and then
+repeats until it has printed the required number of copies.  We can print
+collated copies with this command:
+</p><pre class="screen">
+$ ppr -d myprn -n 3 -n collate mydoc.ps
+</pre><p>
+</p><p>When there is no charge for printing pages on a particular printer, if
+you do not use an <tt class="option">-n</tt> switch, <span class="application">PPR</span>
+does not attempt to influence the number of copies to be printed. This means
+that if the document contains code to invoke multiple copy features of the
+printer, PPR may not be able to correctly determine the number of pages
+printed. Thus, the number of sheets quoted on the banner page and in the
+print log could be wrong. This changes if you have specified an amount of
+money to be charged for each page which is printed on the printer that is
+being used. If you have specified an amount, even $0.00, then the number of
+copies is forced to 1 if you do not specify it.</p><p>You may wish to allow the number of copies desired to be specified in
+the document.  If you invoke <b class="command">ppr</b> with the <tt class="option">-R
+copies</tt> option, PPR will read any
+<tt class="literal">%%Requirement:</tt> comments which specify the
+number of copies or collating mode and obey them.  You might use this
+command:
+</p><pre class="screen">
+$ ppr -d myprn -n 1 -n collate -R copies mydoc.ps
+</pre><p>
+</p><p>This command tells PPR to read the copies count in
+<tt class="filename">mydoc.ps</tt>, collate the copies even if
+<tt class="filename">mydoc.ps</tt> does not request it, and to print 1 copy unless
+<tt class="filename">mydoc.ps</tt> contains a comment which specifies a different
+number of copies. However, if there is no charge for printing on this printer
+and the <tt class="option">-n 1</tt> switch were absent and
+<tt class="filename">mydoc.ps</tt> contained the PostScript code but not the
+comments for multiple copies it would achieve multiple copies on the
+sly.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="switchsets"></a>Using Option Switchsets
+</h4></div></div><div></div></div><p>It is sometimes desirable to choose a set of options to be applied to all jobs
+entering a certain queue.</p><p>To set these options, use the <b class="command">ppad switchset</b> command for a printer
+queue and the <b class="command">ppad group switchset</b> command for a group queue.</p><p>For example, imagine that we have a printer called
+<tt class="literal">mcec_1</tt>. We want to create two queues for it called
+<tt class="literal">mcec_sim</tt> and <tt class="literal">mcec_dup</tt>. We want
+<tt class="literal">mcec_sim</tt> to print in simplex mode by default and
+<tt class="literal">mcec_dup</tt> to print in duplex mode by default. First we create
+the groups <tt class="literal">mcec_sim</tt> and <tt class="literal">mcec dup</tt> each of
+which contains the lone member <tt class="literal">mcec_1</tt>:
+</p><pre class="screen">
+# ppad group add mcec_sim mcec_1
+# ppad group add mcec_dup mcec_1
+</pre><p>
+</p><p>
+Now, jobs sent to either group will go to the same printer, but we will give
+each group a different set of options:
+</p><pre class="screen">
+# ppad group switchset mcec_sim -R duplex:simplex
+# ppad group switchset mcec_dup -R duplex:duplex
+</pre><p>
+</p><p>Now, when a job is submitted to <tt class="literal">mcec_sim</tt> or
+<tt class="literal">mcec_dup</tt>, the the option <tt class="option">-R duplex:simplex</tt> or
+<tt class="option">-R duplex:duplex</tt> to be inserted.</p><p>A switchset may be deleted by setting it to nothing.  This command deletes
+the switchset for the printer <tt class="literal">chipmunk</tt>:
+</p><pre class="screen">
+# ppad switchset chipmunk
+</pre><p>
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2474522"></a>Options for Jobs Received through Samba</h4></div></div><div></div></div><p>Since Samba allows the administrator to choose any desired print command
+when creating a queue in <tt class="filename">smb.conf</tt>, it is possible to give
+a queue a special <b class="command">ppr</b> command which includes the desired
+options.</p><p>However, this becomes clumsy if one is using <b class="command">ppr2samba</b>
+to generate a <tt class="filename">smb-include.conf</tt> file to include in
+<tt class="filename">smb.conf</tt>, so this method is not recomended. Use a
+switchset instead.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2474570"></a>Options for Jobs Received through <b class="command">lprsrv</b></h4></div></div><div></div></div><p>There is no way to specify <b class="command">ppr</b> command line options in any of the
+<b class="command">lprsrv</b> configuration files, so you must use switchsets to force the
+use of options.</p><p>However, certain options, such as the number of copies, can be selected by the
+client and passed to <b class="command">lprsrv</b> using the RFC 1179 protocol.  Some operating
+systems, such as OSF and SunOS/Solaris extend the protocol to allow for furthur
+options.  When <b class="command">lprsrv</b> receives these options it attempts to convert them
+into appropriate <b class="command">ppr</b> command line options.</p></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="job-submit-panel"></a>Submitting Jobs Through Uprint</h3></div></div><div></div></div><p>If you have Unix users, they are probably accustomed to submitting
+jobs with <b class="command">lpr</b> or <b class="command">lp</b>.  You may also
+find that while some of your applications allow you to specify the command
+to be used for printing, others insist on using <b class="command">lpr</b> or
+<b class="command">lp</b>.  In these cases, you might want to try
+<span class="application">PPR</span>'s <span class="application">Uprint</span> system.</p><p>Uprint is a set of programs which mimic <b class="command">lp</b>,
+<b class="command">lpr</b>, <b class="command">lpq</b>,
+and <b class="command">lprm</b>.  You can rename the versions of these
+programs that came with your system
+and replace them with the <span class="application">Uprint</span> substitutes.  When a
+<span class="application">Uprint</span> substitute
+program is used, if the requested print queue is one that belongs to the
+system spooler, the renamed origional program will be invoked.  If however
+the requested queue is a PPR queue, an appropriate command for <b class="command">ppr</b>
+or <b class="command">ppop</b> will be created and run.</p><p>For instructions for setting up Uprint, see the UPRINT(8) man page.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2474741"></a>Submitting Jobs Using the Perl/Tk Interface</h3></div></div><div></div></div><p>Of course, looking up all of the options for the <b class="command">ppr</b>
+can be tedious, especially if you want to invoke several features
+simulaniously. If you are using X-Windows, is an easier way (or will be when it
+is finished). This easier way is the <b class="command">ppr-panel</b> command. If
+<b class="command">ppr-panel</b> is invoked with a filename on the command line, it
+will display a print dialog box, as seen in figure <a href="#perltk-submit" title="Figure 5. Submitting a Job Using the Perl/Tk Interface">Figure 5</a>.</p><div class="figure"><a name="perltk-submit"></a><p class="title"><b>Figure 5. Submitting a Job Using the Perl/Tk Interface</b></p><div class="screenshot"><div><img src="perltk_submit.png" alt="Submitting a Job Using the Perl/Tk Interface"></div></div></div><p>Notice the drop-down list by which one can select a destination print
+queue.  If one wished to have a particular print queue already selected when
+the dialog box opens, one could use the <tt class="option">-d</tt> option, like this:
+</p><pre class="screen">
+$ ppr -d myprn myfile.ps
+</pre><p>
+</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="user-notification"></a>User Notification</h2></div></div><div></div></div><p>
+PPR is capable to notifying the user when the job is finished, is deleted
+before completion, or cannot be completed for some reason.  Since PPR can
+accept jobs from so many different sources, it needs to use many methods to
+send messages to users.  Each of the available methods is implemented by a
+small program called a responder.
+</p><p> The <b class="command">ppr</b> <tt class="option">-m</tt> option selects the
+responder to be used to notify the user.  The option <tt class="option">-r</tt>
+sets the address to pass to the responder program. </p><p>
+The default responder is called ``write''.  It writes a message to the users terminal if he is
+logged in or sends him an email messages if he is not.  The default notification address
+is the name of the user who ran <b class="command">ppr</b>.
+</p><p>The default responder and address may be changed by setting the
+<tt class="envar">PPR_RESPONDER</tt> and <tt class="envar">PPR_RESPONDER_ADDRESS</tt>
+environment variables respectively.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2475874"></a>Notifying X Windows Users</h3></div></div><div></div></div><p>
+X windows users may prefer to have a notification window pop up rather than have
+a message written so an xterm.  To enable this, put the following commands in
+<tt class="filename">.xsession</tt> or some other appropriate X startup file:
+</p><p>
+
+</p><pre class="screen">
+/usr/ppr/bin/ppr-xgrant
+PPR_RESPONDER=xwin
+PPR_RESPONDER_ADDRESS=$DISPLAY
+export PPR_RESPONDER PPR_RESPONDER_ADDRESS
+</pre><p>
+
+</p><p>
+Naturally, these environment variables should be set before any X clients are started.  That
+means that these should be near the begining of
+<tt class="filename">.xsession</tt>.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2475916"></a>Notifying Samba Users</h3></div></div><div></div></div><p>
+There is a responder called ``samba'' which uses <b class="command">smbclient</b> to send a message to the user.
+If you set up Samba printing as described in this manual then the ``samba'' responder will be used
+automatically.
+</p><p>
+If the user must have the message receiver running to receive the message.  In MS-Windows for
+Workgroups and MS-Windows 95 the message receiver is a program called ``winpopup''.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2475942"></a>Notifying <b class="command">lprsrv</b> Users</h3></div></div><div></div></div><p>
+The RFC 1179 protocol has provision for notifying users by email.
+</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2475730"></a>Queue Manipulation</h2></div></div><div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="viewing-queue"></a>Viewing the Queue</h3></div></div><div></div></div><p>
+You may see what jobs are in the queue and what is happening to them by
+using the <b class="command">ppop list</b> command:
+</p><p>
+
+</p><pre class="screen">
+$ ppop list chipmunk
+Queue ID        For                  Time    Pgs Status
+----------------------------------------------------------------------------
+chipmunk-2715   John Smith           11:53AM 007 printing on chipmunk
+                                                 14%, page 1
+</pre><p>
+
+</p><p>
+The above command only listed the jobs queued for a particular printer. In
+order to show all jobs for all printers use this command:
+</p><p>
+
+</p><pre class="screen">
+$ ppop list all
+Queue ID        For                  Time    Pgs Status
+----------------------------------------------------------------------------
+chipmunk-2715   John Smith           11:53AM 007 printing on chipmunk
+                                                 14%, page 1
+rat-2716        Pamela Andrews       11:55AM 007 printing on rat
+                                                 14%, page
+</pre><p>
+
+</p><p>Of course, you can also view the queue using the web interface.  To view the queue for a specific
+printer or group of printers, click on the printers icon in the PPR Web Control Panel and choose <span class="guimenuitem">
+View Queue</span>.  To see all jobs, click on the icon labeled "Show All Queues".  A sample queue listing
+window is shown in figure <a href="#web-jobs" title="Figure 6. Job Control">Figure 6</a>.</p><div class="figure"><a name="web-jobs"></a><p class="title"><b>Figure 6. Job Control</b></p><div class="screenshot"><div><img src="web_jobs.png" alt="Job Control"></div></div></div><p>Or you might choose the Perl/Tk interface.</p><div class="figure"><a name="perltk-queue"></a><p class="title"><b>Figure 7. Viewing the Queue Using the Perl/Tk Interface</b></p><div class="screenshot"><div><img src="perltk_queue.png" alt="Viewing the Queue Using the Perl/Tk Interface"></div></div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="canceling-jobs"></a>Canceling Jobs</h3></div></div><div></div></div><p>If John Smith wants to delete his job should use this command:</p><p>
+
+</p><pre class="screen">
+$ ppop cancel chipmunk-2715
+1 job was canceled.
+</pre><p>
+
+</p><p>He could have used another form of the command, a form which deletes
+all jobs which he has queued for chipmunk:</p><p>
+
+</p><pre class="screen">
+$ ppop cancel chipmunk
+1 job was canceled.
+</pre><p>
+
+</p><p>
+Since on this occasion he had only one job, this command has the save effect
+as the first one.
+</p><p>If he were using the web interface, he could check the boxes next to the jobs he wishes the remove
+and then press the <span class="guibutton">Cancel</span> at the bottom of the window.</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="operators-duties"></a>Operator's Duties for the PPR Spooler</h2></div></div><div></div></div><p> There are certain commands which can only be used by an operator.
+The users <tt class="literal">root</tt> and <tt class="literal">ppr</tt> are operators.
+Any user whose name appears in the file
+<tt class="filename">/etc/ppr/acl/ppop.allow</tt> is an operator too. </p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2475670"></a>Deleting Jobs</h3></div></div><div></div></div><p>
+An operator has at his disposal an additional command for deleting jobs:
+</p><p>
+
+</p><pre class="screen">
+$ ppop purge chipmunk
+</pre><p>
+
+</p><p>
+This command will delete all jobs queue for the printer ``chipmunk'' no matter
+to whom they belong.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2475704"></a>Mounting Media</h3></div></div><div></div></div><p>
+If you have defined bins for a printer, before you can print on it you must
+indicate to PPR what kind of paper is in each bin.  To see what kinds of paper
+(media) are mounted on a printer, use use the <b class="command">ppop media</b> command:
+</p><p>
+
+</p><pre class="screen">
+# ppop media mrhp3si
+Printer    Bin        Media
+---------------------------------------------------------------
+mrhp3si    Upper      letter
+	   Lower      letter
+	   Envelope   com10
+</pre><p>
+
+</p><p>
+To mount a different medium, use the <b class="command">ppop mount</b> command:
+</p><p>
+
+</p><pre class="screen">
+# ppop mount mrhp3si Upper 3hole
+</pre><p>
+
+</p><p>
+You view the current contents of the list of known media types by issuing
+the command <b class="command">ppad media show all</b>.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2476644"></a>Stopping and Starting Printers</h3></div></div><div></div></div><p>You can determine a printer's status with the <b class="command">ppop
+status</b> command:</p><p>
+
+</p><pre class="screen">
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       idle
+</pre><p>
+
+</p><p>
+We see that the printer is ``idle''.  This means it is not printing right
+now but it is willing to begin printing.  When it is printing, the name of
+the job it is printing is indicated:
+</p><p>
+
+</p><pre class="screen">
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       printing mrhp3si-3876
+</pre><p>
+
+</p><p>
+A printer is stopped with the <b class="command">ppop stop</b> command:
+</p><p>
+
+</p><pre class="screen">
+# ppop stop mrhp3si
+</pre><p>
+
+</p><p>
+If the printer was idle, it is stopped immediately:
+</p><p>
+
+</p><pre class="screen">
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       idle
+# ppop stop mrhp3si
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       stopt
+</pre><p>
+
+</p><p> If the printer is in the middle of a job, it will be stopped when the
+job is done.  Until it stops, <b class="command">ppop status</b> continues to
+display the name of the job being printed, but it also indicates that the
+printer is stopping:</p><p>
+
+</p><pre class="screen">
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       printing mrhp3si-3876
+# ppop stop mrhp3si
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       printing mrhp3si-3876 (stopping)
+</pre><p>
+
+</p><p> If you want to force a printer to stop immediately, you must use the
+<b class="command">ppop halt</b> command: </p><p>
+
+</p><pre class="screen">
+# ppop halt mrhp3si
+</pre><p>
+
+</p><p>If the printer was printing a job, it stops in the middle of the job
+and the job is returned to the queue.  If the job was submitted to a group
+of printers, it will be printed on the next member of the group to become
+idle. This means that the job may begin printing on another printer the
+moment you halt the printer on which it was origionally printing.</p><p>If a printer is stopt or stopping, you can start it again with the
+<b class="command">ppop start</b> command:</p><p>
+
+</p><pre class="screen">
+# ppop start mrhp3si
+</pre><p>
+
+</p><p>The <b class="command">ppop start</b> command can also be used when a
+printer has stopt printing due to a fault.  In that case, the <b class="command">ppop
+start</b> command will cause an immediate retry. Printer faults are
+discussed in section <a href="#printerfaults" title="Dealing With Printer Faults
+">Section , &#8220;Dealing With Printer Faults
+&#8221;</a>.</p><p>If you would rather, you can use the web interface to check a
+printer's status and stop and start it.  To do this, click on the printer's
+icon in the PPR Control Panel and choose <span class="guimenuitem">Printer
+Control</span>.  A window like that shown in figure <a href="#web-prn-control" title="Figure 8. Printer Status and Control">Figure 8</a> will appear.</p><div class="figure"><a name="web-prn-control"></a><p class="title"><b>Figure 8. Printer Status and Control</b></p><div class="screenshot"><div><img src="web_prn_control.png" alt="Printer Status and Control"></div></div></div><p>Now instead of using commands such as <b class="command">ppop stop</b> and
+<b class="command">ppop start</b> you can simply press the coresponding
+buttons.</p><p>A third option is to use the Perl/Tk interface.</p><div class="figure"><a name="perltk-prn-status"></a><p class="title"><b>Figure 9. Printer Status as Displayed in the Perl/Tk Interface</b></p><div class="screenshot"><div><img src="perltk_prn_status.png" alt="Printer Status as Displayed in the Perl/Tk Interface"></div></div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2476921"></a>More On Mounting Media</h3></div></div><div></div></div><p>The information in this section only applies if you have set the
+printer up for media management as described in section <a href="#adding-autobin" title="Automatic Bin Selection
+">Section , &#8220;Automatic Bin Selection
+&#8221;</a>.</p><p>Each job which enters the print queue requires one or more types of
+paper. Most jobs require only one.  If the required medium is not mounted,
+<b class="command">ppop list</b> will indicate the types of media (generally
+various kinds of paper) that the job requires.  Here is an example:</p><p>
+
+</p><pre class="screen">
+$ ppop list chipmunk
+Queue ID         For               Time    Pgs Status
+------------------------------------------------------------------
+chipmunk-2353    chappell          02:59PM 034 printing on chipmunk
+					       67%, page 29
+chipmunk-2354    chappell          03:09PM 031 waiting for printer
+chipmunk-2357    chappell          03:09PM 302 waiting for media
+					       letterhead
+</pre><p>
+
+</p><p>
+The safest way to change media is to stop the printer first.  Obviously, it
+is best not to remove a paper tray until the printer has stopped.  For this
+reason, the <b class="command">ppop wstop</b> command is provided.  This command stops the
+printer as soon as the current job is completed.  The important point is that
+<b class="command">ppop wstop</b> does not exit until the printer has stopped. That means
+you can make a shell script like this one:
+</p><p>
+
+</p><pre class="screen">
+#!/bin/sh
+# Mount letterhead in chipmunk's upper bin.
+echo "Please wait while the printer stops..."
+ppop wstop chipmunk
+echo "Please put letterhead in chipmunk's upper bin."
+echo "Press RETURN when you have done so."
+read response
+ppop mount chipmunk Upper letterhead
+ppop start chipmunk
+echo "Thank you."
+</pre><p>
+
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="printerfaults"></a>Dealing With Printer Faults
+</h3></div></div><div></div></div><p>After most printer faults, PPR will try again soon.  You can use
+<b class="command">ppop status printer</b> to check on the status of a
+printer:</p><p>
+
+</p><pre class="screen">
+# ppop status chipmunk
+Printer       Status
+------------------------------------------------------------
+chipmunk      fault, retry 5 in 70 seconds
+</pre><p>
+
+</p><p>
+You may ask PPR to try a printer again immediately with the <b class="command">ppop
+start</b> command:
+</p><p>
+
+</p><pre class="screen">
+# ppop start chipmunk
+</pre><p>
+
+</p><p>
+Each time a printer fault occurs a message is appended to the printer's alerts
+file.  (If the previous fault occured more than one hour before, the alerts
+file is cleared first.)  You may view a printer's alerts file at any time
+in this manner:
+</p><p>
+
+</p><pre class="screen">
+# ppop alerts chipmunk
+Subject: Faults on "chipmunk"
+
+Fri Feb 18 11:02:18 1994
+"Mac Laser Printer:LaserWriter@MCEC" not found.
+Printer placed in auto-retry mode.
+
+Fri Feb 18 11:02:56 1994
+"Mac Laser Printer:LaserWriter@MCEC" not found.
+Printer placed in auto-retry mode.
+</pre><p>
+
+</p><p>
+If chipmunk is a new printer, the problem may be that the printer was given a
+name which ends with a space.  If this is the case, PPR will not find it
+since it is looking for the printer without a space.  We can either rename
+the printer, removing the space, or we can tell PPR to look for it with a
+space.  Here is the command to do the latter:
+</p><p>
+
+</p><pre class="screen">
+# ppad interface chipmunk atalk "Mac Laser Printer :LaserWriter@MCEC"
+# ppad start chipmunk
+</pre><p>
+
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2477098"></a>Holding and Releasing Jobs</h3></div></div><div></div></div><p> If a job is in the queue but has not ues begun to print, it is
+possible to place it in the ``held'' state.  You do this with the
+<b class="command">ppop hold</b> command, like this: </p><p>
+
+</p><pre class="screen">
+# ppop hold chipmunk-2532
+</pre><p>
+
+</p><p>
+While it is held, a job will remain in the queue but it will not be
+printed.  The ``Status'' field in the <b class="command">ppop list</b> output will say
+``held''.  When you are ready to have it printed, you must use the command
+<b class="command">ppop release</b>, like this:
+</p><p>
+
+</p><pre class="screen">
+# ppop release chipmunk-2532
+</pre><p>
+
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2477154"></a>PostScript Errors and Arrested Jobs</h3></div></div><div></div></div><p>
+If the printer reports a PostScript error while the job is printing, PPR
+will finish transmitting the job but when it is done and would
+normally delete the job from the queue, it instead places the job in a special
+held state called ``arrested''.  The defective job is preserved so that an
+attempt may be made to discover the cause of the PostScript error.  For
+example, the following queue listing shows two arrested jobs:
+</p><p>
+
+</p><pre class="screen">
+Queue ID     For                 Time    Pgs Status
+----------------------------------------------------------------------------
+rat-2717     jandrews            12:10PM 001 arrested
+					     (PostScript error)
+rat-2718     Abraham Adams       12:10PM 007 printing on rat
+					     14%, page 1
+adshp4m-2719 jones               12:11PM 005 arrested
+					     (PostScript error)
+</pre><p>
+
+</p><p> You may view the error message, along with any other output the print
+job returned over the interface, by using the <b class="command">ppop log</b>
+command.  For instance, if the job <tt class="literal">adshp4m-2719</tt> is
+arrested, you can view the log like this: </p><p>
+
+</p><pre class="screen">
+# ppop log adshp4m-2719
+%%[ Error: syntaxerror; OffendingCommand: --nostringval-- ]%%
+%%[ Flushing: rest of job (to end-of-file) will be ignored ]%%
+</pre><p>
+
+</p><p>
+In this case, the PostScript code was probably generated incorrectly, so all
+you can do is cancel the job.  If you think it might print on another
+printer, you can use the <b class="command">ppop move</b> command to move it to another
+print queue and then use the <b class="command">ppop release</b> command to take it out of
+the arrested state, like this:
+</p><p>
+
+</p><pre class="screen">
+# ppop move adshp4m-2719 mylaser
+# ppop release mylaser-2719
+</pre><p>
+
+</p><p>
+Notice that moving the job changed its name, so we had to use the new name
+in the second command.  While an arrested job can be deleted just like any
+other job, the administrators have a special command just for that purpose:
+</p><p>
+
+</p><pre class="screen">
+# ppop clean rat adshp4m
+2 jobs were canceled.
+</pre><p>
+
+</p><p>The command above will delete all arrested jobs in the queues
+<tt class="literal">rat</tt> and <tt class="literal">adshp4m</tt>.  If we imagine that
+the command above acted on the jobs shown in the queue listing at the start
+of this section, then it deleted the jobs <tt class="literal">adshp4m-2719</tt>
+and <tt class="literal">rat-2717</tt> but left the job
+<tt class="literal">rat-2718</tt>.  The <b class="command">ppop clean</b> command will
+only delete arrested jobs.</p><p>
+We can also could have deleted all arrested jobs in the system:
+</p><p>
+
+</p><pre class="screen">
+# ppop clean all
+2 jobs were canceled
+</pre><p>
+
+</p><p>
+If the printer does not have an interface which supports two way
+communication, then PostScript errors will not be detected.  The interface
+<tt class="literal">atalk</tt> is one that supports two way communication, the interface
+<tt class="literal">simple</tt>
+is one that does not.
+</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="backup"></a>Backing Up PPR's Data</h2></div></div><div></div></div><p><span class="application">PPR</span> stores its configuration entirely in
+<tt class="filename">/etc/ppr/</tt>.  The PPR spooling system
+can be adequately rebuilt by installing PPR from scratch and then restoring
+<tt class="filename">/etc/ppr/</tt>. </p><p>The directories 
+<tt class="filename">/usr/lib/ppr/</tt>, and <tt class="filename">/usr/share/ppr/</tt> 
+contain only static data.</p><p>PPR stores temporary data (print jobs, client printing transfer files
+and such) in <tt class="filename">/var/spool/ppr</tt>. PPR
+continually adds files to <tt class="filename">/var/spool/ppr/cache</tt>, but these will be
+replaced automatically, so it is not essential that they be backed up.  No
+files are added to <tt class="filename">/usr/lib/ppr/cache</tt>.  PPR also writes into
+<tt class="filename">/var/spool/ppr/logs/</tt> and the
+subdirectories of <tt class="filename">/var/spool/ppr/printers/</tt> but these are throw
+away files.  A possible exception is
+<tt class="filename">/var/spool/ppr/logs/printlog</tt> which you will want to
+back up if it is important to you.</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="removing"></a>Removing PPR</h2></div></div><div></div></div><p>Removing <span class="application">PPR</span> is not difficult but if you
+aren't careful you may leave some of its hooks in the operating system.  In
+this section we describe the commands needed to remove
+<span class="application">PPR</span> neatly.  These commands are similar to those
+used in the RPM pacakage.  The commands you will use vary a bit from
+operating system to operating system.  In this section we will present
+typical commands.</p><p>First you should stop the spooler.  Any easy way to do this is to use
+the Init script, like this:
+</p><pre class="screen">
+# /etc/init.d/ppr stop
+</pre><p>
+</p><p>Next you should remove <span class="application">PPR</span>'s init scripts. 
+These commands will work on most systems:
+</p><pre class="screen">
+# rm /etc/rc?.d/[SK][0-9][0-9]ppr
+# rm /etc/init.d/ppr
+</pre><p>
+Of course, you may have to adjust them if your systems Init scripts are in
+differnt places.
+</p><p> and its Inetd or
+Xinetd configuration.  For Xinetd, just delete the file, like this:
+</p><pre class="screen">
+# rm /etc/xinetd.d/ppr
+</pre><p>
+For Inetd you will have to edit <tt class="filename">/etc/inetd.conf</tt> to
+remove the lines for the <span class="application">PPR</span> web-browser
+interface and lpr/lpd server.  Don't forget to send SIGHUP to Inetd or
+Xinetd when you are done.  While you are at it, you might as well remove
+your access rules from <tt class="filename">/etc/hosts.allow</tt>.
+</p><p>Next you should unhook <span class="application">PPR's</span> UPRINT system,
+putting the real versions of commands such as <b class="command">lpr</b> and
+<b class="command">lpq</b> back where they were:
+</p><pre class="screen">
+# /usr/lib/ppr/bin/uprint-newconf --remove
+Restoring original spooler program names:
+
+Files for lp should be in their normal locations.
+Removing symbolic link "/usr/bin/lp".
+Moving "/usr/bin/real-lp" back to "/usr/bin/lp".
+Removing symbolic link "/usr/bin/cancel".
+Moving "/usr/bin/real-cancel" back to "/usr/bin/cancel".
+Removing symbolic link "/usr/bin/lpstat".
+Moving "/usr/bin/real-lpstat" back to "/usr/bin/lpstat".
+
+Files for lpr should be in their normal locations.
+Removing symbolic link "/usr/bin/lpr".
+Moving "/usr/bin/real-lpr" back to "/usr/bin/lpr".
+Removing symbolic link "/usr/bin/lprm".
+Moving "/usr/bin/real-lprm" back to "/usr/bin/lprm".
+Removing symbolic link "/usr/bin/lpq".
+Moving "/usr/bin/real-lpq" back to "/usr/bin/lpq".
+
+Done.
+</pre><p>
+</p><p>Next you should remove <span class="application">PPR's</span> crontab file:
+</p><pre class="screen">
+# crontab -u ppr -r
+</pre><p>
+</p><p>Next you can remove all of <span class="application">PPR's</span> files
+(including configuration files) with these commands:
+</p><pre class="screen">
+# rm -r /usr/lib/ppr
+# rm -r /usr/share/ppr
+# rm -r /var/spool/ppr
+# rm -r /etc/ppr
+</pre><p>
+</p><p>Finally you should remove the users <tt class="literal">ppr</tt> and
+<tt class="literal">pprwww</tt> and the group <tt class="literal">ppr</tt>.  Here are
+the commands for Solaris or a typical Linux system:
+</p><pre class="screen">
+# /usr/sbin/userdel ppr
+# /usr/sbin/userdel pprwww
+# /usr/sbin/groupdel ppr
+</pre><p>
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="replacing-printer"></a>Replacing a Printer</h2></div></div><div></div></div><p>
+Printers are frequently replaced with newer models.  What should the PPR
+operator do when this happens?  One solution is to create a whole new queue for
+the new printer.  An alternative is to adjust the configuration of the existing
+queue so that it points to the new printer.  This latter method may minimize the
+disruption experienced by the users of the printer.
+</p><p>To modify a queues configuration we can use either the <b class="command">ppad</b> command or 
+the web interface's Printer Properties window.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2477840"></a>Basic Queue Modifications</h3></div></div><div></div></div><p>
+In order to correctly modify a queue's configuration, it is necessary to
+understand its current configuration. The current configuration may be viewed
+with the <b class="command">ppad show</b> command, like this:
+</p><p>
+
+</p><pre class="screen">
+# ppad show sea305
+Printer name: sea305
+  Comment: QMS-PS 410 in Seabury Room 305
+Interface: serial
+  Address: "/dev/ttyS0"
+  Options: baud=9600 bits=8 parity=none
+  JobBreak: control-d (by default)
+  Feedback: yes (by default)
+  Codes: Clean8Bit (by default)
+PPDFile: QMS-PS 410
+  Default Filter Options: level=1 colour=False resolution=300 freevm=336596
+    mfmode=CanonCX
+  Bins:
+  OutputOrder: PPD
+Alert frequency: 7 (send alert every 7 errors)
+  Alert method: mail
+  Alert address: alertreaders@oldivy.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: no charge
+Switchset:
+</pre><p>
+
+</p><p>If we were to use the web interface, we would see the same information presented in a
+series of tabbed pages, as in figure <a href="#prn-properties1" title="Figure 10. A Printer's Properties">Figure 10</a>.</p><div class="figure"><a name="prn-properties1"></a><p class="title"><b>Figure 10. A Printer's Properties</b></p><div class="screenshot"><div><img src="web_prn_properties1.png" alt="A Printer's Properties"></div></div></div><p>
+Notice that the printer in this example is currently a QMS-PS 410 connected
+through a serial port.  We will replace it with an HP 4M connected over
+the AppleTalk network.  To do this, we must modify the settings of the
+``Interface'', ``Address'', ``Jobbreak'', ``PPD File'', and, if we want to
+do things right, ``Comment''.  First, we will set the new interface and
+address:
+</p><p>
+
+</p><pre class="screen">
+# ppad interface sea305 atalk "Seabury Room 305:LaserShared@Seabury Zone"
+</pre><p>
+
+</p><p>
+Notice that the AppleTalk address is enclosed in quotes.  This is necessary
+because it contains spaces.  Also, notice that the device type portion of
+the AppleTalk address is ``LaserShared'' rather than ``LaserWriter''.  This
+causes PPR to `hide' the printer by automatically changing its device type
+from ``LaserWriter'' to ``Laser Shared''; if you don't want this to happen,
+use ``LaserWriter'' instead of ``LaserShared''.  Here is what the
+configuration looks like now:
+</p><p>
+
+</p><pre class="screen">
+# ppad show sea305
+Printer name: sea305
+  Comment: QMS-PS 410 in Seabury Room 305
+Interface: atalk
+  Address: "Seabury Room 305:LaserShared@Seabury Zone"
+  Options:
+  JobBreak: signal (by default)
+  Feedback: yes (by default)
+  Codes: Binary (by default)
+PPDFile: QMS-PS 410
+  Default Filter Options: level=1 colour=False resolution=300 freevm=336596
+    mfmode=CanonCX
+  Bins:
+  OutputOrder: PPD
+Alert frequency: 7 (send alert every 7 errors)
+  Alert method: mail
+  Alert address: alertreaders@oldivy.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: no charge
+Switchset:
+</pre><p>
+
+</p><p> Notice that changing the interface from <tt class="literal">serial</tt> to
+<tt class="literal">atalk</tt> automatically changed the <tt class="option">jobbreak</tt>
+setting from <tt class="literal">control-d</tt> to <tt class="literal">signal</tt> which
+is the the default for the <tt class="literal">atalk</tt> interface.  This is
+fine, but since the new printer is an <span class="productname">HP 4M</span>&#8482;, we
+might want to use a Jobbreak setting of <tt class="literal">signal/pjl</tt>
+instead so that we can get nifty messages on the printer's display panel.
+We can make the change with this command: </p><p>
+</p><pre class="screen">
+# ppad jobbreak sea305 signal/pjl
+</pre><p>
+</p><p>
+Next, we must change the PPD file:
+</p><p>
+</p><pre class="screen">
+# ppad ppd sea305 "HP LaserJet 4M DSC"
+</pre><p>
+</p><p>
+Finally, any good system administrator will change the comment:
+</p><p>
+
+</p><pre class="screen">
+# ppad comment sea305 "HP 4M in Seabury room 305"
+</pre><p>
+
+</p><p>This printer did not have bins defined for automatic bin selection but if it had had, we would
+have had to alter the bin list to reflect the bins available on the new
+printer.  The easiest way to do this would be to execute the command:</p><p>
+</p><pre class="screen">
+# ppad bins ppd sea305
+</pre><p>
+</p><p>
+This would add all possible bins for the new printer.  After doing this it
+would have been necessary to use <b class="command">ppad show sea305</b> to display the
+configuration and then use several commands along the lines of <b class="command">ppad bins
+delete sea305 Envelope</b> to delete optional bins that are not installed
+on the new printer and bins that were present on the old printer but are not
+present on the new.  Of course, once this is done, it is necessary to use
+the <b class="command">ppop mount</b> command to mount media on the new bins.  But, as we
+said, this print queue does not have bins defined, so we did not have to do
+any of this.  Here we display the final configuration:
+</p><p>
+</p><pre class="screen">
+# ppad show sea305
+Printer name: sea305
+  Comment: HP 4M in Seabury room 305
+Interface: atalk
+  Address: "Seabury Room 305:LaserWriter@Seabury Zone"
+  Options:
+  JobBreak: signal/pjl
+  Feedback: yes (by default)
+  Codes: Binary (by default)
+PPDFile: HP LaserJet 4M DSC
+  Default Filter Options: level=2 colour=False resolution=600 freevm=709584
+    mfmode=ljfour
+  Bins:
+  OutputOrder: PPD
+Alert frequency: 7 (send alert every 7 errors)
+  Alert method: mail
+  Alert address: alertreaders@oldivy.edu
+Flags: no no (banners discouraged, trailers discouraged)
+Charge: no charge
+Switchset:
+</pre><p>
+</p><p>Of course, if you are using the web interface you should go through the various tabs and make
+the changes described above.  You should then press <span class="guibutton">Save</span>.  The <b class="command">ppad</b>
+commands show above will then be generated and executed automatically.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2479171"></a>Changes for Samba</h3></div></div><div></div></div><p>If you are using Samba, you should edit <tt class="filename">smb.conf</tt> and change the printer's
+comment, unless you are also using <b class="command">ppr2samba</b>, in which case you can
+simply run <b class="command">ppr2samba</b>.  If you are using the web interface, the <b class="command">ppr2samba</b>
+will be executed automatically when you press <span class="guibutton">Save</span>.</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="legal"></a>Sundry Notices</h2></div></div><div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2478738"></a>Copyright and Disclaimer</h3></div></div><div></div></div><p>Most of the <span class="application">PPR</span> distribution, including the
+documentation is licensed under the BSD license, the terms of which are as
+follows:</p><p>Copyright 1995--2003, Trinity College Computing Center, Hartford
+Connecticut, U.S.A.  All rights reserved.</p><p>
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+</p><div class="itemizedlist"><ul type="bullet"><li style="list-style-type: disc"><p>
+Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+</p></li><li style="list-style-type: disc"><p>
+Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+</p></li></ul></div><p>
+</p><p>
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2479698"></a>Trademark Acknowledgements</h3></div></div><div></div></div><p>Adobe and PostScript are trademarks of Adobe Systems Inc.</p><p>AT&amp;T is a trademark of American Telephone and Telegraph
+Company.</p><p>Unix is a registered trademark in the United States and other countries,
+exclusively licensed through X/Open Company, Ltd.</p><p>LX-80 is a trademark of Epson America, Inc.  Epson is a registered
+trademark of Seiko Epson Corporation.</p><p>IBM and Proprinter are trademarks of International Business Machines
+Corporation.</p><p>Centronics is a registered trademark of Centronics Data Computer
+Corporation.</p><p>Apple, Mac, Macintosh, LaserWriter, AppleTalk, and TrueType are
+trademarks of Apple Computer, Inc.</p><p>Microsoft, LAN Manager, Microsoft Windows, Windows NT, Windows 95,
+and Windows 98 are trademarks of Microsoft Corporation.</p><p>WordPerfect is a registered trademark of WordPerfect Corporation.</p><p>Pinwriter is a trademark of NEC Corporation.</p><p>QMS, QMS-PS, and QMS-PS 410 are registered trademarks of QMS, Inc.</p><p>HP, HP-GL, HP PCL, LaserJet, JetDirect, DeskWriter, and JetSend are
+registered trademarks of Hewlett-Packard Company.</p><p>GIF is a trademark of CompuServe incorporated, an H&amp;R Block
+Company.</p><p>Sun, Sun Microsystems, Solaris, and SunOS are trademarks or registered
+trademarks of Sun Microsystems, Inc.</p><p>References to the University of California at Berkeley are for purposes
+of identification only, no endorsement is implied.</p><p>OSF, DEC, and Digital Unix are trademarks of Digital Equipment
+Corporation.</p><p>TeX is a trademark of the American Mathematical Society.</p><p>METAFONT is a trademark of Addison-Wesley Publishing Company.</p><p>PocketPrintServer is a trademark of Extended Systems Incorporated.</p><p>Xerox is a trademark of Xerox Corporation.</p><p>Times is a trademark of Linotype AG and/or its subsidiaries.</p><p>Monotype and Bembo are trademarks of the Monotype Corporation plc.</p><p>Linux is a trademark of Linus Torvalds.</p><p>Ethernet is a registered trademark of Xerox Corporation.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2479817"></a>Other Acknowledgements</h3></div></div><div></div></div><p><span class="application">PPR</span>'s N-Up dictionary is derived from the
+work of Don Markuson which he has placed in the public domain.</p><p>Some of <span class="application">PPR</span>'s TrueType to PostScrip type 3
+font conversion code is derived from a program called
+<span class="application">ttf2ps</span> which L. S. Ng posted to the Usenet news
+group <tt class="literal">comp.sources.postscript</tt>.</p><p>The <span class="application">PPR</span> distribution includes PPD files
+owned by Adobe Systems, Apple Computer, and Hewlett Packard.  On should read
+the license terms in the <span class="application">PPD</span> files themselves as
+some of them are not licensed under the same terms as
+<span class="application">PPR</span>.</p><p>The <span class="application">PPR</span> distribution contains procedure
+sets extracted form the output of Adobe and Apple PostScript drivers. 
+<span class="application">PPR</span> inserts this extracted code into jobs created
+by these drivers in order to correct cases in which the driver failed to
+include all of the necessary procedure sets.</p><p>The <span class="application">PPR</span> code includes Rich Salz's wildmat()
+function which he has placed in the public domain.</p><p><span class="application">PPR</span> contains Alladin Enterprises'
+implementation of the MD5 algorithm described in RFC 1321.</p><p>The <span class="application">PPR</span> distribution includes the IBM
+Courier typeface under the terms of the "IBM/MIT X Consortium Courier
+Typefont agreement".</p><p>The <span class="application">PPR</span> distribution contains Patrick
+Powell's snprintf() implementation.</p><p>Regular expression support is provided by the PCRE library package,
+which is open source software, written by Philip Hazel, and copyright by the
+University of Cambridge, England.  The latest version of PCRE may be
+downloaded from <a href="ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/" target="_top">
+ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/</a>, the homepage
+is at <a href="http://www.pcre.org/" target="_top">http://www.pcre.org/</a>.</p></div></div></div></body></html>

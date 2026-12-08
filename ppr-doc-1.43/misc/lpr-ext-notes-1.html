@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>Comments on RFC 1179: The Queue File</TITLE>
+
+ <LINK HREF="lpr-ext-notes.html#toc1" REL=contents>
+</HEAD>
+<BODY>
+Next
+Previous
+<A HREF="lpr-ext-notes.html#toc1">Contents</A>
+<HR>
+<H2><A NAME="s1">1. The Queue File</A></H2>
+
+<H2><A NAME="ss1.1">1.1 Who's Job?</A>
+</H2>
+
+<P>The queue files lines that begin with ``H'' and ``P'' are present in every
+job.  They identify the node from which the job is printed and the name by which
+the user is known on that node.
+<P>
+<H2><A NAME="ss1.2">1.2 Banner Page</A>
+</H2>
+
+<P>If the user wants a banner page, then the ``J'', ``C'', and ``L'' lines will
+be present.  BSD lpr ommits these lines when the user uses the <B>lpr -h</B>
+option.
+<P>The ``J'' line indicates the name of the job for the banner page and the
+lpq listing.  This is norally composed of a list of the names of the files printed,
+but the user may override this by using the <B>lpr -J</B> switch.  The ``C''
+normally is the name of the node from which the job was sent, but the user may
+substitute an arbitrary string by using the <B>lpr -C</B> switch.  The ``L'' line is
+the name of the user.  The value is appearently redundant.  (It is the same as the value
+for ``P''.)
+<P>
+<H2><A NAME="ss1.3">1.3 Text File Processing</A>
+</H2>
+
+<P>If the <B>lpr -p</B> switch was used then a ``T'' line will be included.  This gives
+the title for <B>pr</B> to print at the top of each page.
+<P>The width of the page will be indicated by a ``W'' line.
+<P>The left hand indent will be indicated by a ``I'' line.
+<P>
+<H2><A NAME="ss1.4">1.4 Notification</A>
+</H2>
+
+<P>If the user should be notified by email when the job is done, then
+there will be a ``M'' line.  In jobs from BSD lpr, the paramter will
+be the same as the one in the ``P'' line.
+<P>
+<H2><A NAME="ss1.5">1.5 OSF Extensions</A>
+</H2>
+
+<P>OSF/1 may include additional queue file lines.  They are as follows:
+<P>
+<OL>
+<LI>&lt; -- input tray
+<P>This line is generated when the <B>lpr -I</B> switch is used.  No restrictions are placed
+on the argument to the <B>-I</B> switch.  The <B>lpr</B> man page mentions a number of likely
+bin names including "upper", "lower", "cassette", "envelope_feeder", and "manual".
+<P>
+</LI>
+<LI>&gt; -- output tray
+<P>This line is generated when the <B>lpr -o</B> switch is used.  No restrictions
+are placed on the arguments which may be used with the <B>-o</B> switch, however the
+<B>lpr</B> man page says it will be an integer value.
+<P>
+</LI>
+<LI>O -- orientation
+<P>This line is generated when the <B>lpr -O</B> switch is used.  According to the
+<B>lpr</B> man page, the value may be either "portrait" or "landscape", however
+no restriction is actually placed on the value.
+<P>
+</LI>
+<LI>K -- duplex
+<P>This line is generated whenever the <B>lpr -K</B> switch is used.  Though the <B>-K</B>
+switch accepts a number of alias values, the only values which will appear in
+the queue file are "one", "two", "tumble", "one_sided_duplex", "one_sided_tumble",
+and "two_sided_simplex".  (The last three print in the mode described by the left
+hand part of the name but retain the layout appropriate for the right hand part.)
+<P>
+</LI>
+<LI>G -- N-Up
+<P>This line is used when the <B>lpr -N</B> switch is used.  The value must be an integer
+between 0 and 100 inclusive.
+<P>
+</LI>
+</OL>
+<P>
+<H2><A NAME="ss1.6">1.6 Solaris Extensions</A>
+</H2>
+
+<P>Solaris systems (at least since version 2.6) may include additional queue file
+lines.  They include the following:
+<P>
+<OL>
+<LI>5f -- form required (lp -f switch)
+</LI>
+<LI>5H -- special handling (lp -H switch)
+</LI>
+<LI>O -- lp -o options
+</LI>
+<LI>5P -- page list (lp -P switch)
+</LI>
+<LI>5S -- character set (lp -S switch)
+</LI>
+<LI>5T -- System V content type (lp -T switch)
+</LI>
+<LI>5y -- "Modes" (lp -y switch)
+</LI>
+</OL>
+<P>
+<H2><A NAME="ss1.7">1.7 The Files</A>
+</H2>
+
+<P>Each file is indicated by a line which has a lower case letter as a type code
+at its begining and has the name of the queue data file as the rest of the line.
+If the file is to be printed multiple times then this line is repeated the
+required number of times.
+<P>After that comes an ``N'' line which indicates what name the file origionally had.
+<P>Finally, there is a ``U'' line which repeates the name of the file.
+<P>
+<HR>
+Next
+Previous
+<A HREF="lpr-ext-notes.html#toc1">Contents</A>
+</BODY>
+</HTML>

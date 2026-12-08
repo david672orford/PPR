@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Core PPR Components and How They Work Together</TITLE>
+ <LINK HREF="pprdoc-4.html" REL=next>
+ <LINK HREF="pprdoc-2.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc3" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-4.html">Next</A>
+<A HREF="pprdoc-2.html">Previous</A>
+<A HREF="pprdoc.html#toc3">Contents</A>
+<HR>
+<H2><A NAME="s3">3. Core PPR Components and How They Work Together</A></H2>
+
+<P>This section describes the subprograms which comprise the core of PPR and
+the r&ocirc;le of each.
+<P>
+<H2><A NAME="ss3.1">3.1 How Jobs Enter the Queue</A>
+</H2>
+
+<P>All jobs which enter the queue pass through the program called
+``<B>ppr</B>''.  This is true even of those which pass first through the
+Macintosh print server, the LPR compatible server, or Samba.  (These additional
+server components will be described later.)  The program <B>ppr</B> reads a
+PostScript file and splits it into 3 files.  These three files are placed in a
+spool directory and a fourth file, called the queue file, is created which
+describes the job and the options the user has selected.  Once all the files
+are ready, <B>ppr</B> sends a message to the print daemon, which is called,
+``<B>pprd</B>'', telling it that a new job is in the queue.  This process is
+illustrated in figure 
+<a href="#pprdoc-enter">1</a>
+.
+<P>
+<a name="pprdoc-enter">
+<img src="pprdoc-enter.gif">
+<p><b>Figure 1: A job Enters the Queue</b></p>
+<P>
+<H2><A NAME="ss3.2">3.2 How Jobs are Printed</A>
+</H2>
+
+<P>When <B>pprd</B> determines that the time has come to print a file on a printer,
+it invokes a program called <B>pprdrv</B> which reads the 3 job files and
+reasembles them into a PostScript file.  While doing so it will consult
+information read from the printer configuration file and the queue file and
+a PostScript Printer Description (PPD) file.  It may also include fonts and
+other resources in the data stream.  This process is illustrated in figure 
+<a href="#pprdoc-printing2">2</a>
+.  (The inclusion of fonts and other resources has been
+ommited from the figure for the sake of simplicity.)
+<P>
+<a name="pprdoc-printing2">
+<img src="pprdoc-printing2.gif">
+<p><b>Figure 2: PPR Prints a Job</b></p>
+<P>
+<a name="pprdoc-printing1">
+<img src="pprdoc-printing1.gif">
+<p><b>Figure 3: Multiple Instances of <B>pprdrv</B> for Multiple Printers</b></p>
+<P>The program <B>pprdrv</B> sends the file to the printer by invoking an interface
+program.  It is the responsibility of the interface program to accept the print
+job on standard input, send it the printer, if possible receive any error
+messages, and pass them back to <B>pprdrv</B> by writing them to stdout.
+<P>Notice in figure 
+<a href="#pprdoc-printing1">3</a>
+ that printing is taking place on
+``PRINTER 1'' and ``PRINTER 3''.
+<P>``PRINTER 2'' is idle, so the processes necessary to print on it are shown
+with dotted line boxes, indicating that they do not exist at present.
+<P>Once the job has been printed, the interfaces program exits, after which
+<B>pprdrv</B> exits.  The main spooling daemon, <B>pprd</B> detects this and
+removes the job from the queue and attempts to inform the user that the job is
+done.
+<P>
+<H2><A NAME="ss3.3">3.3 Job Errors</A>
+</H2>
+
+<P>When exiting, <B>pprdrv</B> will indicate to <B>pprd</B> that printing was
+successful or that it was not.  If <B>pprdrv</B> indicates that a problem occured
+which was caused by the particular job being printed, a PostScript error for
+instance, then the job is placed in the ``arrested'' state, the user who
+submitted it is informed, and <B>pprd</B> looks for another job to print on that
+printer.  The ``arrested'' state is a special case of the ``held'' state.  An
+arrested job remains in that state until it is canceled or released.
+<P>When a job is arrested, the user who submitted it is informed, however if
+the arrested job is subsequently deleted by an operator, the user will not
+be informed as he would be if a normal job of his were canceled.
+<P>
+<H2><A NAME="printer-errors"></A> <A NAME="ss3.4">3.4 Printer Errors</A>
+</H2>
+
+<P>If <B>pprdrv</B> indicates that the problem is with the printer, then the job
+is returned to the queue, the printer is placed in fault mode, and <B>pprd</B>
+looks for another printer on which to print the job.  When <B>pprdrv</B>
+discovers a problem with a printer, it indicates to <B>pprd</B> whether or not it
+is a problem from which the printer is likely to recover without the
+intervention of the system operator.  Problems from which it is likely to
+recover on its own include those which are transient or which an ordinary user
+might correct, such as printer-turned-off and out-of-paper.  If the problem is
+one from which the printer may recover, then it is placed in fault-retry mode;
+if it is not expected to recover, it is placed in fault-no-retry mode.
+<P>In fault-retry mode, <B>pprd</B> tries to restart the printer at intervals.  The
+delay before the retry is 10 seconds the first time and increases by 10 seconds
+after each failure until the interval reaches about 10 minutes, at which point
+it does not continue to increase.  In fault-no-retry mode, the printer is not
+restarted until a system operator restarts it.  An operator may restart a
+printer with the command <B>ppop start printer</B>.
+<P>When <B>pprdrv</B> detects a printer fault, it writes a description of it to a
+file in the <CODE>alerts</CODE> directory, a file which is named after the
+printer.  At intervals, <B>pprd</B> may send the contents of this file to a
+system operator.  The interval is defined in the printer configuration file.
+The interval is expressed as ``every <I>n</I> faults''.  If the interval is set
+to 1, the alerts log is sent after each printer fault; if the interval is set
+to 5, the alerts log is sent after every 5th printer fault.  If the interval is
+set to 0, the alerts are never sent.
+<P>If the alert interval is negative, it is treated differently.  First of all,
+the absolute value is used as the alert interval.  Second, the alerts are
+only sent to the system operator once.  Third, a notice is sent to the
+system operator if the printer sucessfully prints a job after incurring at
+least abs(<I>n</I>) alerts.
+<P>Each time a fault occurs, the alert message is appended to the alert log. The
+exception is that if the previous alert occured more than one hour previously,
+the alert log is truncated to zero length and a new one started.  Whether or
+not the alerts have been dispatched to an operator, the alert log may be read
+at any time with the command <B>ppop alerts</B> <I>printer</I>.
+<P>It is in the printer configuration file that the alert interval is specified,
+as well as the method by which alerts are to be dispatched and the address to
+send them to.  A typical alert dispatch method (indeed, the only one supported
+at this time) is ``mail''.  This means that the alerts are sent by electronic
+mail to the indicated address.  The alert parameters may be set with the
+<B>ppad alerts</B> command.
+<P>
+<HR>
+<A HREF="pprdoc-4.html">Next</A>
+<A HREF="pprdoc-2.html">Previous</A>
+<A HREF="pprdoc.html#toc3">Contents</A>
+</BODY>
+</HTML>

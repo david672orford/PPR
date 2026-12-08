@@ -1,0 +1,75 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Comments on RFC 1179</title><meta name="generator" content="DocBook XSL Stylesheets V1.60.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="article" lang="en"><div class="titlepage"><div><div><h1 class="title"><a name="id2421599"></a>Comments on RFC 1179</h1></div><div><div class="author"><h3 class="author"><span class="firstname">David</span> <span class="surname">Chappell</span></h3></div></div><div><p class="copyright">Copyright © 1995--2001 Trinity College Computing Center</p></div><div><p class="pubdate">7 May 2001</p></div></div><div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><a href="#id2422972">Introduction</a></dt><dt><a href="#id2422988">Who's Job?</a></dt><dt><a href="#id2423001">Banner Page</a></dt><dt><a href="#id2423041">Text File Processing</a></dt><dt><a href="#id2469821">Notification</a></dt><dt><a href="#id2469832">OSF Extensions</a></dt><dt><a href="#id2421956">Solaris Extensions</a></dt><dt><a href="#id2422067">The Files</a></dt></dl></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2422972"></a>Introduction</h2></div></div><div></div></div><p>This document is a collection of notes about the lpr/lpd printing
+protocol described in RFC 1179.  RFC 1179 is not an Internet standard,
+rather was an attempt to describe current practice.  As a result it does not
+contain as rigourous a description of the protocol as a true Internet
+standard would.  This document provides information not included in RFC 1179
+or which is not clearly explained there.  It also provides information about
+vendor extensions to the RFC 1179 protocol.</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2422988"></a>Who's Job?</h2></div></div><div></div></div><p>
+The queue files lines that begin with ``H'' and ``P'' are present in every
+job.  They identify the node from which the job is printed and the name by which
+the user is known on that node.
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2423001"></a>Banner Page</h2></div></div><div></div></div><p>
+If the user wants a banner page, then the ``J'', ``C'', and ``L'' lines will
+be present.  BSD lpr ommits these lines when the user uses the
+<span class="emphasis"><em>lpr -h</em></span> option.
+</p><p>
+The ``J'' line indicates the name of the job for the banner page and the
+lpq listing.  This is norally composed of a list of the names of the files
+printed, but the user may override this by using the <span class="emphasis"><em>lpr -J</em></span>
+switch.  The ``C'' normally is the name of the node from which the job was
+sent, but the user may substitute an arbitrary string by using the <span class="emphasis"><em>lpr -C</em></span>
+switch.  The ``L'' line is the name of the user.  The value is appearently
+redundant.  (It is the same as the value for ``P''.)
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2423041"></a>Text File Processing</h2></div></div><div></div></div><p>
+If the <span class="emphasis"><em>lpr -p</em></span> switch was used then a ``T'' line will be included.  This gives
+the title for <span class="emphasis"><em>pr</em></span> to print at the top of each page.
+</p><p>
+The width of the page will be indicated by a ``W'' line.
+</p><p>
+The left hand indent will be indicated by a ``I'' line.
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2469821"></a>Notification</h2></div></div><div></div></div><p>
+If the user should be notified by email when the job is done, then
+there will be a ``M'' line.  In jobs from BSD lpr, the paramter will
+be the same as the one in the ``P'' line.
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2469832"></a>OSF Extensions</h2></div></div><div></div></div><p>
+OSF/1 may include additional queue file lines.  They are as follows:
+
+</p><div class="variablelist"><dl><dt><span class="term">&lt; -- input tray</span></dt><dd><p>
+This line is generated when the <span class="emphasis"><em>lpr -I</em></span> switch is used.  No restrictions are placed
+on the argument to the <span class="emphasis"><em>-I</em></span> switch.  The <span class="emphasis"><em>lpr</em></span> man page mentions a number of likely
+bin names including "upper", "lower", "cassette", "envelope_feeder", and "manual".
+</p></dd><dt><span class="term">&gt; -- output tray</span></dt><dd><p>
+This line is generated when the <span class="emphasis"><em>lpr -o</em></span> switch is used.  No restrictions
+are placed on the arguments which may be used with the <span class="emphasis"><em>-o</em></span> switch, however the
+<span class="emphasis"><em>lpr</em></span> man page says it will be an integer value.
+</p></dd><dt><span class="term">O -- orientation</span></dt><dd><p>
+This line is generated when the <span class="emphasis"><em>lpr -O</em></span> switch is used.  According to the
+<span class="emphasis"><em>lpr</em></span> man page, the value may be either "portrait" or "landscape", however
+no restriction is actually placed on the value.
+</p></dd><dt><span class="term">K -- duplex</span></dt><dd><p> This line is generated whenever the <span class="emphasis"><em>lpr
+-K</em></span> switch is used.  Though the <span class="emphasis"><em>-K</em></span>
+switch accepts a number of alias values, the only values which will appear
+in the queue file are "one", "two", "tumble", "one_sided_duplex",
+"one_sided_tumble", and "two_sided_simplex".  (The last three print in the
+mode described by the left hand part of the name but retain the layout
+appropriate for the right hand part.) </p></dd><dt><span class="term">G -- N-Up</span></dt><dd><p>
+This line is used when the <span class="emphasis"><em>lpr -N</em></span> switch is used.  The value must be an integer
+between 0 and 100 inclusive.
+</p></dd></dl></div><p>
+
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2421956"></a>Solaris Extensions</h2></div></div><div></div></div><p>
+Solaris systems (at least since version 2.6) may include additional queue file
+lines.  They include the following:
+
+</p><div class="variablelist"><dl><dt><span class="term">5f -- form required (lp -f switch)</span></dt><dd><p>Description missing.</p></dd><dt><span class="term">5H -- special handling (lp -H switch)</span></dt><dd><p>Description missing.</p></dd><dt><span class="term">O -- lp -o options</span></dt><dd><p>Description missing.</p></dd><dt><span class="term">5P -- page list (lp -P switch)</span></dt><dd><p>Description missing.</p></dd><dt><span class="term">5S -- character set (lp -S switch)</span></dt><dd><p>Description missing.</p></dd><dt><span class="term">5T -- System V content type (lp -T switch)</span></dt><dd><p>Description missing.</p></dd><dt><span class="term">5y -- "Modes" (lp -y switch)</span></dt><dd><p>Description missing.</p></dd></dl></div><p>
+
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2422067"></a>The Files</h2></div></div><div></div></div><p>
+Each file is indicated by a line which has a lower case letter as a type code
+at its begining and has the name of the queue data file as the rest of the line.
+If the file is to be printed multiple times then this line is repeated the
+required number of times.
+</p><p>
+After that comes an ``N'' line which indicates what name the file origionally had.
+</p><p>
+Finally, there is a ``U'' line which repeates the name of the file.
+</p></div></div></body></html>

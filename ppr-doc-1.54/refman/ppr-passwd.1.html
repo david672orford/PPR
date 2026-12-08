@@ -1,0 +1,98 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>B&lt;ppr-passwd&gt; - Change a password for the PPR web interface</title>
+<link rev="made" href="mailto:chappell@tantor.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#files">FILES</a></li>
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p><strong>ppr-passwd</strong> - Change a password for the PPR web interface</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-passwd</strong> [<strong>--add</strong>] [<strong>--delete</strong>] <em>username</em></p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This program is used to edit the password file for the PPR web interface. 
+The web interface needs its own password file in order to support MD5 Digest
+HTTP authentication.</p>
+<p>If no <em>username</em> is specified, then the invoking users own password will be
+changed.  Users listed in <strong>/etc/ppr/acl/passwd.allow</strong> (as well as root and
+ppr) may change other people's passwords and needn't know the old password.</p>
+<p>This program supports the following options:</p>
+<dl>
+<dt><strong><a name="item_%2d%2dadd"><strong>--add</strong></a></strong><br />
+</dt>
+<dt><strong><a name="item_%2da"><strong>-a</strong></a></strong><br />
+</dt>
+<dd>
+Add the user to the password file if he doesn't already exist.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2ddelete"><strong>--delete</strong></a></strong><br />
+</dt>
+<dt><strong><a name="item_%2dx"><strong>-x</strong></a></strong><br />
+</dt>
+<dd>
+Delete the user from the password database.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dhelp"><strong>--help</strong></a></strong><br />
+</dt>
+<dd>
+Prints a short usage summary.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dversion"><strong>--version</strong></a></strong><br />
+</dt>
+<dd>
+Prints the PPR version number and copyright information.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<hr />
+<h1><a name="files">FILES</a></h1>
+<p>The password file whic this program modifies is <em>/etc/ppr/htpasswd</em>.</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

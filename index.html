@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The PPR Spooler</title>
+<meta name="keywords" content="PPR PostScript spooler printing">
+<link rel="stylesheet" href="pprhome.css" type="text/css">
+<link rel="icon" href="images/icon-16.png" type="image/png">
+<link rel="SHORTCUT ICON" href="images/icon-16.ico">
+<link rel="prefetch" href="pprfaq.html">
+<link rel="prefetch" href="download.html">
+<link rel="prefetch" href="docs/">
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-48777822-4', 'auto');
+  ga('send', 'pageview');
+</script>
+
+</head>
+<body>
+
+<h1>
+<img src="images/pprlogo2.png"
+	alt="PPR Logo"
+	longdesc="pprlogo2.html"
+	width="362" height="258"
+	>
+The PPR Spooler
+<br>
+</h1>
+
+<p>This page is a directory of information of use to users of PPR. PPR is a
+printer spooler specially designed for spooling jobs to PostScript printers
+or to non-PostScript printers using Ghostscript.  It was written by <a
+href="http://www.trincoll.edu/~chappell/">David Chappell</a> at <a
+href="http://www.trincoll.edu">Trinity College</a> in Hartford, Connecticut,
+USA.</p>
+
+<p>This page was last modified on 16 May 2014.</p>
+
+<h2>News</h2>
+<ul>
+<li>16 May 2014--PPR 2.00a1 has been released. This release has better IPP
+	support. The code is much cleaner and various half-completed and 
+	obsolete features have been dropped. We have been using it in 
+	production for about seven years now. As soon as any installation
+	problems which early users may report have been fixed we will
+	release version 2.00. Because this is a major release, it installs
+	itself alongside PPR version 1.XX. For example, the configuration
+	files for PPR version 1.XX are in /etc/ppr while for PPR 2.XX 
+	then are in /etc/ppr2.
+	</li>
+<li>7 December 2006--PPR 1.55 has been released.  This is a maintainance release
+	consisting entirely of bug fixes and 64 bit Linux compatibility fixes
+	backported from the 2.XX branch.
+	</li>
+<li>11 April 2006--PPR 1.54 has been released.  This is a maintainance release
+	with the changes consisting mainly of bug fixes backported from the
+	2.XX branch.
+	</li>
+<li>29 March 2005--Mailing list moved from Majordomo to Mailman.
+	</li>
+<li>11 December 2004--PPR 1.53 has been released.
+	</li>
+<li>7 October 2004--PPR 1.53b1 has been released.
+	</li>
+<li>20 February 2004--PPR 1.53a1 has been released.
+	</li>
+<li>23 January 2004--Created a <a href="wiki/">PPR wiki</a>.
+	</li>
+<li>6 November 2003--Printer interface program documentation in the
+	<a href="docs/pprhack/pprhack.html#interfaces">PPR Hacker's Guide</a>
+	has been greatly improved and updated.
+	</li>
+<li>26 September 2003--PPR 1.52 has been released.
+	</li>
+<li>10 September 2003--We note that the OSI has published a 
+	<a href="http://www.opensource.org/sco-vs-ibm.html">
+	Position Paper</a> on SCO vs. World.
+	</li>
+<li>25 July 2003--PPR 1.51 has been released.
+	</li>
+<li>13 March 2003--Custom Hooks have been documented in the
+	<a href="docs/pprhack/pprhack.html#custom_hooks">PPR Hacker's Guide</a>.
+	</li>
+<li>15 February 2003--PPR 1.50 has been released.
+	</li>
+</ul>
+
+<h2>PPR Information</h2>
+<ul>
+<li><a href="http://ppr-dist.trincoll.edu/pub/ppr/announce.txt">
+	Announcement of Last Stable Release</a>
+	</li>
+<li><a href="download.html">
+	Downloading PPR</a>
+	</li>
+<li><a href="http://sourceforge.net/projects/ppr/">
+	PPR's SourceForge Project Page</a>
+	</li>
+<li><a href="http://ppr.cvs.sourceforge.net/ppr/ppr">
+	Browsable CVS Repository</a>
+	</li>
+<li><a href="https://github.com/david672orford/PPR">
+	PPR's Github Page</a>
+	</li>
+<li><a href="ppr-doc-1.54/misc/INSTALL.txt">
+	Installation Instructions for PPR 1.54</a>
+	</li>
+<li><a href="pprfaq.html">
+	PPR FAQ</a>
+	</li>
+<li><a href="ppr-doc-1.54/">
+	PPR 1.54 Documentation Online</a>
+	</li>
+<li><a href="docs/">
+	PPR 2.00a1 Documentation Online</a>
+	</li>
+<li><a href="mailinglist.html">
+	PPR Mailing List</a>
+	</li>
+<li><a href="screenshots/">
+	WWW Interface Screenshots</a>
+	</li>
+<li><a href="helpwanted.html">
+	Ways You Can Help the PPR Project</a>
+	</li>
+<li><a href="wiki/">
+	PPR Wiki</a>
+	</li>
+</ul>
+
+<h2>Networking Software With Which PPR is Integrated</h2>
+<ul>
+<li><a href="http://www.samba.org/">
+	Samba -- Unix file and printer server for Microsoft and IBM clients</a>
+	</li>
+<li><a href="http://netatalk.sourceforge.net/">
+	Netatalk</a>
+	</li>
+</ul>
+
+<h2>Ghostscript</h2>
+<ul>
+<li><a href="http://www.cs.wisc.edu/~ghost/">
+	Ghostscript Home Page</a>
+	</li>
+<li><a href="http://www.ghostscript.com/">
+	Ghostscript Community Page</a>
+	</li>
+<li><a href="http://sourceforge.net/projects/espgs/">
+	ESP Ghostscript (Ghostscript distribution for driving printers)</a>
+	</li>
+<li><a href="http://hpinkjet.sourceforge.net/">
+	Official HP Inkjet Drivers for Ghostscript</a>
+	</li>
+<li><a href="http://oss.software.ibm.com/developer/opensource/linux/projects/omni/">
+	IBM Omni Drivers for Ghostscript</a>
+	</li>
+</ul>
+
+<h2>Programs for Converting other File Formats to PostScript</h2>
+<ul>
+<li><a href="http://www.easysw.com/htmldoc/">
+	HTMLDOC -- Free Software to Convert HTML to PostScript or PDF</a>
+	</li>
+<li><a href="http://www.adobe.com/supportservice/custsupport/LIBRARY/acrunix.htm">
+	Adobe Acrobat Reader</a>
+	</li>
+<li><a href="http://www.foolabs.com/xpdf/">
+	Xpdf</a> GPL licensed PDF viewer and PDF to PostScript converter
+	</li>
+<li><a href="http://www.tug.org/teTeX/">
+	teTeX Homepage</a>
+	</li>
+<li><a href="http://www.pdflib.com/jpeg2ps/">
+	jpeg2ps</a>
+	</li>
+<li><a href="http://www-epb.lbl.gov/xfig/">
+	Xfig and Transfig/fig2dev</a>
+	</li>
+</ul>
+
+<h2>Other Opensource Printing Projects</h2>
+<ul>
+<li><a href="http://www.cups.org/">
+	The Common Unix Print System</a>
+	</li>
+<li><a href="http://lpr.sourceforge.net/">
+	GNUlpr</a>
+	</li>
+</ul>
+
+<h2>General PostScript Information</h2>
+<ul>
+<li><a href="http://www.inkguides.com/postscript.asp">
+	Internet Resource for PostScript and Ghostscript</a>
+	</li>
+</ul>
+
+<h2>Fonts and Character Sets</h2>
+<ul>
+<li><a href="http://www.adobe.com/devnet/opentype.html">
+	Adobe -- Type Technology Forum</a>
+	</li>
+<li><a href="http://www.unicode.org/">
+	Unicode Consortium</a>
+	</li>
+<li><a href="http://www.microsoft.com/typography/tt/tt.htm">
+	Microsoft -- OpenType Specifications</a>
+	</li>
+</ul>
+
+<h2>PPR Reviews</h2>
+<ul>
+<li><a href="http://www2.linuxjournal.com/lj-issues/issue62/2855.html">
+	Linux Journal June 1999</a>
+	</li>
+</ul>
+ 
+<h2>Other Sites</h2>
+<ul>
+<li><a href="http://www.trincoll.edu/~chappell/">
+	David Chappell's Homepage</a></li>
+<li><a href="https://commons.trincoll.edu/eclectic/">
+	Eclectic, David Chappell's Blog</a></li>
+<li><a href="https://www.readyrussian.org">
+	Learn Russian with Ready Russian</a></li>
+<li><a href="https://russian-language-list.istead.net">
+	Russian Language List</a></li>
+</ul>
+
+<hr>
+<p>
+<a href="http://validator.w3.org/check/referer">
+	<img
+	src="http://www.w3.org/Icons/valid-html401"
+	alt="Valid HTML 4.01!"
+	height="31" width="88">
+	</a>
+<a href="http://jigsaw.w3.org/css-validator/check/referer">
+	<img
+	src="http://jigsaw.w3.org/css-validator/images/vcss" 
+	alt="Valid CSS!"
+	height="31" width="88">
+	</a>
+</p>
+
+</body>
+</html>

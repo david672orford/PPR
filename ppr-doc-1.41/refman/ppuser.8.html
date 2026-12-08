@@ -1,0 +1,137 @@
+<HTML>
+<HEAD>
+<TITLE>ppuser - PPR user database management utility</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.cc.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<A NAME="__index__"></A>
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#name">NAME</A></LI>
+	<LI><A HREF="#synopsis">SYNOPSIS</A></LI>
+	<LI><A HREF="#description">DESCRIPTION</A></LI>
+	<LI><A HREF="#examples">EXAMPLES</A></LI>
+	<LI><A HREF="#files">FILES</A></LI>
+	<LI><A HREF="#diagnostics">DIAGNOSTICS</A></LI>
+	<LI><A HREF="#bugs">BUGS</A></LI>
+	<LI><A HREF="#see also">SEE ALSO</A></LI>
+	<LI><A HREF="#history">HISTORY</A></LI>
+	<LI><A HREF="#author">AUTHOR</A></LI>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="name">NAME</A></H1>
+<P>ppuser - PPR user database management utility</P>
+<P>
+<HR>
+<H1><A NAME="synopsis">SYNOPSIS</A></H1>
+<P><STRONG>ppuser</STRONG> [<EM>subcommand</EM>] [<EM>parameters ... </EM>]</P>
+<P>
+<HR>
+<H1><A NAME="description">DESCRIPTION</A></H1>
+<P>This program is used to manage PPR user charge accounts.  Ordinary users may
+run the <STRONG>ppuser show</STRONG> subcommand.  All other subcommands require that the
+user be ``root'', ``ppr'', or be listed in <EM>/etc/ppr/acl/ppuser.allow</EM>.</P>
+<DL>
+<DT><STRONG><A NAME="item_ppuser_add_%27user_name%27_%27real_name%27_authcod"><STRONG>ppuser add</STRONG> '<EM>user name</EM>' '<EM>real name</EM>' <EM>authcode</EM> <EM>initialbalance</EM> <EM>cutoff</EM> <EM>life</EM></A></STRONG><BR>
+<DD>
+Adds a user to the accounting database.  ``<EM>User name</EM>'' is the name of the
+user as it will appear in ``<CODE>%%For:</CODE>'' comments and R&lt;ppr(1)&gt; <STRONG>-f</STRONG> switches.
+``<EM>Real name</EM>'' is the name ``<STRONG>user name</STRONG>'' should be translated to
+before it is used in queue listings or banner pages.  (For example, if
+``<EM>user name</EM>'' is ``jandrews'', ``<EM>real name</EM>'' might be ``Joseph Andrews.
+When <STRONG>ppr</STRONG> is invoked by a unix user, this field is ignored in favour of the
+<EM>/etc/passwd</EM> gecos field, but this field will eventually be used for jobs
+received from personal computers.)
+<EM>Authcode</EM> is the password which will identify the user.
+IInitialbalance&gt; is the user's starting balance.  <EM>Cutoff</EM> is the
+balance below which printing privledges should be denied.  <EM>Life</EM> is the
+lifetime of the account.  It is measured in days of inactivity.  Accounts
+are not deleted automatically, a separate program must be employed to
+compare the period of inactivity to the life parameter.  Such a program is
+not included in the current distribution.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_delete_%27user_name%27"><STRONG>ppuser delete</STRONG> '<EM>user name</EM>'</A></STRONG><BR>
+<DD>
+delete the indicated user.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_show_%27user_name%27"><STRONG>ppuser show</STRONG> '<EM>user name</EM>'</A></STRONG><BR>
+<DD>
+show the indicated user's account information.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_authcode_%27user_name%27_authcode"><STRONG>ppuser authcode</STRONG> '<EM>user name</EM>' <EM>authcode</EM></A></STRONG><BR>
+<DD>
+set the indicated users authorization code (password) to \f2authcode\f1.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_deposit_%27user_name%27_amount"><STRONG>ppuser deposit</STRONG> '<EM>user name</EM>' <EM>amount</EM></A></STRONG><BR>
+<DD>
+deposit money in amount <EM>amount</EM> in the indicated user's account.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_withdraw_%27user_name%27_amount"><STRONG>ppuser withdraw</STRONG> '<EM>user name</EM>' <EM>amount</EM></A></STRONG><BR>
+<DD>
+withdraw the indicated amount <EM>amount</EM> of money from the indicated
+account.  This command should be used when refunding unused money.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_charge_%27user_name%27_amount"><STRONG>ppuser charge</STRONG> '<EM>user name</EM>' <EM>amount</EM></A></STRONG><BR>
+<DD>
+assess a charge of <EM>amount</EM> against the indicated account.  PPR does
+this automatically when a job is printed on a printer for which charges are
+made.
+<P></P>
+<DT><STRONG><A NAME="item_ppuser_correction_%27user_name%27_amount"><STRONG>ppuser correction</STRONG> '<EM>user name</EM>' <EM>amount</EM></A></STRONG><BR>
+<DD>
+make a correction to the indicated user's account.  If <EM>amount</EM> is
+positive, the amount of money in the user's account will increase, if it is
+negative, the amount of money in the account will decrease.
+<P></P></DL>
+<P>
+<HR>
+<H1><A NAME="examples">EXAMPLES</A></H1>
+<P>To set up a new account for John Jones with an initial deposit of $10.00, a
+cutoff when he is overdrawn by more than $2.50 and to have his account
+disappear if it is unused for a year:</P>
+<P><CODE>$ /usr/lib/ppr/bin/ppuser add &quot;John Jones&quot; &quot;John Jones&quot; 10.00 -2.50 365</CODE></P>
+<P>Or, if Mr. Jones will be entering an account-style name instead of his real
+name:</P>
+<P><CODE>$ /usr/lib/ppr/bin/ppuser add jjones &quot;John Jones&quot; 10.00 -2.50 365</CODE></P>
+<P>To set his password to ``secret'':</P>
+<P><CODE>$ /usr/lib/ppr/bin/ppuser authcode &quot;John Jones&quot; secret</CODE></P>
+<P>
+<HR>
+<H1><A NAME="files">FILES</A></H1>
+<P>The user account database is kept in the file ``<EM>/etc/ppr/charge_users.db</EM>''.</P>
+<P>If the file ``<EM>/var/spool/ppr/logs/ppuser</EM>'' exists and is writable
+by the user ``ppr'', then all <STRONG>ppuser</STRONG> commands are logged there.</P>
+<P>
+<HR>
+<H1><A NAME="diagnostics">DIAGNOSTICS</A></H1>
+<P>Exit codes for ppuser are defined in the source code file
+``<EM>include/util_exits.h</EM>''.</P>
+<P>
+<HR>
+<H1><A NAME="bugs">BUGS</A></H1>
+<P>If you choose to compile PPR without GDBM, this program will be
+non-functional.</P>
+<P>
+<HR>
+<H1><A NAME="see also">SEE ALSO</A></H1>
+<P>R&lt;ppr(1)&gt;, R&lt;pprd(8)&gt;, ``PPR, a PostScript Print Spooler'', ``Installing and Using PPR''.</P>
+<P>
+<HR>
+<H1><A NAME="history">HISTORY</A></H1>
+<P>PPR was written at Trinity College during 1993--2000.
+It was first released to the public on 26 April 1995.</P>
+<P>
+<HR>
+<H1><A NAME="author">AUTHOR</A></H1>
+<P>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</P>
+
+</BODY>
+
+</HTML>

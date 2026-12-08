@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Printers and Groups of Printers</TITLE>
+ <LINK HREF="pprdoc-5.html" REL=next>
+ <LINK HREF="pprdoc-3.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc4" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-5.html">Next</A>
+<A HREF="pprdoc-3.html">Previous</A>
+<A HREF="pprdoc.html#toc4">Contents</A>
+<HR>
+<H2><A NAME="s4">4. Printers and Groups of Printers</A></H2>
+
+<P>When printing a document with PPR it is necessary to specify a set of one
+more more printer on which it may be printed.  If you specify the name of a
+printer, PPR will print the document on that printer if it determines that the
+printer has the necessary capabilities.  If you indicate a group of printers to
+print the document on, PPR will print the document on the first available
+printer with the necessary capabilities.  Both printers and groups are
+identified by name.  A printer or group name may be up to 16 characters long
+and may contain any printable characters except, slash (``/'').  It also must not
+begin with tilde (``&nbsp;'') or period (``.'').
+<P>Each printer is described by a printer configuration file in the directory
+<CODE>/etc/ppr/conf/printers</CODE>.  Each group is defined by a group
+configuration file in the directory <CODE>/etc/ppr/conf/groups</CODE>.  The format
+of a printer configuration file is described in Appendix 
+<A HREF="pprdoc-20.html#printer-config">Format of a Printer Configuration File</A> and the format of
+a group configuation file is described in Appendix 
+<A HREF="pprdoc-20.html#group-config">Format of a Group Configuration File</A>.  The desired printer or
+group may be specified with the <B>-d</B> switch to the <B>ppr</B> command.  If the
+<B>-d</B> switch is ommited, <B>ppr</B> takes the printer or group name from the
+environment variable ``PPRDEST''.  If PPRDEST is not defined, <B>ppr</B> attempts
+to send the job to a printer or group called ``default''.
+<P>
+<HR>
+<A HREF="pprdoc-5.html">Next</A>
+<A HREF="pprdoc-3.html">Previous</A>
+<A HREF="pprdoc.html#toc4">Contents</A>
+</BODY>
+</HTML>

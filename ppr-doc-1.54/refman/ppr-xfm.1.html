@@ -1,0 +1,75 @@
+<HTML>
+<HEAD>
+<TITLE>ppr-xfm - Simple file manager interface for PPR</TITLE>
+<LINK REV="made" HREF="mailto:prospector@porky.devel.redhat.com">
+</HEAD>
+
+<BODY>
+
+<A NAME="__index__"></A>
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#name">NAME</A></LI>
+	<LI><A HREF="#synopsis">SYNOPSIS</A></LI>
+	<LI><A HREF="#description">DESCRIPTION</A></LI>
+	<LI><A HREF="#see also">SEE ALSO</A></LI>
+	<LI><A HREF="#history">HISTORY</A></LI>
+	<LI><A HREF="#author">AUTHOR</A></LI>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="name">NAME</A></H1>
+<P>ppr-xfm - Simple file manager interface for PPR</P>
+<P>
+<HR>
+<H1><A NAME="synopsis">SYNOPSIS</A></H1>
+<P><STRONG>ppr-xfm</STRONG> <EM>destination</EM> [<EM>file1 ... fileN</EM>]</P>
+<P>
+<HR>
+<H1><A NAME="description">DESCRIPTION</A></H1>
+<P>The shell script <STRONG>ppr-xfm</STRONG> and the <STRONG>ppr-xgrant</STRONG> program are designed to be
+used with the X-Windows file managers such as Xfm.</P>
+<P>To use <STRONG>ppr-xfm</STRONG> with Xfm, you should create one item in the Applications
+window for each printer.  The icon ``printer.xpm'' is a good one to use.  The 
+``Push action'' should be ``exec /usr/lib/ppr/bin/ppr-xfm <EM>destname</EM>''.  The 
+``Drop action'' should be ``exec /usr/lib/ppr/bin/ppr-xfm <EM>destname</EM> $*''.</P>
+<P>If you drop files into the icon in the Applications window, they will be
+printed.  If you double click on the icon, a queue listing will be
+presented.</P>
+<P>When jobs are submitted through <STRONG>ppr-xfm</STRONG>, the responder ``xwin'' is used.
+The xwin responder will not work unless the user ``ppr'' has permission to
+pop up windows on your X-Windows display.  In order to grant the permission, 
+you should run the program <EM>/usr/lib/ppr/bin/xpprgrant</EM> at the start of 
+your X session.</P>
+<P>Some versions of Bash do not work with Xfm.  If the files you drop into the
+printer icon are not printed, install the shell Ash (included as ``/bin/sh'' in
+NetBSD and as ``/bin/ash'' in some Linux distributions) and start Xfm with the
+command</P>
+<P><CODE>SHELL=/bin/ash xfm &amp;</CODE></P>
+<P>These scripts could be useful even when you are not using
+a file manager.  For instance, you could type the command:</P>
+<P><CODE>/usr/lib/ppr/bin/ppr-xfm myprinter somefile &amp;</CODE></P>
+<P>to submit a file for printing.  A window would pop up on your X display to
+inform you when the job is done.</P>
+<P>
+<HR>
+<H1><A NAME="see also">SEE ALSO</A></H1>
+<P>/usr/doc/xfm-1.3/README (Linux Slackware), ppop(1), <CODE>ppr(1)</CODE>
+``PPR, a PostScript Print Spooler''.</P>
+<P>
+<HR>
+<H1><A NAME="history">HISTORY</A></H1>
+<P>PPR was written at Trinity College during 1993--2000.  It was
+first released to the public on 26 April 1995.</P>
+<P>
+<HR>
+<H1><A NAME="author">AUTHOR</A></H1>
+<P>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</P>
+
+</BODY>
+
+</HTML>

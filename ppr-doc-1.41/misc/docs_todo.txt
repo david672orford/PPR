@@ -1,0 +1,26 @@
+mouse:~ppr/src/docs/misc/docs_todo.txt
+
+Work still to be done on the documentation:
+
+* pprd: --version --help --foreground
+
+* FAQ: Macintosh ATM problems
+
+* pprdoc: Document the ".ppr", ".For:", ".AuthCode", ".Routing",
+  ".feature:", ".hack", ".end" header format
+
+* pprdoc: Describe editps.conf and editps system
+
+* pprdoc: Explain meaning of !!! in source code
+
+* ppr(1): Expand description of ppr --commentary (when it works).
+
+* Describe uprint responder extensions
+
+* Describe the pagesizes.conf and pserrors.conf files.
+
+* Describe ppd2macosdrv
+
+* Describe the "AddonHook:" printer configuration line.
+
+

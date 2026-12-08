@@ -1,0 +1,66 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>printlog</title><meta name="generator" content="DocBook XSL Stylesheets V1.60.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="refentry" lang="en"><a name="printlog"></a><div class="titlepage"><div></div><div></div></div><div class="refnamediv"><h2>Name</h2><p>printlog &#8212; Printer Use Logging</p></div><div class="refsect1" lang="en"><h2>DESCRIPTION</h2><p><span class="application">PPR</span> can keep a running log of jobs printed.
+To enable this logging, create an empty file
+<tt class="filename">/var/log/ppr/printlog</tt>.  One line will be appended to this
+file for each job which is successfully printed.</p><p>A typical print log entry looks like this:</p><pre class="screen">
+19961115131401,rotate-1375.0(mouse),chipmunk,"David Chappell",chappell,
+	"",7,1,2,166,30.12,0.00,-1,80123,2
+</pre><p>(In reality this would be a single long line.  We have split the example line
+so that it will fit on the page.)</p><p>The meanings of the fields in the above log line is as follows:</p><div class="itemizedlist"><ul type="disc"><li><p>The 1st field is the date and time at which the job was
+submitted.  In this case the date is November 15th, 1996.  The time is
+1:14pm.</p></li><li><p>The 2nd field is the job id.  This job was submitted to the
+group called <tt class="literal">rotate</tt>.</p></li><li><p>The 3rd field is the printer it was printed on.  This job was
+printed on the printer named <tt class="literal">chipmunk</tt> which is presumably a
+member of the group <tt class="literal">rotate</tt>.</p></li><li><p>The 4th field is the name of the person who printed it.  This
+is the name as it appeared in the queue listing and on banner pages.  This is a
+quoted field.</p></li><li><p>The 5th field is the name of the username of the user who submitted the job
+</p></li><li><p>The 6th field is unused.  It was the "proxy for" field prior to
+PPR 2.00.</p></li><li><p>The 7th field is the number of logical pages in the job.  This
+ought to be the number of <tt class="literal">%%Page:</tt> comments in the PostScript
+file.  If the number of pages is unknown this field will contain the value
+-1.</p></li><li><p>The 8th field is the number of sheets of paper used.  This job
+was printed 4-Up in duplex mode so only one sheet was used.  If 5 copies had
+been printed, this number would have been 5.</p></li><li><p>The 9th field is the number of actual pages (sides) printed.
+Since this job prints four reduced-size pages to an actual page, this field is
+2.  If 5 copies had been printed, this field would have contained a 10.</p></li><li><p>The 10th field is the number of seconds which elapsed between
+the time the job was queued and the time printing was completed.  (To be more
+precise, the interval between when the program <b class="command">ppr</b> was
+invoked and the time <b class="command">pprdrv</b> wrote the log entry.)  This job
+was finished two minutes and 46 seconds after it entered the
+queue.</p></li><li><p>The 11th field is the number of seconds between the time
+<b class="command">pprdrv</b> started up and the time if wrote the log entry.  It
+is expressed in seconds and hundredths of a second.</p></li><li><p>The 12th field shows the amount of money charged.  This is a
+fixed point number with two digits after the decimal point.  No monetary unit
+is indicated.</p></li><li><p>The 13th field shows the number of sides the printer says it
+printed.  This number will likely be obtained though HP PJL.  Note that at this
+time, the value in this field is not used to compute the charge in the 12th
+field.</p></li><li><p>The 14th field reports the number of pages the printer claimed
+to have printed over its lifetime.  This field is -1 if the number was not
+retrieved.  An attempt to retrieve it will only be made if the printer's
+configuration file contains a <tt class="literal">PageCountQuery:</tt> line which
+enables this feature and the <tt class="option">feedback</tt> setting is
+<tt class="literal">true</tt>.  When this feature is enabled, the page count is
+fetched just after printing the banner page and just before printing the job
+itself.  If printing is successful, the resulting value will ultimately be
+logged in the 14th field.</p></li><li><p>The 15th field is meaningful only if the value in the 14th
+field is not -1.  Once the job has been printed, but before a trailer page is
+printed, the page count query is repeated.  If the query is successful, then
+the difference between the before and after page counts is logged in this
+field. If the query is not performed or is not successful, then a -1 is loggged
+in this field.  See the discussion of the <tt class="literal">PageCountQuery:</tt>
+line in the PPR Hackers Guide for a discussion of why the value
+logged in this field may not accurately reflect the number of pages
+printed.</p></li><li><p>The 16th field is the size of the PostScript job in bytes.  If
+the input file was PostScript, then this is the size of the input file.  If the
+job had to be converted to PostScript, then this is the size of the PostScript
+output of the filter.</p></li><li><p>The 17th field is the number of bytes that were sent to the
+printer in order to print this job.  This number may be significantly greater
+than the number in field 16.  For example, it may have been necessary to print
+multiple copies by sending the job several times or
+<span class="application">PPR</span> may have inserted fonts into the
+job.</p></li><li><p>The 18th field is the title of the job.  If the job had no
+title, then the name of the input file is used.  If there was no input file
+(such as if the job was read from stdin), then this field will be blank.  This
+is a quoted field.</p></li></ul></div><p>If left uncontrolled, the printlog file will grow indefinitely, so
+steps should be taken to truncate it regularly.</p></div><div class="refsect1" lang="en"><h2>FILES</h2>
+printlog - log of jobs printed by <span class="application">PPR</span></div><div class="refsect1" lang="en"><h2>SEE ALSO</h2><p></p></div><div class="refsect1" lang="en"><h2>HISTORY</h2><p>PPR was written at Trinity College during 1993--2005.
+It was first released to the public on 26 April 1995.</p></div><div class="refsect1" lang="en"><h2>AUTHOR</h2><p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p></div></div></body></html>

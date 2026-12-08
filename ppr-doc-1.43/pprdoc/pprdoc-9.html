@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: User Notification</TITLE>
+ <LINK HREF="pprdoc-10.html" REL=next>
+ <LINK HREF="pprdoc-8.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc9" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-10.html">Next</A>
+<A HREF="pprdoc-8.html">Previous</A>
+<A HREF="pprdoc.html#toc9">Contents</A>
+<HR>
+<H2><A NAME="s9">9. User Notification</A></H2>
+
+<P>After a job has been printed, an attempt is made to inform the user.  The user
+is also informed if a job is rejected, arrested, or canceled.  The agent which
+performs the actual communication with the user is called a responder.  A
+responder is a small program, generally a shell script, found in the
+<CODE>/usr/ppr/responders</CODE> directory.  No one responder will be appropriate
+under all circumstances.  For instance, different responders are used to send
+message to Unix shell users and Macintosh clients.
+<P>The responder to use is chosen when <B>ppr</B> is invoked.  It is chosen with the
+<B>-r</B> switch. If no  <B>-r</B> switch is used, the default responder <B>write</B> is
+used.  If you wish to suppress user notification you should use the <B>-m none</B>
+switch.
+<P>Among its parameters the responder program is given an address to send the
+message to.  The correct format for the address depends on the responder.  For
+example, for the responder <B>write</B> it is simply a Unix user name.  For the
+responder <B>mail</B> is it an electronic mail address.  For the responder
+<B>atalk</B> it is an AppleTalk network and node number seperated by a colon.
+The address should be specified with the <B>-r</B> switch when <B>ppr</B> is
+invoked. If the <B>-r</B> switch is ommitted, the default address, the name of
+the user who is invoking ppr will be used.  This address is suitable for the
+default responder, <B>write</B>.  A list of the supplied responders may be found
+in the ppr(1) man page in the section which describes the <B>-m</B> switch.
+Instructions for writing a responder are found in Appendix 
+<A HREF="pprdoc-22.html#responders">Requirements for a Responder</A>.
+<P>Additional responder options may be specified with <B>ppr</B>'s
+<B>--responder-options</B> switch.  These options are a space separated list of
+name=value pairs.  If no <B>--responder-options</B> switch is used then the list
+will be empty.
+<P>You can change the default responder, responder address, and responder options
+by setting the environment variables PPR_RESPONDER, PPR_RESPONDER_ADDRESS, and
+PPR_RESPONDER_OPTIONS respectively.  For example, if you are using X-Windows,
+you might want to add the following lines to your <CODE>.xsession</CODE> file:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# Authorize the PPR responder:
+/usr/ppr/bin/ppr-xgrant
+
+# Make the xwin responder the default:
+PPR_RESPONDER=xwin
+PPR_RESPONDER_ADDRESS=$DISPLAY
+export PPR_RESPONDER PPR_RESPONDER_ADDRESS
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<HR>
+<A HREF="pprdoc-10.html">Next</A>
+<A HREF="pprdoc-8.html">Previous</A>
+<A HREF="pprdoc.html#toc9">Contents</A>
+</BODY>
+</HTML>

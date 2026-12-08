@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>B&lt;ppr-clean&gt; - Remove temporary files and old cache files left by PPR</title>
+<link rev="made" href="mailto:root@localhost" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#files">FILES</a></li>
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p><strong>ppr-clean</strong> - Remove temporary files and old cache files left by PPR</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-clean</strong> [<strong>--all-removable</strong>]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This program removes old temporary files which may be been left behind by
+PPR when it was editing configuration files or processing print jobs.  It is
+normally run once a day from Cron.</p>
+<dl>
+<dt><strong><a name="item__2d_2ddebug">--debug</a></strong><br />
+</dt>
+<dd>
+Normally <strong>ppr-clean</strong> displays information about files it is removing, but
+the <strong>--debug</strong> option makes its running commentary much more verbose.
+</dd>
+<p></p>
+<dt><strong><a name="item__2d_2dall_2dremovable">--all-removable</a></strong><br />
+</dt>
+<dd>
+The <strong>--all-removable</strong> option will cause <strong>ppr-clean</strong> to remove almost any
+files that PPR may have created.  In other words, it will delete almost
+everything that it can without causing permanent damage to PPR.  This will
+delete all queued jobs.  Don't run this while the spooler is running as it
+would become very confused.  Don't use this except as part of a script which
+uninstalls PPR.
+</dd>
+<p></p></dl>
+<p>
+</p>
+<hr />
+<h1><a name="files">FILES</a></h1>
+<p>The directories from which files are removed include <em>/var/spool/ppr/</em> and
+its children, <em>/tmp/</em>, and some directories in <em>/etc/ppr/</em>.</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

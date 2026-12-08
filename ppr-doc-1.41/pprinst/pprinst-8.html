@@ -1,0 +1,352 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>Installing and Using PPR: Operator's Duties for the PPR Spooler</TITLE>
+ <LINK HREF="pprinst-9.html" REL=next>
+ <LINK HREF="pprinst-7.html" REL=previous>
+ <LINK HREF="pprinst.html#toc8" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprinst-9.html">Next</A>
+<A HREF="pprinst-7.html">Previous</A>
+<A HREF="pprinst.html#toc8">Contents</A>
+<HR>
+<H2><A NAME="s8">8. Operator's Duties for the PPR Spooler</A></H2>
+
+<P>There are certain commands which can only be used by an operator.  The users
+``root'' and ``ppr'' are operators.  Any user whose name appears in the file
+<CODE>/etc/ppr/acl/ppop.allow</CODE> is an operator too.
+<P>
+<H2><A NAME="ss8.1">8.1 Deleting Jobs</A>
+</H2>
+
+<P>An operator has at his disposal an additional command for deleting jobs:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppop purge chipmunk
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>This command will delete all jobs queue for the printer ``chipmunk'' no matter
+to whom they belong.
+<P>
+<H2><A NAME="ss8.2">8.2 Mounting Media</A>
+</H2>
+
+<P>If you have defined bins for a printer, before you can print on it you must
+indicate to PPR what kind of paper is in each bin.  To see what kinds of paper
+(media) are mounted on a printer, use use the <B>ppop media</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop media mrhp3si
+Printer    Bin        Media
+---------------------------------------------------------------
+mrhp3si    Upper      letter
+           Lower      letter
+           Envelope   com10
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>To mount a different medium, use the <B>ppop mount</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop mount mrhp3si Upper 3hole
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>You view the current contents of the list of known media types by issuing
+the command <B>ppad media show all</B>.
+<P>
+<H2><A NAME="ss8.3">8.3 Stopping and Starting Printers</A>
+</H2>
+
+<P>You can determine a printer's status with the <B>ppop status</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       idle
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>We see that the printer is ``idle''.  This means it is not printing right
+now but it is willing to begin printing.  When it is printing, the name of
+the job it is printing is indicated:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       printing mrhp3si-3876
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>A printer is stopped with the <B>ppop stop</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop stop mrhp3si
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If the printer was idle, it is stopped immediately:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       idle
+# ppop stop mrhp3si
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       stopt
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If the printer is in the middle of a job, it will be stopped when the job is
+done.  Until it stops, <B>ppop status</B> continues to display the name of the
+job being printed, but it also indicates that the printer is stopping:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       printing mrhp3si-3876
+# ppop stop mrhp3si
+# ppop status mrhp3si
+Printer       Status
+------------------------------------------------------------
+mrhp3si       printing mrhp3si-3876 (stopping)
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If you want to force a printer to stop immediately, you must use the <B>ppop
+halt</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop halt mrhp3si
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If the printer was printing a job, it stops in the middle of the job and the
+job is returned to the queue.  If the job was submitted to a group of
+printers, it will be printed on the next member of the group to become idle.
+This means that the job may begin printing on another printer the moment you
+halt the printer on which it was origionally printing.
+<P>If a printer is stopt or stopping, you can start it again with the <B>ppop start</B>
+command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop start mrhp3si
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The <B>ppop start</B> command can also be used when a printer is not printing due to a
+fault.  In that case, the <B>ppop start</B> command will cause an immediate retry.
+Printer faults are discussed in section 
+<A HREF="#printerfaults">Dealing With Printer Faults</A>.
+<P>
+<H2><A NAME="ss8.4">8.4 More On Mounting Media</A>
+</H2>
+
+<P>The information in this section only applies if you have set the printer up
+for media management as described in section 
+<A HREF="pprinst-3.html#autobin">Automatic Bin Selection</A>.
+<P>Each job which enters the print queue requires one or more types of paper.
+Most jobs require only one.  If the required medium is not mounted, <B>ppop
+list</B> will indicate the types of media (generally various kinds of paper)
+that the job requires.  Here is an example:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+$ ppop list chipmunk
+Queue ID         For               Time    Pgs Status
+------------------------------------------------------------------
+chipmunk-2353    chappell          02:59PM 034 printing on chipmunk
+                                               67%, page 29
+chipmunk-2354    chappell          03:09PM 031 waiting for printer
+chipmunk-2357    chappell          03:09PM 302 waiting for media
+                                               letterhead
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The safest way to change media is to stop the printer first.  Obviously, it
+is best not to remove a paper tray until the printer has stopped.  For this
+reason, the <B>ppop wstop</B> command is provided.  This command stops the
+printer as soon as the current job is completed.  The important point is that
+<B>ppop wstop</B> does not exit until the printer has stopped. That means
+you can make a shell script like this one:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+#!/bin/sh
+# Mount letterhead in chipmunk's upper bin.
+echo "Please wait while the printer stops..."
+ppop wstop chipmunk
+echo "Please put letterhead in chipmunk's upper bin."
+echo "Press RETURN when you have done so."
+read response
+ppop mount chipmunk Upper letterhead
+ppop start chipmunk
+echo "Thank you."
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H2><A NAME="printerfaults"></A> <A NAME="ss8.5">8.5 Dealing With Printer Faults</A>
+</H2>
+
+<P>After most printer faults, PPR will try again soon.  You can use <B>ppop
+status printer</B> to check on the status of a printer:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop status chipmunk
+Printer       Status
+------------------------------------------------------------
+chipmunk      fault, retry 5 in 70 seconds
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>You may ask PPR to try a printer again immediately with the <B>ppop
+start</B> command:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop start chipmunk
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Each time a printer fault occurs a message is appended to the printer's alerts
+file.  (If the previous fault occured more than one hour before, the alerts
+file is cleared first.)  You may view a printer's alerts file at any time
+in this manner:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop alerts chipmunk
+Subject: Faults on "chipmunk"
+
+Fri Feb 18 11:02:18 1994
+"Mac Laser Printer:LaserWriter@MCEC" not found.
+Printer placed in auto-retry mode.
+
+Fri Feb 18 11:02:56 1994
+"Mac Laser Printer:LaserWriter@MCEC" not found.
+Printer placed in auto-retry mode.
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If chipmunk is a new printer, the problem may be that the printer was given a
+name which ends with a space.  If this is the case, PPR will not find it
+since it is looking for the printer without a space.  We can either rename
+the printer, removing the space, or we can tell PPR to look for it with a
+space.  Here is the command to do the latter:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppad interface chipmunk atalk "Mac Laser Printer :LaserWriter@MCEC"
+# ppad start chipmunk
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H2><A NAME="ss8.6">8.6 Holding and Releasing Jobs</A>
+</H2>
+
+<P>If a job is in the queue but has not ues begun to print, it is possible
+to place it in the ``held'' state.  You do this with the <B>ppop hold</B>
+command, like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop hold chipmunk-2532
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>While it is held, a job will remain in the queue but it will not be
+printed.  The ``Status'' field in the <B>ppop list</B> output will say
+``held''.  When you are ready to have it printed, you must use the command
+<B>ppop release</B>, like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop release chipmunk-2532
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>
+<H2><A NAME="ss8.7">8.7 PostScript Errors and Arrested Jobs</A>
+</H2>
+
+<P>If the printer reports a PostScript error while the job is printing, PPR
+will finish transmitting the job but when it is done and would
+normally delete the job from the queue, it instead places the job in a special
+held state called ``arrested''.  The defective job is preserved so that an
+attempt may be made to discover the cause of the PostScript error.  For
+example, the following queue listing shows two arrested jobs:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+Queue ID     For                 Time    Pgs Status
+----------------------------------------------------------------------------
+rat-2717     jandrews            12:10PM 001 arrested
+                                             (PostScript error)
+rat-2718     Abraham Adams       12:10PM 007 printing on rat
+                                             14%, page 1
+adshp4m-2719 jones               12:11PM 005 arrested
+                                             (PostScript error)
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>You may view the error message, along with any other output the
+print job returned over the interface, by using the <B>ppop log</B>
+command.  For instance, if the job ``adshp4m-2719'' is arrested, you can
+view the log like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop log adshp4m-2719
+%%[ Error: syntaxerror; OffendingCommand: --nostringval-- ]%%
+%%[ Flushing: rest of job (to end-of-file) will be ignored ]%%
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>In this case, the PostScript code was probably generated incorrectly, so all
+you can do is cancel the job.  If you think it might print on another
+printer, you can use the <B>ppop move</B> command to move it to another
+print queue and then use the <B>ppop release</B> command to take it out of
+the arrested state, like this:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop move adshp4m-2719 mylaser
+# ppop release mylaser-2719
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>Notice that moving the job changed its name, so we had to use the new name
+in the second command.  While an arrested job can be deleted just like any
+other job, the administrators have a special command just for that purpose:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop clean rat adshp4m
+2 jobs were canceled.
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>The command above will delete all arrested jobs in the queues ``rat'' and
+``adshp4m''.  If we imagine that the command above acted on the jobs shown
+in the queue listing at the start of this section, then it deleted the jobs
+``adshp4m-2719'' and ``rat-2717'' but left the job ``rat-2718''.  The
+<B>ppop clean</B> command will only delete arrested jobs.
+<P>We can also could have deleted all arrested jobs in the system:
+<P>
+<BLOCKQUOTE><CODE>
+<PRE>
+# ppop clean all
+2 jobs were canceled
+</PRE>
+</CODE></BLOCKQUOTE>
+<P>If the printer does not have an interface which supports two way
+communication, then PostScript errors will not be detected.  The interface
+<B>atalk</B> is one that supports two way communication, the interface <B>simple</B>
+is one that does not.
+<P>
+<HR>
+<A HREF="pprinst-9.html">Next</A>
+<A HREF="pprinst-7.html">Previous</A>
+<A HREF="pprinst.html#toc8">Contents</A>
+</BODY>
+</HTML>

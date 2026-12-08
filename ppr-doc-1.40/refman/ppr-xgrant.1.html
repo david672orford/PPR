@@ -1,0 +1,61 @@
+<HTML>
+<HEAD>
+<TITLE>ppr-xgrant - Grant PPR spooler access to X display</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#NAME">NAME</A>
+	<LI><A HREF="#SYNOPSIS">SYNOPSIS</A>
+	<LI><A HREF="#DESCRIPTION">DESCRIPTION</A>
+	<LI><A HREF="#HISTORY">HISTORY</A>
+	<LI><A HREF="#AUTHOR">AUTHOR</A>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="NAME">NAME</A></H1>
+<P>
+ppr-xgrant - Grant PPR spooler access to X display
+
+<P>
+<HR>
+<H1><A NAME="SYNOPSIS">SYNOPSIS</A></H1>
+<P>
+<STRONG>ppr-xgrant</STRONG>
+
+
+
+<P>
+<HR>
+<H1><A NAME="DESCRIPTION">DESCRIPTION</A></H1>
+<P>
+The program <STRONG>ppr-xgrant</STRONG> resides in <EM>/usr/ppr/bin</EM>.
+
+<P>
+The xwin responder will not work unless the user ``ppr'' has permission to
+pop up windows on your X-Windows display. You could use the <STRONG>xhost</STRONG> command to allow all processes on the computer to pop up windows, but on a
+multi-user system it is probably better to run <STRONG>ppr-xgrant</STRONG> to copy the magic cookie from your <EM>.Xauthority</EM> file to ppr's <EM>.Xauthority</EM> file. That way, an unnecessarily broad grant of access is avoided.
+
+<P>
+<HR>
+<H1><A NAME="HISTORY">HISTORY</A></H1>
+<P>
+PPR was written at Trinity College during 1993--1998. It was first released
+to the public on 26 April 1995.
+
+<P>
+<HR>
+<H1><A NAME="AUTHOR">AUTHOR</A></H1>
+<P>
+David Chappell, Trinity College Computing Center, Hartford, Connecticut.
+
+</BODY>
+
+</HTML>

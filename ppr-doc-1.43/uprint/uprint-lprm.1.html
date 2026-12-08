@@ -1,0 +1,66 @@
+<HTML>
+<HEAD>
+<TITLE>uprint-lprm - Deletes print jobs</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.cc.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<A NAME="__index__"></A>
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#name">NAME</A></LI>
+	<LI><A HREF="#synopsis">SYNOPSIS</A></LI>
+	<LI><A HREF="#description">DESCRIPTION</A></LI>
+	<LI><A HREF="#author">AUTHOR</A></LI>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="name">NAME</A></H1>
+<P>uprint-lprm - Deletes print jobs</P>
+<P>
+<HR>
+<H1><A NAME="synopsis">SYNOPSIS</A></H1>
+<P><STRONG>uprint-lprm</STRONG> [<STRONG>-P</STRONG> <EM>queue</EM>] [<STRONG>-</STRONG>] [<STRONG>job number</STRONG>] [<STRONG>user</STRONG>]</P>
+<P>
+<HR>
+<H1><A NAME="description">DESCRIPTION</A></H1>
+<P>This program is part of the PPR Uprint suite.  See the <CODE>UPRINT(1)</CODE> man page
+to learn about the Uprint suite.</P>
+<P>The program <STRONG>uprint-lprm</STRONG> is used to delete print jobs.  On your system,
+the <STRONG>lprm</STRONG> command may be an alias for <STRONG>uprint-lprm</STRONG>.</P>
+<P>There are several ways to indicate which queue one wants to remove a job from.
+If the <STRONG>-P</STRONG> switch is used, it overrides all other settings.  If the <STRONG>-P</STRONG>
+switch is not used, then <STRONG>uprint-lprm</STRONG> falls back on the PRINTER environment
+variable.  If the PRINTER environment variable is not defined, then it looks
+for a ``uprint-lpr='' setting in the ``[default destinations]'' section of
+<EM>uprint.conf</EM>.  If that too is not set, then <STRONG>uprint-lprm</STRONG> assumes a queue
+name of ``lp''.</P>
+<P>There are three ways to specify which jobs within the selected queue should
+be deleted.</P>
+<P>If one or more job id numbers are specified, then the jobs with those id
+numbers will be deleted.</P>
+<P>If one or more user names are specified, then all jobs owned by those users
+will be deleted.  Since ordinary users may not delete other people's jobs,
+this option is only useful to the user ``root''.  (Note that PPR operators cannot
+delete other people's jobs with <STRONG>uprint-lprm</STRONG> as they can with <STRONG>ppop</STRONG>.)</P>
+<P>If the <STRONG>-</STRONG> option is used, then all job belonging to the user who is running
+<STRONG>lprm</STRONG> are deleted.  If the user ``root'' is the one running <STRONG>lprm</STRONG>, then all
+jobs in the queue are deleted.</P>
+<P>Note that if the remote server is running PPR's <STRONG>lprsrv</STRONG>, then the definition
+of ``all jobs owned by this user'' or ``all jobs in the queue'' may be limited
+to those jobs submitted from the network node on which <STRONG>lprm</STRONG> is being run.
+However, the ``proxy class='' setting in the <EM>lprsrv.conf</EM> file can be used to
+expand this scope at least somewhat.</P>
+<P>
+<HR>
+<H1><A NAME="author">AUTHOR</A></H1>
+<P>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</P>
+
+</BODY>
+
+</HTML>

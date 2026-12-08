@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>B&lt;papd&gt; - New AppleTalk Printer Access Protocol Server</title>
+<link rev="made" href="mailto:chappell@tantor.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#files">FILES</a></li>
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p><strong>papd</strong> - New AppleTalk Printer Access Protocol Server</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>papd</strong> [--help] [--version] [--foreground] [--stop] [--reload] [--debug-toggle] [--tail]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This program is PPR's new and unfinished AppleTalk Printer Access Protocol
+(PAP) server.  The options are as follows:</p>
+<dl>
+<dt><strong><a name="item_%2d%2dhelp"><strong>--help</strong></a></strong><br />
+</dt>
+<dd>
+Print a short summary of the options.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dversion"><strong>--version</strong></a></strong><br />
+</dt>
+<dd>
+Print the PPR version number and revision date.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dforeground"><strong>--foreground</strong></a></strong><br />
+</dt>
+<dd>
+Run as a server, but don't attempt to run in the background.  Output which
+would ordinarily go to the log file will go to stderr instead.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dstop"><strong>--stop</strong></a></strong><br />
+</dt>
+<dd>
+Stop any previously started instance of <strong>papd</strong> which may be running as a
+server.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dreload"><strong>--reload</strong></a></strong><br />
+</dt>
+<dd>
+Re-examine the alias, group, and printer configuration files and unadvertise
+names which are no longer called for and advertise any new ones.  On Linux
+2.4.19 and later (with a sufficiently recent version of Glibc) this will 
+happen automatically.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2ddebug%2dtoggle"><strong>--debug-toggle</strong></a></strong><br />
+</dt>
+<dd>
+Sends a signal the copy of <strong>papd</strong> which is running as a daemon instructing 
+to alter its debug level.
+</dd>
+<p></p>
+<dt><strong><a name="item_%2d%2dtail"><strong>--tail</strong></a></strong><br />
+</dt>
+<dd>
+Display the end of the <strong>papd</strong> log file and print new lines as they are added.
+</dd>
+<p></p></dl>
+<p>By default, queues are not shared using AppleTalk.  To share a queue, you must assign
+it an AppleTalk name.  The name is stored in the queue's configuration file as an
+add-on parameter.  You can do that with the <strong>ppad addon</strong> command.  For example:</p>
+<pre>
+        $ ppad addon myprn papname &quot;My Printer&quot;</pre>
+<p>There is a log file which <strong>papd</strong> creates.  It is <em>/var/spool/ppr/logs/papd</em>.
+Now use this handy command to look at the end of of the log:</p>
+<pre>
+        $ papd --tail
+        
+If you are running Linux, within a few seconds of setting or changing
+B&lt;papname&gt; you should see messages 
+indicating that B&lt;papd&gt; is rescanning its queue configuration files
+and making any necessary adjustments.  These adjustments should be visible
+on the AppleTalk network within a few seconds.  If B&lt;papd&gt; doesn't 
+reload its configuration files, that may means that it can't automatically
+detect configuration changes.  In that case you can prompt it to reload,
+like so:</pre>
+<pre>
+        $ papd --reload
+        Sending Hangup to papd (PID=31791).</pre>
+<p>If you check the log again, you should see that it is reloading the configuration.</p>
+<p>To change the queues PAP name, simply set a new one.  When <strong>papd</strong> reloads, the old
+name one will be removed and the new one added.</p>
+<pre>
+        $ ppad addon myprn papname &quot;Printer on David's Desk&quot;</pre>
+<p>To remove the name, simply set the papname parameter but leave off the value, like so:</p>
+<pre>
+        $ ppad addon myprn papname</pre>
+<p>If necessary, tell <strong>papd</strong> to reload.  If you look <em>/var/spool/ppr/logs/papd</em>, you will
+see that <strong>papd</strong> has rescanned the queue configuration files and that this time the
+<strong>papname</strong> add-on parameter is absent, so the name was removed from the network.</p>
+<p>Sharing aliases and groups is quite simple.  One simply uses the <strong>ppad</strong> commands for 
+setting alias and group add-on parameters:</p>
+<pre>
+        $ ppad group addon mygroup papname &quot;My Group&quot;
+        $ ppad alias addon myalias papname &quot;My Alias&quot;</pre>
+<p>
+</p>
+<hr />
+<h1><a name="files">FILES</a></h1>
+<p>This program reads the [papd] section in <em>/etc/ppr/ppr.conf</em>.  It also
+reads the alias, group, and printer configuration files in
+<em>/etc/ppr/aliases</em>, <em>/etc/ppr/groups</em>, and <em>/etc/ppr/printers</em>
+respectively.  The daemon's PID is stored in <em>/var/spool/ppr/run/papd.pid</em>. 
+Its actions are logged in <em>/var/spool/ppr/logs/papd</em>.</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2004.
+It was first released to the public on 26 April 1995.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

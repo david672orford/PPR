@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>B&lt;ppr-web&gt; - Open PPR's Web-based Control Panel</title>
+<link rev="made" href="mailto:root@localhost" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<ul>
+
+		<li><a href="#control_panel">Control Panel</a></li>
+		<li><a href="#queue_display_and_control">Queue Display and Control</a></li>
+		<li><a href="#job_submission">Job Submission</a></li>
+		<li><a href="#gui_icons_and_menu_entries">GUI Icons and Menu Entries</a></li>
+	</ul>
+
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p><strong>ppr-web</strong> - Open PPR's Web-based Control Panel</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-web</strong> [<strong>-d</strong> <em>destname</em>] [<em>filename</em>] ... ]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This command attempts to open the PPR web interface in a web browser.  It tries
+to pick the browser which best renders the web interface.  There is one search
+list if <strong>ppr-web</strong> is run under the X Window System and another search list
+if it is run in text mode.</p>
+<p>The prefered browser in X-Windows mode is Mozilla Firefox followed by the browser
+from the Mozilla suite, Konqueror and Dillo.  The prefered browser in text mode is
+Links followed by W3m and Lynx.</p>
+<p>
+</p>
+<h2><a name="control_panel">Control Panel</a></h2>
+<p>If no arguments are supplied, then the PPR control panel will be opened in a web 
+browser window.</p>
+<p>
+</p>
+<h2><a name="queue_display_and_control">Queue Display and Control</a></h2>
+<p>To skip the PPR control panel and open a print queue in a web browser window, use <strong>-d</strong>
+<em>destname</em>.  For example:</p>
+<pre>
+        $ ppr-web -d myprn</pre>
+<p>
+</p>
+<h2><a name="job_submission">Job Submission</a></h2>
+<p>If <strong>-d</strong> <em>queuenname</em> is used and additional arguments follow, then they
+are understood to be the names of files to be printed on the indicated
+printer.  There will be no GUI manifestation of this operation, though a
+print dialog is planned for the future.</p>
+<p>
+</p>
+<h2><a name="gui_icons_and_menu_entries">GUI Icons and Menu Entries</a></h2>
+<p>If you are running a GUI such as KDE or Gnome which has desktop icons or a
+start menu, this command can be used as the the action command.</p>
+<p>If the icon or menu entry is configured to run <strong>ppr-web</strong> without arguments,
+then when you double click on the icon or select the menu entry the web
+interface's control panel will be opened in a web browser window as described
+in section Control Panel above.</p>
+<p>If the icon or menu entry is configured to run <strong>ppr-web</strong> with the arguments
+<strong>-d</strong> <em>queuename</em>, then double clicking on the icon or selecting the menu
+entry will open the print queue in a web browser window as described in section
+Queue Display and Control above.  If you drop files it, the files will be submitted for
+printing as described in section Job Submission above.</p>
+<p>To create such an icon or menu entry in the dotdesktop format which is used by
+KDE and Gnome, click on the queue's icon in the web interface Control Panel and
+choose the <strong>Client Configuration</strong> item.  You will be able to choose to create
+an KDE/Gnome icon.  You can save the icon on your desktop (or anywhere else for
+that matter).</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2005.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

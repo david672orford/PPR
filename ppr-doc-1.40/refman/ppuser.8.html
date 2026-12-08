@@ -1,0 +1,165 @@
+<HTML>
+<HEAD>
+<TITLE>ppuser - PPR user database management utility</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#NAME">NAME</A>
+	<LI><A HREF="#SYNOPSIS">SYNOPSIS</A>
+	<LI><A HREF="#DESCRIPTION">DESCRIPTION</A>
+	<LI><A HREF="#EXAMPLES">EXAMPLES</A>
+	<LI><A HREF="#FILES">FILES</A>
+	<LI><A HREF="#DIAGNOSTICS">DIAGNOSTICS</A>
+	<LI><A HREF="#BUGS">BUGS</A>
+	<LI><A HREF="#SEE_ALSO">SEE ALSO</A>
+	<LI><A HREF="#HISTORY">HISTORY</A>
+	<LI><A HREF="#AUTHOR">AUTHOR</A>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="NAME">NAME</A></H1>
+<P>
+ppuser - PPR user database management utility
+
+<P>
+<HR>
+<H1><A NAME="SYNOPSIS">SYNOPSIS</A></H1>
+<P>
+<STRONG>ppuser</STRONG> [<EM>subcommand</EM>] [<EM>parameters ... </EM>]
+
+<P>
+<HR>
+<H1><A NAME="DESCRIPTION">DESCRIPTION</A></H1>
+<P>
+This program is used to manage PPR user charge accounts. Ordinary users may
+run the <STRONG>ppuser show</STRONG> subcommand. All other subcommands require that the user be ``root'',
+``ppr'', or be listed in <EM>/etc/ppr/acl/ppuser.allow</EM>.
+
+<DL>
+<DT><STRONG><A NAME="item_ppuser">ppuser add 'user name' 'real name' authcode initialbalance cutoff life</A></STRONG><DD>
+<P>
+Adds a user to the accounting database. ``<EM>User name</EM>'' is the name of the user as it will appear in ``<CODE>%%For:</CODE>'' comments and R&lt;<CODE>ppr(1)&gt;</CODE> <STRONG>-f</STRONG> switches. ``<EM>Real name</EM>'' is the name ``<STRONG>user name</STRONG>'' should be translated to before it is used in queue listings or banner
+pages. (For example, if ``<EM>user name</EM>'' is ``jandrews'', ``<EM>real name</EM>'' might be ``Joseph Andrews. When <STRONG>ppr</STRONG> is invoked by a unix user, this field is ignored in favour of the
+<EM>/etc/passwd</EM> gecos field, but this field will eventually be used for jobs received from
+personal computers.)
+<EM>Authcode</EM> is the password which will identify the user. IInitialbalance&gt; is the
+user's starting balance.  <EM>Cutoff</EM> is the balance below which printing privledges should be denied.  <EM>Life</EM> is the lifetime of the account. It is measured in days of inactivity.
+Accounts are not deleted automatically, a separate program must be employed
+to compare the period of inactivity to the life parameter. Such a program
+is not included in the current distribution.
+
+<DT><STRONG>ppuser delete 'user name'</STRONG><DD>
+<P>
+delete the indicated user.
+
+<DT><STRONG>ppuser show 'user name'</STRONG><DD>
+<P>
+show the indicated user's account information.
+
+<DT><STRONG>ppuser authcode 'user name' authcode</STRONG><DD>
+<P>
+set the indicated users authorization code (password) to \f2authcode\f1.
+
+<DT><STRONG>ppuser deposit 'user name' amount</STRONG><DD>
+<P>
+deposit money in amount <EM>amount</EM> in the indicated user's account.
+
+<DT><STRONG>ppuser withdraw 'user name' amount</STRONG><DD>
+<P>
+withdraw the indicated amount <EM>amount</EM> of money from the indicated account. This command should be used when
+refunding unused money.
+
+<DT><STRONG>ppuser charge 'user name' amount</STRONG><DD>
+<P>
+assess a charge of <EM>amount</EM> against the indicated account. PPR does this automatically when a job is
+printed on a printer for which charges are made.
+
+<DT><STRONG>ppuser correction 'user name' amount</STRONG><DD>
+<P>
+make a correction to the indicated user's account. If <EM>amount</EM> is positive, the amount of money in the user's account will increase, if it
+is negative, the amount of money in the account will decrease.
+
+</DL>
+<P>
+<HR>
+<H1><A NAME="EXAMPLES">EXAMPLES</A></H1>
+<P>
+To set up a new account for John Jones with an initial deposit of $10.00, a
+cutoff when he is overdrawn by more than $2.50 and to have his account
+disappear if it is unused for a year:
+
+<P>
+<CODE>$ /usr/ppr/bin/ppuser add &quot;John Jones&quot; &quot;John Jones&quot; 10.00 -2.50 365</CODE>
+
+
+
+<P>
+Or, if Mr. Jones will be entering an account-style name instead of his real
+name:
+
+<P>
+<CODE>$ /usr/ppr/bin/ppuser add jjones &quot;John Jones&quot; 10.00 -2.50 365</CODE>
+
+
+
+<P>
+To set his password to ``secret'':
+
+<P>
+<CODE>$ /usr/ppr/bin/ppuser authcode &quot;John Jones&quot; secret</CODE>
+
+
+
+<P>
+<HR>
+<H1><A NAME="FILES">FILES</A></H1>
+<P>
+The user account database is kept in the file ``<EM>/etc/ppr/charge_users.db</EM>''.
+
+<P>
+If the file ``<EM>/var/spool/ppr/logs/ppuser</EM>'' exists and is writable by the user ``ppr'', then all <STRONG>ppuser</STRONG> commands are logged there.
+
+<P>
+<HR>
+<H1><A NAME="DIAGNOSTICS">DIAGNOSTICS</A></H1>
+<P>
+Exit codes for ppuser are defined in the source code file ``<EM>include/util_exits.h</EM>''.
+
+<P>
+<HR>
+<H1><A NAME="BUGS">BUGS</A></H1>
+<P>
+If you choose to compile PPR without GDBM, this program will be
+non-functional.
+
+<P>
+<HR>
+<H1><A NAME="SEE_ALSO">SEE ALSO</A></H1>
+<P>
+R&lt;ppr(1)&gt;, R&lt;pprd(8)&gt;, ``PPR, a PostScript Print Spooler'',
+``Installing and Using PPR''.
+
+<P>
+<HR>
+<H1><A NAME="HISTORY">HISTORY</A></H1>
+<P>
+PPR was written at Trinity College during 1993--2000. It was first released
+to the public on 26 April 1995.
+
+<P>
+<HR>
+<H1><A NAME="AUTHOR">AUTHOR</A></H1>
+<P>
+David Chappell, Trinity College Computing Center, Hartford, Connecticut.
+
+</BODY>
+
+</HTML>

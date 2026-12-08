@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>B&lt;ppr-panel&gt; - open PPR's Perl-Tk control panel</title>
+<link rev="made" href="mailto:chappell@tantor.cc.trincoll.edu" />
+</head>
+
+<body style="background-color: white">
+
+<p><a name="__index__"></a></p>
+<!-- INDEX BEGIN -->
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<ul>
+
+		<li><a href="#control_panel">Control Panel</a></li>
+		<li><a href="#queue_display">Queue Display</a></li>
+		<li><a href="#job_submission">Job Submission</a></li>
+		<li><a href="#desktop_icons">Desktop Icons</a></li>
+	</ul>
+
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#history">HISTORY</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+</ul>
+<!-- INDEX END -->
+
+<hr />
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p><strong>ppr-panel</strong> - open PPR's Perl-Tk control panel</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>ppr-panel</strong> [<strong>-d</strong> <em>destname</em>] [<em>filename</em>] ... ]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This command launches a GUI interface for PPR.  It is written in Perl with
+the Tk widget set.  It has some overlap in function with the
+web-browser-based GUI. Both can display queues, manage jobs, display printer
+status, and control printers.  However the web interface has management
+functions which the Tk GUI does not and the Tk GUI has a print dialog which
+the web interface does not.</p>
+<p>
+</p>
+<h2><a name="control_panel">Control Panel</a></h2>
+<p>If no arguments are supplied, then the PPR control panel will be opened.</p>
+<p>
+</p>
+<h2><a name="queue_display">Queue Display</a></h2>
+<p>To skip the PPR control panel and open a queue display window, use <strong>-d</strong>
+<em>destname</em>.  For example:</p>
+<pre>
+        $ ppr-web -d myprn</pre>
+<p>
+</p>
+<h2><a name="job_submission">Job Submission</a></h2>
+<p>If non-option command line parameters are present, they are understood to be
+the names of files to be printed on the indicated printer.  A print dialog
+will be opened.  This dialog will allow the user to select a different
+printer, select printer options, and select options provided by PPR such as
+multiple copies.  If the <em>-d</em> option is used, then the indicated queue will
+be selected (though the user can still use the drop-down list to select a
+different one).</p>
+<p>
+</p>
+<h2><a name="desktop_icons">Desktop Icons</a></h2>
+<p>If you are running a GUI such as KDE which provides desktop icons, this
+command can be used as the the action command for an icon.</p>
+<p>If the icon is configured to run <strong>ppr-panel</strong> without arguments, then if you
+double click on the icon the control panel will open and if you drop files
+on the icon a print dialog will open.</p>
+<p>If the icon is configured to run <strong>ppr-panel</strong> with the arguments <strong>-d</strong>
+<em>queuename</em>, then double clicking on the icon will open the queue display
+window and dropping files on the icon will open a print dialog with the 
+indicated queue already selected.</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>``PPR, a PostScript Print Spooler''</p>
+<p>
+</p>
+<hr />
+<h1><a name="history">HISTORY</a></h1>
+<p>PPR was written at Trinity College during 1993--2003.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p>David Chappell, Trinity College Computing Center, Hartford, Connecticut.</p>
+
+</body>
+
+</html>

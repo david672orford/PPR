@@ -1,0 +1,169 @@
+<HTML>
+<HEAD>
+<TITLE>uprint-remote.conf - Remote printer configuration file for Uprint</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#NAME">NAME</A>
+	<LI><A HREF="#DESCRIPTION">DESCRIPTION</A>
+	<LI><A HREF="#EXAMPLES">EXAMPLES</A>
+	<LI><A HREF="#AUTHOR">AUTHOR</A>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="NAME">NAME</A></H1>
+<P>
+uprint-remote.conf - Remote printer configuration file for Uprint
+
+<P>
+<HR>
+<H1><A NAME="DESCRIPTION">DESCRIPTION</A></H1>
+<P>
+This file is normally found in the <EM>/etc/ppr</EM> directory. It lists LPR/LPD (RFC 1179) print queues, generally on remote
+systems, to which users of the Uprint system can send jobs. When a program
+using the Uprint library asks for a particular print queue, the Uprint
+library searches PPR, then the native spooling system, then it searches <EM>uprint-remote.conf</EM>. The first spooler that claims the queue as its own gets the job.
+
+<P>
+Each section in <EM>uprint-remote.conf</EM> begins with a queue name in square brackets. The queue name can contain
+shell-style wildcards. Wildcards are generally used to create a default
+entry which sends jobs for unknown printers off to a certain print server
+for resolution. If the requested queue matches more than one section, the
+first match wins.
+
+<P>
+Within each section are lines with name=value pairs. These name=value pairs
+describe the remote queue. Here are the things which can be set:
+
+<DL>
+<DT><STRONG><A NAME="item_remote">remote host = address</A></STRONG><DD>
+<P>
+This specifies the IP address or DNS name of the computer the jobs should
+be sent to. Alternatively, this may be a space or comma separated list of
+computers to try. The first one which accepts a connexion will be used.
+
+<DT><STRONG>remote printer = name</STRONG><DD>
+<P>
+This specifies the name by which the queue is known on the remote host. If
+this setting is omitted it defaults to the local name.
+
+<DT><STRONG><A NAME="item_osf">osf extensions = boolean</A></STRONG><DD>
+<P>
+This indicates whether OSF1 (Digital Unix) extensions to RFC 1179 should be
+used. These allow selection of duplex modes, N-Up, input and output trays,
+and other things. The default is <STRONG>no</STRONG>.
+
+<DT><STRONG><A NAME="item_solaris">solaris extensions = boolean</A></STRONG><DD>
+<P>
+This indicates whether Sun Solaris extensions to RFC 1179 should be used.
+These allow selection for forms, character sets, additional content types,
+filter modes, and other things. The default is <STRONG>no</STRONG>.
+
+<DT><STRONG><A NAME="item_ppr">ppr extensions = boolean</A></STRONG><DD>
+<P>
+This indicates whether PPR extensions to RFC 1179 should be used. With
+these extensions <STRONG>uprint-lp</STRONG> and <STRONG>uprint-lpr</STRONG> will pass the values of PPR_RESPONDER, PPR_RESPONDER_ADDRESS, and
+PPR_RESPONDER_OPTIONS as parameters to the <STRONG>ppr</STRONG> command run on the remote system if PPR_RESPONDER_ADDRESS contains an
+``@''. The default is <STRONG>no</STRONG>.
+
+<DT><STRONG>remote system type = system version</STRONG><DD>
+<P>
+This option chooses the RFC 1179 extensions which are appropriate for the
+receiving system. That way, you don't have to figure out which extensions
+your system supports.
+
+<P>
+The known receiving system types are ``BSD'', ``SUNOS'', ``Solaris'',
+``PPR'', ``WinNT'', and ``RedHat''. In most cases, the version should be
+the operating system version number (a floating point number). In the case
+of ``RedHat'', the version number should be the RedHat distribution version
+number, not the Linux kernel version. If the remote system is running <STRONG>lprsrv</STRONG>, don't use the operating system name and version, the system name should
+be ``PPR'' and the version number should be the PPR version.
+
+<P>
+The Uprint library uses an internal table of system types and versions to
+decide which extensions to enable. This table is found in the source file <EM>libuprint/claim_remote.c</EM>. Please send corrections to this table to <A
+HREF="mailto:ppr-bugs@mail.trincoll.edu.">ppr-bugs@mail.trincoll.edu.</A>
+
+</DL>
+<P>
+<HR>
+<H1><A NAME="EXAMPLES">EXAMPLES</A></H1>
+<P>
+Here is an entry which defines a queue called ``sol_bigprn'' which prints
+on a remote queue called ``bigprn'' on a Solaris 2.6 server
+``sol.myorg.org'':
+
+<P>
+<PRE> [sol_bigprn]
+   remote printer = bigprn
+   remote host = sol.myorg.org
+   remote system type = solaris 2.6
+</PRE>
+<P>
+The line ``remote system type = solaris 2.6'' enables those protocol
+extensions appropriate for Solaris 2.6 (SunOS 5.6). Note that this section
+would have the same effect:
+
+<P>
+<PRE> [sol_bigprn]
+   remote printer = bigprn
+   remote host = sol.myorg.org
+   solaris extensions = yes
+</PRE>
+<P>
+Here is an entry for a queue called ``chipmunk'' which prints to a queue of
+the same name on a remote system called ``lun.myorg.org''. Lun is running
+PPR version 1.40:
+
+<P>
+<PRE>  [chipmunk]
+    remote host = lun.myorg.org
+    remote system type = ppr 1.40
+</PRE>
+<P>
+This example is like the one above, but it defines a backup print server to
+be used when ``lun.myorg.org'' doesn't respond:
+
+<P>
+<PRE>  [chipmunk]
+    remote host = lun.myorg.org, lun2.myorg.org
+    remote system type = ppr 1.40
+</PRE>
+<P>
+This entry sends all jobs for queues whose names begin with ``mcec_'' to
+``shakti.myorg.org''. Shakti is running BSD 4.3 Unix:
+
+<P>
+<PRE>  [mcec_*]
+    remote host = shakti.myorg.org
+    remote system type = bsd 4.3
+</PRE>
+<P>
+This entry sends jobs for queues not matched by any of the sections above
+to the server ``bigjohn.myorg.org''. Bigjohn is running RedHat Linux 5.1.
+This entry should be the last one in the file, otherwise it will `steal'
+jobs away from other queues:
+
+<P>
+<PRE>  [*]
+    remote host = bigjohn.myorg.org
+    remote system type = redhat 5.1
+</PRE>
+<P>
+<HR>
+<H1><A NAME="AUTHOR">AUTHOR</A></H1>
+<P>
+David Chappell, Trinity College Computing Center, Hartford, Connecticut.
+
+</BODY>
+
+</HTML>

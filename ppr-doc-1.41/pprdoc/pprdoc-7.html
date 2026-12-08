@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Banner and Trailer Pages</TITLE>
+ <LINK HREF="pprdoc-8.html" REL=next>
+ <LINK HREF="pprdoc-6.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc7" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-8.html">Next</A>
+<A HREF="pprdoc-6.html">Previous</A>
+<A HREF="pprdoc.html#toc7">Contents</A>
+<HR>
+<H2><A NAME="s7">7. Banner and Trailer Pages</A></H2>
+
+<P>When many people will be using a printer it is sometimes desirable to
+identify each print job with an extra page on which appears the name of the
+person who sent it as well as other information such as the name of the
+application which generated it and a job title.  PPR is capable of printing
+banner pages as well as trailer pages.
+<P>When a user submits a print job he may request or reject a banner page and
+request or reject a trailer page.  However PPR considers the user's request as
+a suggestion only, making its final descision based on the user's suggestion,
+and the configuration of the printer.
+<P>If bins are defined for the printer, the suitability of the printer's mounted
+forms for printing banner pages is also a factor.  When printing a banner page,
+PPR will use the currently mounted medium with the highest suitability rating.
+If all mounted media have a suitability rating of 1, no banner or trailer pages
+can be printed.  If bins are defined for the printer and media is mounted, PPR
+will adjust the size, shape, and character size of the banner page to suit the
+medium (paper type) being used.
+<P>If no bins are defined, the banner page will be formated for 8.5 by 11 inch paper
+(or whatever "default medium =" is set to in the [internationalization] section
+if <CODE>/etc/ppr.conf</CODE>), but no attempt will be made to
+select a specific input tray or to request a specific page size of the printer.
+<P>
+<HR>
+<A HREF="pprdoc-8.html">Next</A>
+<A HREF="pprdoc-6.html">Previous</A>
+<A HREF="pprdoc.html#toc7">Contents</A>
+</BODY>
+</HTML>

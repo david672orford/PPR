@@ -1,0 +1,1351 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>The PPR Hacker's Guide</title><meta name="generator" content="DocBook XSL Stylesheets V1.60.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="article" lang="en"><div class="titlepage"><div><div><h1 class="title"><a name="id2419551"></a>The PPR Hacker's Guide</h1></div><div><div class="author"><h3 class="author"><span class="firstname">David</span> <span class="surname">Chappell</span></h3></div></div><div><p class="copyright">Copyright © 1995--2003 Trinity College Computing Center</p></div><div><p class="pubdate">7 November 2003</p></div></div><div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><a href="#id2467885">Configuration File Formats</a></dt><dd><dl><dt><a href="#printer-config">Format of a Printer Configuration File</a></dt><dt><a href="#group-config">Format of a Group Configuration File</a></dt></dl></dd><dt><a href="#id2483394">PPR's Directories and Files</a></dt><dd><dl><dt><a href="#id2482841">The /var/spool/ppr/ Directory</a></dt><dt><a href="#id2483806">The /etc/ppr/ Directory</a></dt><dt><a href="#id2483927">The /usr/lib/ppr/ Directory</a></dt><dt><a href="#id2484309">The /usr/share/ppr/ Directory</a></dt></dl></dd><dt><a href="#interfaces">Printer Interface Programs</a></dt><dd><dl><dt><a href="#id2486126">The Command Line Parameters</a></dt><dt><a href="#id2486755">Help in Parsing the Command Line</a></dt><dt><a href="#id2486879">The Return Codes</a></dt><dt><a href="#id2487371">Posting Alerts</a></dt><dt><a href="#id2487468">Robust Bidirectional Operation</a></dt><dt><a href="#id2487607">Special Messages</a></dt><dt><a href="#id2487889">Probe Mode</a></dt></dl></dd><dt><a href="#filters">Input Filters</a></dt><dt><a href="#id2490607">Fonts</a></dt><dd><dl><dt><a href="#fontsub">Font Substitution Configuration File</a></dt><dt><a href="#id2491406">MetaFont Modes Configuration File</a></dt></dl></dd><dt><a href="#id2492511">Protocol for Comunicating with pprd</a></dt><dd><dl><dt><a href="#id2492586">Accepting Jobs</a></dt><dt><a href="#id2492650">Reloading Configuration Files</a></dt><dt><a href="#id2492704">Yielding Information to ppop</a></dt></dl></dd><dt><a href="#id2492417">How Continuous Queue and Printer Status Display Works</a></dt><dt><a href="#responders">Requirements for a Responder</a></dt><dt><a href="#custom_hooks">Custom Hooks</a></dt><dt><a href="#id2494265">Plugin Raster Image Processors</a></dt></dl></div><div class="abstract"><p class="title"><b>Abstract</b></p><p>This document provides information of interest to those wishing to
+modify the <span class="application">PPR</span> source code or to add plugin
+modules such as printer interface programs and programs that send messages
+to users.</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2467885"></a>Configuration File Formats</h2></div></div><div></div></div><p>Configuration files which the system administrator is expected to modify
+directly are described within the reference manual.  The files described
+in this section are modified automatically by programs such as <b class="command">ppad</b>.  That
+is why they are described here in the Hacker's Guide.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="printer-config"></a>Format of a Printer Configuration File</h3></div></div><div></div></div><p>Each file in the directory <tt class="filename">/etc/ppr/printers/</tt> represents one printer.  It
+is permissible to create and edit these files manually, however the command
+<b class="command">ppad</b> has been provided to do this automatically.</p><p>A new printer configuration file is created by the <b class="command">ppad
+interface</b> command. The new configuration file is created by
+turning the arguments of the <b class="command">ppad interface</b> command into
+a <tt class="literal">Interface:</tt> and an <tt class="literal">Address:</tt> line and
+appending the file <tt class="filename">/etc/ppr/newprn.conf</tt>. The
+<tt class="filename">newprn.conf</tt> file is normally created by the
+<b class="command">ppad new alerts</b> command.</p><p>Any lines begining with <tt class="literal">;</tt> or <tt class="literal">#</tt> are comments.  Blank lines
+are ignored.  All other lines should begin with a keyword which is followed
+by one or more values.  Only the <tt class="literal">Bin:</tt> and
+<tt class="literal">PPDOpt:</tt> lines should occur more than once.  If any other
+line occurs multiple times, all but the last instance are ignored.</p><p>Any line that begins with an unrecognized keyword is ignored.  This is so that
+you can add lines of your own which will be understood and acted on by other
+programs.  The program <b class="command">ppr2samba</b> works on this principle.</p><div class="variablelist"><dl><dt><span class="term"><tt class="literal">Comment:</tt> <i class="replaceable"><tt>string</tt></i></span></dt><dd><p>
+This line contains a comment which describes the printer. The comment is
+displayed when the <b class="command">ppad show</b> command is used to display the printer
+configuration.  This line is optional.
+</p></dd><dt><span class="term"><tt class="literal">Interface:</tt> <i class="replaceable"><tt>interface</tt></i></span></dt><dd><p>
+This line is required.  It gives the name of the program which the spooler
+should invoke in order to make contact with the printer.  If the
+<i class="replaceable"><tt>interface</tt></i> does not
+begin with a slash, then it refers to a subdirectory of the
+<tt class="filename">/usr/lib/ppr/interfaces/</tt> directory.
+Common values for this line are <tt class="literal">atalk</tt>,
+<tt class="literal">tcpip</tt>, and <tt class="literal">serial</tt>.
+</p></dd><dt><span class="term"><tt class="literal">Address:</tt> <i class="replaceable"><tt>address_string</tt></i></span></dt><dd><p>The address string is passed to the interface program as its second
+parameter. The proper format for this string depends on the interface. 
+Reasonable values for use with the interfaces named in the above paragraph
+are <tt class="literal">Mac Laser Printer: LaserWriter@MYZONE</tt>,
+<tt class="literal">smith.prn.myorg.org:9100</tt>, and
+<tt class="literal">/dev/ttys05</tt>.  If the address contains leading or trailing
+spaces it should be enclosed in double quotes.  Technically, this line is
+not required, but the default address is the name of the printer which is
+unlikely to be useful.</p></dd><dt><span class="term"><tt class="literal">Options:</tt> <i class="replaceable"><tt>string</tt></i></span></dt><dd><p>
+This line is optional.  The value <i class="replaceable"><tt>string</tt></i> is passed to the
+interface as its third parameter.
+</p></dd><dt><span class="term"><tt class="literal">PPDFile:</tt> <i class="replaceable"><tt>filename</tt></i></span></dt><dd><p>
+This line specifies the path and name of an Adobe Post Script Printer
+Description file which describes the printer.  If the name does not begin with
+a slash, it referes to a file in the directory <tt class="filename">/usr/lib/ppr/PPDFiles</tt>.
+This line may not be required but it really ought to be present.
+</p></dd><dt><span class="term"><tt class="literal">Alert:</tt> <i class="replaceable"><tt>interval</tt></i> <i class="replaceable"><tt>method</tt></i> <i class="replaceable"><tt>address</tt></i></span></dt><dd><p>
+This line is optional.  If it is present, then messages will be sent to the
+designated person when faults occur on the printer.
+</p><p>
+The integer <i class="replaceable"><tt>interval</tt></i> indicates how often these messages will be sent.
+For instance, if the value is <tt class="literal">5</tt>, then a message will be sent for every 5th
+fault.
+</p><p>
+The <i class="replaceable"><tt>method</tt></i> parameter indicates the method by which the message should be
+sent.  Currently, this parameter is ignored.  Set it to <tt class="literal">mail</tt>.
+</p><p>
+The <i class="replaceable"><tt>address</tt></i> indicates the person to whom the message should be sent.
+Since <tt class="literal">mail</tt> is currently the only supported method, this should be a
+e-mail address.
+</p></dd><dt><span class="term"><tt class="literal">FlagPages:</tt> <i class="replaceable"><tt>integer</tt></i> <i class="replaceable"><tt>integer</tt></i></span></dt><dd><p>
+This line is optional.  The first integer refers to banner pages, the second
+to trailer pages.  Four different values are allowed.  They are
+<tt class="literal">0</tt> for
+'never', <tt class="literal">1</tt> for 'preferably not', <tt class="literal">2</tt> for
+'preferably yes', and
+<tt class="literal">3</tt> for 'always'.
+</p></dd><dt><span class="term"><tt class="literal">Feedback:</tt> <i class="replaceable"><tt>boolean</tt></i></span></dt><dd><p>
+This line is optional.  It indicates whether or not the connexion to the
+printer allows it to send messages back to the spooler.  There is a list of
+default values for all the interfaces supplied with PPR compiled into
+<b class="command">pprdrv</b>.  (This list is defined in <tt class="filename">include/interfaces.h</tt>.)  If this
+line is not present and the interface is not in the list, it is assumed to be
+<tt class="literal">false</tt>.  Any instances of this line which occur before the
+<tt class="literal">Interface:</tt>
+line are ignored.
+</p></dd><dt><span class="term"><tt class="literal">JobBreak:</tt> <i class="replaceable"><tt>integer</tt></i></span></dt><dd><p>This line is optional.  The integer is the code number of a job break
+method. This line is only necessary if a job break method other than the
+default for the interface is desired.  Default job break numbers for the
+interfaces which come with PPR are defined in the source file <tt class="filename">include/interfaces.h</tt>. The meaning of the
+values in <tt class="filename">interfaces.h</tt> can be
+understood by reading the <b class="command">ppad jobbreak</b> section of 
+<a href="../refman/ppad.8.html" target="_top">the ppad(8) man page</a>.
+Any instances of this line which occur before the <tt class="literal">Interface:</tt> line are
+ignored.</p></dd><dt><span class="term"><tt class="literal">Codes:</tt> <i class="replaceable"><tt>integer</tt></i></span></dt><dd><p>This line is optional.  It indicates the range of character codes
+which the interface can transmit to the printer.  The acceptable values are
+<tt class="literal">1</tt> for Clean7Bit, <tt class="literal">2</tt> for Clean8Bit,
+<tt class="literal">3</tt> for Binary and <tt class="literal">4</tt> for Binary if TBCP
+is used.</p></dd><dt><span class="term"><tt class="literal">GrayOK:</tt> <i class="replaceable"><tt>boolean</tt></i></span></dt><dd><p>This line is optional.  The default value is <tt class="literal">true</tt>. 
+If this parameter is set to <tt class="literal">false</tt>, the printer will
+refuse to print any job which does not have <tt class="literal">color</tt> in a
+<tt class="literal">%%Requirements:</tt> line in its header. A
+<tt class="literal">GrayOK:</tt> line can be used to prevent black-and-white or
+grayscale jobs from begin printed on an expensive colour printer.</p></dd><dt><span class="term"><tt class="literal">Charge:</tt> <i class="replaceable"><tt>money</tt></i> [<i class="replaceable"><tt>money</tt></i>]</span></dt><dd><p>This line is optional.  If this line is present, then the printer
+becomes a protected printer.  Each parameter
+<i class="replaceable"><tt>money</tt></i> will normally be a positive number with two
+decimal places.  If both are <tt class="literal">0.00</tt>, then the printer is
+protected, but no actual charges are mode to the user's account.  The first
+number is the amount that should be charged for each sheet of paper printed
+on both sides. The second is the amount that should be charged for each
+sheet printed on only one side.  If the second number is missing it is
+assumed to be the same as the first.</p></dd><dt><span class="term"><tt class="literal">OutputOrder:</tt> <i class="replaceable"><tt>direction</tt></i></span></dt><dd><p>This line is optional.  If it is absent, it is assumed that direction
+is <tt class="literal">Normal</tt>.  If direction is set to
+<tt class="literal">Reverse</tt>, the spooler will cause the pages to be printed
+in reverse order, if possible.  The value of this line can be set with the
+command <b class="command">ppad outputorder printer Normal</b>, <b class="command">ppad
+outputorder printer Reverse</b>, or <b class="command">ppad outputorder printer
+ppd</b>.  The command <b class="command">ppad outputorder printer ppd</b>
+deletes any <tt class="literal">OutputOrder:</tt> line which may exist.</p></dd><dt><span class="term"><tt class="literal">Bin:</tt> <i class="replaceable"><tt>binname</tt></i></span></dt><dd><p>The <i class="replaceable"><tt>binname</tt></i> parameter is the bin name as it
+appears in a <tt class="literal">*InputSlot</tt> line of the PPD
+file.  Common values are <tt class="literal">Upper</tt>, <tt class="literal">Lower</tt>, and
+<tt class="literal">Cassette</tt>.  If
+automatic bin selection and media handling are desired, there should be one
+<tt class="literal">Bin:</tt> line for each installed bin.  Removing
+all the <tt class="literal">Bin:</tt> lines disables automatic bin
+selection and media handling.</p></dd><dt><span class="term"><tt class="literal">DefFiltOpts:</tt> <i class="replaceable"><tt>options</tt></i></span></dt><dd><p>This line is optional.  If present, it contains input filter options
+in the form of name-value pairs.  (If the user employs one or more
+<tt class="option">-o</tt> switches when submitting a job with
+<b class="command">ppr</b>, then the argument of each <tt class="option">-o</tt> switch
+is appended to this list.  Thus, <tt class="option">-o</tt> switches can be used to
+override settings in this list.) This line is automatically updated whenever
+the <b class="command">ppad ppd</b> command is used to select a new PPD file or
+the <b class="command">ppad ppdopts</b> command is used to change the PPD
+options.  An update may be forced at any time with the <b class="command">ppad
+deffiltopts</b> command.</p></dd><dt><span class="term"><tt class="literal">Switchset:</tt> <i class="replaceable"><tt>switch_description</tt></i></span></dt><dd><p>This line is optional.  If present, it contains a compressed
+description of the switch settings which were saved with the <b class="command">ppad
+switchset</b> command.</p></dd><dt><span class="term"><tt class="literal">PassThru:</tt> <i class="replaceable"><tt>typelist</tt></i></span></dt><dd><p>This line is optional.  If present, it contains a space separated list
+of file types which should be passed directly through to the printer.</p></dd><dt><span class="term"><tt class="literal">PagesLimit:</tt> <i class="replaceable"><tt>integer</tt></i></span></dt><dd><p>This line is optional.  If present it indicates the maximum number of
+pages this printer is allowed to print in a single job.  Jobs with more
+pages than the number indicated are rejected.  If the job was submitted to a
+group, it may be printed on another member of the group.  If no printer will
+print it, then it is arrested.</p><p>This line may be edited with the <b class="command">ppad pageslimit</b>
+command.</p></dd><dt><span class="term"><tt class="literal">PageCountQuery:</tt> <i class="replaceable"><tt>integer</tt></i></span></dt><dd><p>
+This line can be used to enable pair of queries which fetch the printers
+lifetime page count before and after the printing of the job (exclusive
+of banner and trailer pages).
+</p><p>
+The information obtained through these queries can be logged.  See Section
+???.
+</p><p>
+If this line is absent or the <i class="replaceable"><tt>integer</tt></i> is 0, then this feature is disabled.
+</p><p>
+If the value is 1, then then the PostScript code
+<b class="command">statusdict /pagecount get exec ==</b> is used to get the page count.  No
+attempt is made to make sure that the print engine has come to a stop and the
+printer has updated the count before making the query.  On some printers this
+does not cause a problem because the page count is updated imediately.  On
+others it may be solved by using the <tt class="literal">pjl</tt> or <tt class="literal">signal/pjl</tt> jobbreak
+method which causes PPR to wait until all of the pages have hit the
+output bin before considering the job complete.
+</p><p>
+In the future, additional values for this parameter may be defined.  These
+additional values will use different techniques to obtain the page count.
+</p></dd><dt><span class="term"><tt class="literal">Commentator:</tt> <i class="replaceable"><tt>number name address options</tt></i></span></dt><dd><p>
+A printer configuration file may have zero or more of these lines.  Their
+purpose is explained in Appendix ???.
+</p></dd><dt><span class="term"><tt class="literal">PPDOpt:</tt> <i class="replaceable"><tt>option value</tt></i> (<i class="replaceable"><tt>description</tt></i>)</span></dt><dd><p>
+A printer configuration file may have zero or more of these lines.  Each line
+describes the setting of the options listed in the PPD file.  These settings
+generally describe optional equipment which may be installed in or attatched to
+the printer such as additional paper trays or duplex attachements.  The
+<i class="replaceable"><tt>option</tt></i> is the option name from the PPD file, without the translation
+string (the part which may follow a slash).  The <i class="replaceable"><tt>value</tt></i> is one of the
+possible option values listed  in the PPD file, again without the translation
+string.  The description is formed by combining the translation strings for the
+option and the value.  (Option settings and the related terminology are
+explained in Adobe's PostScript Printer Description File Format
+Specification.)  These lines can be generated automatically with the <b class="command">ppad
+ppdopts</b> command.
+</p></dd><dt><span class="term"><tt class="literal">ppr2samba:</tt> <i class="replaceable"><tt>include</tt></i> <i class="replaceable"><tt>prototype</tt></i></span></dt><dd><p>
+Used by <b class="command">ppr2samba</b>.  See the man page ppr2samba(8).
+</p></dd><dt><span class="term"><tt class="literal">ppr2samba-drivername:</tt> <i class="replaceable"><tt>name</tt></i></span></dt><dd><p>
+Used by <b class="command">ppr2samba</b>.  See the man page ppr2samba(8).
+</p></dd><dt><span class="term"><tt class="literal">ms-driver-name:</tt> <i class="replaceable"><tt>name</tt></i></span></dt><dd><p>
+Formerly used by <b class="command">ppr2samba</b>.  See the man page ppr2samba(8).
+</p></dd></dl></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="group-config"></a>Format of a Group Configuration File</h3></div></div><div></div></div><p>
+Each file in the <tt class="filename">/etc/ppr/groups/</tt> directory represents a group.  It
+is permissible to create and edit these files manually, however it is generally
+more convient to use the command <b class="command">ppad</b> to do it automatically.  The
+<tt class="literal">Printer:</tt> line is the only one which should appear more than once.  If any
+other line occurs more than once, all but the last instance are ignored.  Lines
+with <tt class="literal">;</tt> or <tt class="literal">#</tt> in the first column are comments.  The remaining lines are
+of two types:
+</p><div class="variablelist"><dl><dt><span class="term"><tt class="literal">Comment:</tt> <i class="replaceable"><tt>string</tt></i></span></dt><dd><p>
+This line contains a comment describing the group. This comment is displayed by
+the <b class="command">ppad group show</b> command.  This line is optional.
+</p></dd><dt><span class="term"><tt class="literal">Printer:</tt> <i class="replaceable"><tt>name</tt></i></span></dt><dd><p>
+The <i class="replaceable"><tt>name</tt></i> is the name a printer that should be a member of the group.
+There should be one line for each group member.
+</p></dd><dt><span class="term"><tt class="literal">Rotate:</tt> <i class="replaceable"><tt>boolean</tt></i></span></dt><dd><p>
+This value indicates if the spooler should attempt to distribute the load
+evenly among the printers.  If it is <tt class="literal">False</tt>, the spooler will always take
+the first idle printer in the group.  If it is <tt class="literal">True</tt>, the spooler will
+attempt to use each printer in turn.  The default is <tt class="literal">True</tt>.
+</p></dd><dt><span class="term"><tt class="literal">DefFiltOpts:</tt> <i class="replaceable"><tt>options</tt></i></span></dt><dd><p>
+This line is optional.  If present, it contains some name-value pairs to be
+prepended to any the user supplies with <b class="command">ppr</b>'s <b class="command">-o</b> switch. This line
+will be automatically updated by <b class="command">ppad</b> whenever a group member is added or
+deleted.
+</p></dd><dt><span class="term"><tt class="literal">Switchset:</tt> <i class="replaceable"><tt>switch_description</tt></i></span></dt><dd><p>
+If this line is present, it contains a compress representation if the switches
+saved with the <b class="command">ppad group switchset</b> command.
+</p></dd><dt><span class="term"><tt class="literal">PassThru:</tt> <i class="replaceable"><tt>type_list</tt></i></span></dt><dd><p>
+This line is optional.  If present, it contains a space separated list
+of file types which should be passed directly through to the printer.
+</p></dd><dt><span class="term"><tt class="literal">ppr2samba:</tt> <i class="replaceable"><tt>include</tt></i> <i class="replaceable"><tt>prototype</tt></i></span></dt><dd><p>
+Used by ppr2samba.  See the man page ppr2samba(8).
+</p></dd></dl></div></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2483394"></a><span class="application">PPR's</span> Directories and Files</h2></div></div><div></div></div><p>
+This section describes the directory structure found within PPR's home
+directory (<tt class="filename">/usr/lib/ppr/</tt>), in its spooling directory,
+(<tt class="filename">/var/spool/ppr/</tt>) and in its configuration directory
+(<tt class="filename">/etc/ppr/</tt>).
+</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2482841"></a>The <tt class="filename">/var/spool/ppr/</tt> Directory</h3></div></div><div></div></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483424"></a>The <tt class="filename">/var/spool/ppr/queue/</tt> Directory</h4></div></div><div></div></div><p>The <tt class="filename">/var/spool/ppr/queue/</tt>
+directory contains one file for each print job currently in the queue.  Each
+file name is the same as the queue id of the job is describes.  These files
+are created by the program <b class="command">ppr</b> and removed by the print
+daemon <b class="command">pprd</b> when the job has been printed or is
+canceled.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483466"></a>The <tt class="filename">/var/spool/ppr/jobs/</tt> Directory</h4></div></div><div></div></div><p>The <tt class="filename">/var/spool/ppr/jobs/</tt>
+directory contains three to five files for each job currently in the
+queue.</p><p>The first part of each file name is the queue id of the job.  The file
+whose name ends in <tt class="filename">-comments</tt> contains any header and
+trailer comment lines which have not been removed and represented by
+parameters in the file in the queue directory.</p><p>The file whose name ends in <tt class="filename">-pages</tt> contains the
+text of the document default section, if it exists, and a list of the pages
+in the document.  The record for each page includes the offset in the
+<tt class="filename">-text</tt> file at which it begins and any page header and
+trailer comments for that page.</p><p>The file whose name ends in <tt class="filename">-text</tt> contains most
+of the text of the job.  If the <tt class="option">-S true</tt> switch was used
+when <b class="command">ppr</b> was invoked, then resources will be missing from
+this file, having been stript out and replaced by comments which will later
+be used to put them back.</p><p>The files with names ending in <tt class="filename">-log</tt> contain the
+print job logs.  If <b class="command">ppr</b> was invoked with the <tt class="option">-w
+log</tt> switch then any warnings will be in this file.  Any text
+received from the printer, including printer error messages, will also be in
+this file.  Messages which explain why the job was routed away from a
+particular printer will be in this file, but each line of such messages will
+begin with a "+".  Whenever a banner or trailer page is printed, the
+contents of the log file is printed and the log file is deleted.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483577"></a>The <tt class="filename">/var/spool/ppr/printers/alerts/</tt> Directory</h4></div></div><div></div></div><p>Each time a fault message is generated for a printer, it is appended
+to a file in this directory.  There is one file for each printer.  If the
+file is more than one hour old, the file is truncated to zero length before
+writing the new alert instead of appending.  This ensures that only recent
+messages will be sent to the operator.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483601"></a>The <tt class="filename">/var/spool/ppr/printers/status/</tt> Directory</h4></div></div><div></div></div><p>This file may contain one file for each printer.  If present, the file
+contains the last status message received from the printer.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483622"></a>The <tt class="filename">/var/spool/ppr/logs/</tt> Directory</h4></div></div><div></div></div><p>This directory contains log files.  Error messages may be written in
+these log files when <span class="application">PPR</span> component fail.  If this
+directory contains the file <tt class="filename">printlog</tt>,
+<span class="application">PPR</span> will append a line for each file printed. 
+(See Appendix ???.)</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483666"></a>The <tt class="filename">/etc/ppr/</tt> Directory</h4></div></div><div></div></div><p>This directory contains a number of configuration files.  In also
+contains subdirectories which will be described in later sections.</p><p>The file <tt class="filename">papsrv.conf</tt> is descibed in <a href="../refman/papsrv.8.html" target="_top">the papsrv.conf(5) man page</a>.</p><p>The purpose of <tt class="filename">newprn.conf</tt> is explained in Appendix <a href="#printer-config" title="Format of a Printer Configuration File">Section , &#8220;Format of a Printer Configuration File&#8221;</a>.</p><p>The file <tt class="filename">smb-include.conf</tt> is a segment of Samba
+configuration file.  It is generated by the program
+<b class="command">ppr2samba</b>.</p><p>The file <tt class="filename">charge_users.db</tt> is the user charge
+accounts database.  The program <a href="../refman/ppuser.8.html" target="_top"><b class="command">ppuser</b></a> can be used
+to read and modify this file.</p><p>The documentation for the file <tt class="filename">lw-messages.conf</tt>
+can be found in <tt class="filename">lw-messages.conf.sample</tt>.</p><p>The file <tt class="filename">media.db</tt> is the list of known media
+types.  It is consulted by <b class="command">ppr</b> and
+<b class="command">pprdrv</b>.  It may be read and modified by the <b class="command">ppad
+media</b> series of commands.</p></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2483806"></a>The <tt class="filename">/etc/ppr/</tt> Directory</h3></div></div><div></div></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483820"></a>The <tt class="filename">/etc/ppr/printers/</tt> Directory</h4></div></div><div></div></div><p>There is one file in this directory for each printer.  Each file has
+the same name as the printer it describes.  The format of one of these files
+is described in Appendix <a href="#printer-config" title="Format of a Printer Configuration File">Section , &#8220;Format of a Printer Configuration File&#8221;</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483847"></a>The <tt class="filename">/etc/ppr/groups/</tt> Directory</h4></div></div><div></div></div><p>There is one file in this directory for each group.  Each file has the
+same name as the group it describes.  The format of these files is described
+in Appendix <a href="#group-config" title="Format of a Group Configuration File">Section , &#8220;Format of a Group Configuration File&#8221;</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483874"></a>The <tt class="filename">/etc/ppr/mounted/</tt> Directory</h4></div></div><div></div></div><p>This directory contains one file for each printer.  Each file contains
+a list of a printer's bins and the medium mounted on each bin.  This file is
+created by the main print daemon <b class="command">pprd</b>.  When
+<b class="command">pprd</b> starts up it looks in this directory to determine
+what media was mounted last time it was running.  It automatically re-mounts
+all those media.</p><p>The program <b class="command">pprdrv</b> also uses this file in order to
+select bins for printing banner pages and to automatically select bins for
+print jobs according to their required media.</p></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2483927"></a>The <tt class="filename">/usr/lib/ppr/</tt> Directory</h3></div></div><div></div></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483941"></a>The <tt class="filename">/usr/lib/ppr/bin/</tt> Directory</h4></div></div><div></div></div><p>This directory contains the program <b class="command">ppr</b> which
+submits jobs, various utility programs such as <b class="command">ppop</b> and
+<b class="command">ppad</b>, the PPR daemons <b class="command">pprd</b>, and the
+<b class="command">papsrv</b>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2483990"></a>The <tt class="filename">/usr/lib/ppr/lib/</tt> Directory</h4></div></div><div></div></div><p>This directory contains <b class="command">pprdrv</b> and as well as other
+programs a user or administrator wouldn't normally execute directly.  It
+also contains some configuration files which even a system administrator
+wouldn't ordinarily modify.  These files would be modified by people who are
+creating new components for PPR.</p><p>The documentation for the file file
+<tt class="filename">lw-messages.conf</tt> is in the file itself.</p><p>The file <tt class="filename">mfmodes.conf</tt> is used by <b class="command">ppad</b>
+when determining the default filter options for a printer or group.  The
+format of this file is described in Section ???.</p><p>The file <tt class="filename">fontsub.conf</tt> is used to find substitutes
+for missing fonts.  It is described in <a href="#fontsub" title="Font Substitution Configuration File">Section , &#8220;Font Substitution Configuration File&#8221;</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484070"></a>The <tt class="filename">/usr/lib/ppr/interfaces/</tt> Directory</h4></div></div><div></div></div><p>Each file in this directory is a program which is responsible for
+making contact with any printer which has a particular kind of interface. 
+For instance, <tt class="filename">interfaces/atalk</tt> is used to communicate
+with printers connected through Apple's Printer Access Protocol.  If you
+would like to write a printer interface program, see section <a href="#interfaces" title="Printer Interface Programs">Section , &#8220;Printer Interface Programs&#8221;</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484106"></a>The <tt class="filename">/usr/lib/ppr/responders/</tt> Directory</h4></div></div><div></div></div><p>Each file in the <tt class="filename">responders/</tt>
+directory is a program which can be used to attempt to send a message to the
+user who submitted the job.  A responder program is selected at the time the
+user invokes <b class="command">ppr</b>, by using the <tt class="option">-m</tt>
+switch.  The parameter for the <tt class="option">-m</tt> switch is the name of the
+program in the <tt class="filename">responders/</tt> directory
+which should be used.  If the <tt class="option">-m</tt> switch is not used, the
+default responder, <tt class="literal">write</tt>, is used.  (You can change the
+default by setting the environment variable <tt class="envar">PPR_RESPONDER</tt>.)
+The manner in which a responder is invoked is described in Appendix <a href="#responders" title="Requirements for a Responder">Section , &#8220;Requirements for a Responder&#8221;</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484181"></a>The <tt class="filename">/usr/lib/ppr/commentators/</tt> Directory</h4></div></div><div></div></div><p>This directory contains small programs similar to responders. 
+Commentators will soon be merged with responders, so don't worry about this
+directory.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484202"></a>The <tt class="filename">/usr/lib/ppr/filters/</tt> Directory</h4></div></div><div></div></div><p>The programs in this directory are filters which convert various file
+formats to PostScript.  If you would like to write a new filter, see section
+<a href="#filters" title="Input Filters">Section , &#8220;Input Filters&#8221;</a>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484229"></a>The <tt class="filename">/usr/lib/ppr/fixup/</tt> Directory</h4></div></div><div></div></div><p>This directory contains skeletal scripts which could potentially be
+installed in <tt class="filename">/usr/lib/ppr/filters/</tt> by
+the command <b class="command">ppd-index filters</b>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484263"></a>The <tt class="filename">/usr/lib/ppr/cgi-bin/</tt> Directory</h4></div></div><div></div></div><p>Files in this directory are part of the <span class="application">PPR</span>
+web interface.  This directory appears as <tt class="filename">/cgi-bin/</tt> at the top level of the
+<span class="application">PPR</span> web server's directory tree.</p></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2484309"></a>The <tt class="filename">/usr/share/ppr/</tt> Directory</h3></div></div><div></div></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484322"></a>The <tt class="filename">/usr/share/ppr/cache/</tt> Directory</h4></div></div><div></div></div><p>This directory contains the PostScript resources distributed with
+<span class="application">PPR</span>.  They are segregated in subdirectories by
+resource type.  Many of the input filters distributed with
+<span class="application">PPR</span> use resources in the <tt class="filename">encodings/</tt> and <tt class="filename">procset/</tt> subdirectories.  The filters don't use
+these files directly.  Instead, they insert
+<tt class="literal">%%IncludeResource:</tt> in their output so that
+<b class="command">pprdrv</b> will insert the contents of the desired
+file.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484386"></a>The <tt class="filename">/usr/share/ppr/www/</tt> Directory</h4></div></div><div></div></div><p>This directory is the root for the <span class="application">PPR</span> web
+server <b class="command">ppr-httpd</b>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484416"></a>The <tt class="filename">/usr/share/ppr/fonts/</tt> Directory</h4></div></div><div></div></div><p>This directory contains fonts and font metric files which are
+distributed with <span class="application">PPR</span>.  Formerly, the font files
+were stored in <tt class="filename">/usr/share/ppr/cache/font/</tt>, but the font index
+mechanism made this unnecessary.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484452"></a>The <tt class="filename">/usr/share/ppr/man/</tt> Directory</h4></div></div><div></div></div><p>This directory contains the <span class="application">PPR</span> man pages. 
+Packagers may choose to relocate this files to the system-wide man page
+directory.  If not, one must either use the
+<a href="../refman/ppdoc.1.html" target="_top"><b class="command">ppdoc</b></a> command
+to view them or add this directories to one's <tt class="envar">MANPATH</tt>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484492"></a>The <tt class="filename">/usr/share/ppr/PPDFiles/</tt> Directory</h4></div></div><div></div></div><p>This is the default location for PPD files.  It contains a collection
+of PPD files for common printers.  Most of these were provided by the
+manufacturers or by Adobe<sup>[<a name="id2484512" href="#ftn.id2484512">1</a>]</sup> but a few are part
+of PPR.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484527"></a>The <tt class="filename">/usr/share/ppr/locale/</tt> Directory</h4></div></div><div></div></div><p>This directory contains <span class="application">GNU Gettext</span> message
+catalogs.  These catalogs are used to display program messages in languages
+other than English.  If you would like to add messages for your language,
+see the file <tt class="filename">README.txt</tt> in the source code directory
+<tt class="filename">po/</tt>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2484570"></a>The <tt class="filename">/usr/share/ppr/speach/</tt> Directory</h4></div></div><div></div></div><p>This directory contains sound files used by the audio responder.</p></div></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="interfaces"></a>Printer Interface Programs</h2></div></div><div></div></div><p>This section provides the information you will need to write a
+<span class="application">PPR</span> printer interface program.  An interface is a
+program, possibly a shell script, which receives the text of the print job
+from <b class="command">pprdrv</b> and sends it to the printer.  The interface
+program will receive the print job text on stdin.</p><p>The interface program should should print any data received from the
+printer on stdout which will cause them to be sent to
+<b class="command">pprdrv</b> for analysis.  The interface program may print
+additional specially formatted messages on stdout in order to inform
+<b class="command">pprdrv</b> of its progress or the current status of the
+printers.  Any messages which <b class="command">pprdrv</b> does not recognize
+as a progress or status message will be appended to the print job's log
+file.</p><p>The interface program will receive command line parameters which
+include the name of the printer, the printer's address, interface program
+options, and other parameters which describe certain aspects of
+<b class="command">pprdrv</b>'s intended interaction with the printer.</p><p>The interface program may append messages to the printer's log file by
+calling the <tt class="function">alert()</tt>.  It should do this to report
+invalid command line parameters or unexpected problems communicating with
+the printer.</p><p>The interface program must return an exit codes in order to inform
+<b class="command">pprdrv</b> of its success or failure.  If the code indicates
+failure, then <b class="command">pprdrv</b> will adopt the exit code as its own. 
+If the code indicates success, then <b class="command">pprdrv</b> will adopt it
+only if it too achieved success.</p><div class="figure"><a name="interfaces1"></a><p class="title"><b>Figure 1. 
+	A typical Printer Interface Program acts as an intermediary between
+	pprdrv and a PostScript printer.  It communicates
+	with the printer by using TCP/IP and SNMP.
+</b></p><div class="mediaobject"><img src="pprhack_interfaces1.png" alt="A typical Printer Interface Program acts as an intermediary between pprdrv and a PostScript printer. It communicates with the printer by using TCP/IP and SNMP."></div></div><p>Some interface programs have a special probe mode.  In probe mode they don't connect to
+the printer, but instead use out-of-band means to extract identifying information from
+the printer.  An interface program's probe mode is one of the ways the
+<b class="command">ppad ppdq</b> and <b class="command">ppad ppd query</b> commands
+attempt to identify the printer in order to recommend an appropriate PPD
+file.</p><p>In the remainder of this sections, the way an interface program ought
+to work is explaned in more detail.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2486126"></a>The Command Line Parameters</h3></div></div><div></div></div><p>There are 10 parameters in all.  That seems a lot, but very few
+interface programs will examine any beyond the first six.  Most will use
+parameters one through three and simply verify that four through six have
+acceptable values.  It is perfectly acceptable to write an interface which
+uses only the first two.</p><p>It is helpful if the interface program also examines parameters four
+through six, if for nothing else, to make sure that it and the
+communications channel which it opens to the printer are able to cope with
+the implications of the values of these parameters.  If it cannot, it should
+call <tt class="function">alert()</tt> to post an explanatory message to the
+printer's alert log and then exit with the code EXIT_PRNERR_BAD_</p><p>Some of the parameters are small integers which represent enumerated
+values.  These values are defined symbolically in the C include file
+<tt class="filename">include/interface.h</tt> and in the shell script fragment
+<tt class="filename">interface.sh</tt>.</p><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486174"></a>Parameter One--The Printer's Name</h4></div></div><div></div></div><p>The interface is invoked with the first parameter set to the name of
+the printer.  The interface should use this name when posting alerts using
+either the alert() function in libppr.a or lib/alert.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486188"></a>Parameter Two--The Printer's Address</h4></div></div><div></div></div><p>The second parameter is set to the string following the
+<tt class="literal">Address:</tt> keyword in the printer configuration file or to
+the printer name if there is no address line.  (That last feature is a
+holdover from very old versions of PPR.  Printer configuration files created
+by <b class="command">ppad</b> always have <tt class="literal">Address:</tt>
+lines.)</p><p>What constitutes a syntatically valid address is entirely up to the
+designer of the interface program.  If the address is syntactically invalid,
+the interface must call <tt class="function">alert()</tt> to post an error message
+to that effect and then exit returning the code
+<span class="errorcode">EXIT_PRNERR_NORETRY_BAD_SETTINGS</span>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486240"></a>Parameter Three--The Interface Options</h4></div></div><div></div></div><p>The third parameter is set to the string following the
+<tt class="literal">Options:</tt> keyword in the printer's configuration file. 
+This will be zero or more space separated name=value pairs.</p><p>The set of valid options and acceptable values is determined by the
+designer of the interface program.  However, when devising options for a new
+interface program, he should be aware of the options of similiar existing
+interfaces and avoid creating new options or option sementics.  If the
+interface program does not recognize one of the options or finds an option
+with an invalid or out-of-range value, it must call
+<tt class="function">alert()</tt> to post an error message to that effect and then
+exit with the value
+<span class="errorcode">EXIT_PRNERR_NORETRY_BAD_SETTINGS</span>.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486282"></a>Parameter Four--The JobBreak Value</h4></div></div><div></div></div><p>The fourth parameter is the value from the printer configuration
+file's <tt class="literal">JobBreak:</tt> line.  This value is a small integer
+representing an enumerated value.  The <tt class="literal">JobBreak:</tt> line is
+set with the command <b class="command">ppad feedback</b>.</p><p>Most job break values do not require any special action on the part of
+the interface.  However, it is a good idea for the interface program to test
+for jobbreak settings with which it is known to be incompatible.  It should
+only check for settings <span class="emphasis"><em>known</em></span> to be incompatible.  It
+should <span class="emphasis"><em>not</em></span> limit jobbreak settings to a list of those
+known to be compatible since other, compatible settings may be added in
+future versions of <span class="application">PPR</span>.  The various possible
+jobbreak settings are described in the ppad(8) man page under the
+section for the <b class="command">ppad jobbreak</b> command.  Most interfaces
+will only be incompatible with <b class="command">JOBBREAK_SIGNAL</b> and
+<b class="command">JOBBREAK_SIGNAL_PJL</b>.</p><p>The jobbreak methods <b class="command">JOBBREAK_SIGNAL</b> and
+<b class="command">JOBBREAK_SIGNAL_PJL</b> require explicit support in the
+interface program.  The interface <b class="command">atalk</b> is the only one
+supplied with <span class="application">PPR</span> which does this.  If it detects
+that one of these jobbreak methods is in use, it will send its parent
+(<b class="command">pprdrv</b>) SIGUSR1 as soon as it has established its own
+SIGUSR1 handler. Thereafter, whenever it receives SIGUSR1, it will read all
+bytes currently available from the pipe, send them to the printer and then
+send the printer an end of job indication.  When <b class="command">atalk</b>
+receives an acknowleding end of job indication from the printer, it should
+sends <b class="command">pprdrv</b> SIGUSR1.  This handshaking method is
+necessary because the PAP (AppleTalk Printer Access Protocol) end of file
+marker has no representation in the byte stream.  Instead it is sent
+out-of-band by setting a special flag in the header of the packet.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486415"></a>Parameter Five--The Feedback Value</h4></div></div><div></div></div><p>The fifth is the value from the printer configuration file's
+<tt class="literal">Feedback:</tt> line.  It is zero if the printer is incapable
+of sending data back to the computer running PPR over the communications
+line, non-zero if it is capable. The <tt class="literal">Feedback:</tt> line is
+set with the <b class="command">ppad feedback</b> command.</p><p></p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486449"></a>Parameter Six--The Codes value</h4></div></div><div></div></div><p>The sixth parameter is the value from the printer configuration file's
+<tt class="literal">Codes:</tt> line.  The value is a small integer representing
+an enumerated value.  The <tt class="literal">Codes:</tt> line is set with the
+command <b class="command">ppad codes</b>.</p><p>This parameter indicate the set of byte values which
+<b class="command">pprdrv</b> believes that the interface program and the
+communications channel are capable of conveying all the way to the
+PostScript interpreter.  It is recommended that the interface program
+examine the codes value and abort if the interface and the communications
+channel are not capable of passing the set of codes indicated.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486496"></a>Parameter Seven--The Job Name</h4></div></div><div></div></div><p>The seventh parameter is set to the name of the job.  (For example,
+<tt class="literal">mouse:chipmunk-148.0(mouse)</tt>.  This parameter will be of
+no interest to most interface programs.  An exception is the
+<b class="command">lpr</b> interface which passes this information on to the
+remote system.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486522"></a>Parameter Eight--The Routing Instructions</h4></div></div><div></div></div><p>The eight parameter is set the the text of the
+<tt class="literal">%%Routing:</tt> comment in the print job.  If the
+<tt class="literal">%%Routing:</tt> comment is absent, then this parameter will be
+blank.  The routing comment is intended to convey written instructions to a
+human printer operator.  For example, its value might be "deliver to room
+101".  If your interface program can somehow make this message appear on an
+operator console, it may do so.  If it is an interface to a fax server, then
+it may read the telephone number from this parameter.  This is acceptable
+because a telephone number can be considered a delivery instruction.  This
+parameter should not use this parameter for any other purpose. 
+Particularly, it should not be used as a way to pass options which control
+the printing process.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486557"></a>Parameter Nine--The User's Name</h4></div></div><div></div></div><p>The ninth parameter is the text of the <tt class="literal">%%For:</tt>
+comment in the print job.  (The <tt class="literal">%%For:</tt> line in the job as
+sent to the printer which is not necessarily the same as the
+<tt class="literal">%%For:</tt> line in the input file.) If this information is
+unavailable, the field is blank. The <b class="command">lpr</b> interface passes
+this on to the remote system.  Unless your interface passes the job on to
+another spooler (as the lpr interface may), it should ignore this
+parameter.</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2486597"></a>Parameter Ten--The File Type</h4></div></div><div></div></div><p>The tenth was once used by special interface programs which ran the
+input file through Ghostscript if this parameter was empty.  Since
+<b class="command">pprdrv</b> now performs this function, these interface
+programs are are obsolete.  This parameter will probably be removed in a
+future version of <span class="application">PPR</span>.  This only possible reason
+for preserving it is if someone can show that some printer comuncation
+method requires the file type to be communicated out-of-band.</p><p>The tenth parameter indicates the type of the file on stdin, that is,
+the file which the interface program is begin asked transmit to the printer. 
+Normally this parameter is an empty string, which indicates that the file is
+in PostScript format. </p><p>If passthru mode is in effect (see <b class="command">ppad passthru</b>
+and <b class="command">ppad group passthru</b>), that is if the file to be
+transmitted to the printer is not a PostScript file, then this parameter
+will be the name of the file type, such as <tt class="literal">pcl</tt> or
+<tt class="literal">pdf</tt>.  (The file type names which appear in this parameter
+are the same names as are used with the <b class="command">ppr -T</b> switch. A
+non-empty tenth parameter <span class="emphasis"><em>does not</em></span> necessarily indicate
+that a <b class="command">-T</b> switch was used.) </p><p>Also, if transparent mode is in effect (see <b class="command">ppr -H
+transparent</b>), then this parameter will contain a space separated
+list of the filters which would be required (and may actually have been
+invoked) to convert the input file to PostScript.  Uncompression with
+<b class="command">uncompress</b> and <b class="command">gunzip</b> are indicated by
+the strings <tt class="literal">uncompress</tt> and <tt class="literal">gunzip</tt>
+respectively.  Here are some examples: if the input file is already
+PostScript, then this parameter will be empty.  If the file is PCL data,
+then this paramater will be <tt class="literal">pcl</tt>.  If the file is
+<b class="command">gzip</b> compressed PostScript, then this parameter will be
+<tt class="literal">gunzip</tt>.  If the file is <b class="command">gzip</b>
+compressed PCL, then this parameter will be <tt class="literal">gunzip
+pcl</tt>.</p></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2486755"></a>Help in Parsing the Command Line</h3></div></div><div></div></div><p>The interface command line in not particularly difficult to parse, but
+you might find it helpful to use the library functions which those
+interfaces which come with <span class="application">PPR</span> and are written in
+C use.  To use it, include the file <tt class="filename">libppr_int.h</tt> and
+call the function <tt class="function">int_cmdline_set()</tt> from
+<tt class="function">main()</tt> like this:</p><pre class="programlisting">
+int_cmdline_set(argc, argv);
+</pre><p>Once you have do this, the parameters will be available to you as
+members of the global structure <tt class="varname">int_cmdline</tt>.  The
+structure <tt class="varname">int_cmdline</tt> is an instance of
+<tt class="varname">INT_CMDLINE</tt>, which is defined below:</p><pre class="programlisting">
+struct INT_CMDLINE
+	{
+	gu_boolean probe;		/* TRUE if --probe used */
+	const char *int_name;		/* example: "interfaces/atalk" */
+	const char *int_basename;	/* example: "atalk" */
+	const char *printer;		/* example: "myprn" */
+	const char *address;		/* example: "My Laser Printer:LaserWriter@Computing Center" */
+	const char *options;		/* example: "idle_status_interval=60 open_retries=5" */
+	int jobbreak;			/* example: 1 (JOBBREAK_SIGNAL) */
+	gu_boolean feedback;		/* example: 1 (TRUE) */
+	enum CODES codes;		/* example: 3 (CODES_Binary) */
+	const char *jobname;		/* example: "mouse:myprn-1001.0(mouse)" */
+	const char *routing;		/* example: "Call David Chappell at 2114 when ready" */
+	const char *forline;		/* example: "David Chappell" */
+	const char *barbarlang;		/* example: "" (PostScript) */
+	const char *title;		/* example: "My Print Job" */
+	} ;
+</pre><p>It is now very easy to write code that refers to the command line
+parameters by name.  For example, if your interface program doesn't support
+probe mode, bidirectional communication, or the jobbreak methods signal and
+signal/pjl, you could put this right after the call to
+<tt class="function">int_cmdline_set()</tt>:</p><pre class="programlisting">
+if(int_cmdline.probe)
+	{
+	fprintf(stderr,
+		_("The interface program \"%s\" does not support probing.\n"),
+		int_cmdline.int_basename
+		);
+	exit(EXIT_PRNERR_NORETRY_BAD_SETTINGS);
+	}
+
+if(int_cmdline.feedback)
+	{
+	alert(int_cmdline.printer, TRUE,
+		_("The PPR interface program \"%s\" is incapable of sending feedback."),
+		int_cmdline.int_basename
+		);
+	exit(EXIT_PRNERR_NORETRY_BAD_SETTINGS);
+	}
+
+if(int_cmdline.jobbreak == JOBBREAK_SIGNAL || int_cmdline.jobbreak == JOBBREAK_SIGNAL_PJL)
+	{
+	alert(int_cmdline.printer, TRUE,
+		_("The jobbreak methods \"signal\" and \"signal/pjl\" are not compatible with\n"
+		"the PPR interface program \"%s\"."), int_cmdline.int_basename);
+	exit(EXIT_PRNERR_NORETRY_BAD_SETTINGS);
+	}
+</pre></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2486879"></a>The Return Codes</h3></div></div><div></div></div><p>The exit codes which interface programs should use are defined in
+<tt class="filename">include/interface.h</tt> and <tt class="filename">/lib/interface.sh</tt>.</p><div class="variablelist"><dl><dt><span class="term"><span class="errorcode">EXIT_PRINTED</span></span></dt><dd><p>This interface program should return this code if it was able
+	to complete its jobs successfully.  It doesn't actually mean that the
+	interface knows the job was printed successfully, just that it was
+	able to do its part.  When it receives this exit code,
+	<b class="command">pprdrv</b> will exit with the same code if the
+	interface program accepted all of the job data before exiting and if
+	no other error was detected (such as a PostScript error).</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR</span></span></dt><dd><p>If the interface was unable to connect to the printer or the
+	connection was broken off, it may return this code.  The printer
+	will be fault-auto-retry mode.  This is the catchall code.  If there
+	is a code listed below which better fits the specific circumstance,
+	it would be better to return that code.</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR_NORETRY</span></span></dt><dd><p>There was a printer error caused by a circumstance which will
+	not disappear spontainiously, such as a syntactically invalid
+	printer address.  The printer will be placed in fault-no-auto-retry
+	mode.  Like EXIT_PRNERR, this is a catch-all code.  If there is a
+	code listed below that better fits the specific circumstance, then
+	it would be better to return that code.</p></dd><dt><span class="term"><span class="errorcode">EXIT_JOBERR</span></span></dt><dd><p>This code is normally only used by <b class="command">pprdrv</b>. 
+	Very few interfaces would ever have cause to return this error
+	code.</p><p>Since PostScript errors are detected by
+	<b class="command">pprdrv</b> by watching for messages from the
+	PostScript interpreter in the data stream which the interface
+	receives from the printer and prints on stdout, there is no need for
+	the interface to detect PostScript errors or to report them using
+	this exit code.</p><p>But, if the interface detects an error and has some kind of
+	information which definitely indicates that the fault was caused by
+	the job being printed, it should return this code.  The job will be
+	"arrested" and held for inspection by the operator.</p><p>One of the few types of interfaces which might return this
+	code is an interace to a fax server.  It might return this code if
+	the phone number (possibly passed as a routing instruction) turned
+	out to be invalid.  In such a case it could print a message to that
+	effect to stdout (which leads into the jobs log file) and then
+	return this code.</p></dd><dt><span class="term"><span class="errorcode">EXIT_SIGNAL</span></span></dt><dd><p>When a job is canceled during printing or the printer is
+	forced to halt during printing, <b class="command">pprdrv</b> sends
+	SIGTERM to the interface program.  The interface program has the
+	option of catching the signal and performing shutdown operations
+	before termination.  After the shutdown is finished, it should
+	return this code.  Note that an interface program is not required
+	to catch the signal.  Simply dieing is perfectly acceptable.</p></dd><dt><span class="term"><span class="errorcode">EXIT_ENGAGED</span></span></dt><dd><p>If the interface was unable to connect to the printer because
+	it was busy or off-line, it should return this code.  The printer
+	state will be set to "otherwise engaged or off-line" and the
+	operation will be retried after a short delay.</p><p>Normally this code will be used when a definite indication is
+	present that the printer is turned on and connected but is not ready
+	to open a session.  If there is no indicatation that the printer
+	even exists, then the code
+	<span class="errorcode">EXIT_PRNERR_NOT_RESPONDING</span> is more
+	appropriate.  For example, a TCP connect attempt results in
+	"connection refused", this code is probably appropriate.  If however
+	no response at all is received (i.e., the connexion attempt times
+	out), then <span class="errorcode">EXIT_PRNERR_NOT_RESPONDING</span> is more
+	appropriate.</p><p>An interface should not call <tt class="function">alert()</tt> if
+	it intends to exit with this code.  An engaged printer isn't
+	considered a condition worthy of notation in the printer's alerts
+	log.</p></dd><dt><span class="term"><span class="errorcode">EXIT_STARVED</span></span></dt><dd><p>If the interface program cannot perform its function because a
+	it cannot obtain a sufficient quantity of a finite system resource
+	such as RAM or file descriptors, it should exit with this code.  It
+	should not call <tt class="function">alert()</tt> since the problem is not
+	related to the printer.  Since the condition is presumably
+	temporary, the operation will be retried after a short delay.</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR_NORETRY_ACCESS_DENIED</span></span></dt><dd><p>If when the interace program attempts to connect to the
+	printer it receives unambiguous notification that the connection is
+	refused on the basis of of access control rules or failure to
+	successfully complete an authenticaition process, then it should call
+	<tt class="function">alert()</tt> to append a suitable message to the
+	printers alert log and then exit with this code.  Since correcting
+	this condition will require administrator intervention (either by
+	reconfiguring the printer itself to allow access reconfiguration the
+	print queue to supply the necessary credentials), the operation will
+	not be retried.  Once the problem has been corrected, the command
+	<b class="command">ppop start</b> must be used to restart the printer
+	queue.</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR_NOT_RESPONDING</span></span></dt><dd><p>If the printer did not respond to the connexion attempt in any
+	way, then the interface program should call
+	<tt class="function">alert()</tt> in order to append an appropriate message
+	to the printers alerts log and then exit with this code.  The
+	printer will be show to be in an error state and the operation will
+	be retried after a delay.</p><p>If the printer responded indicating that it was unready or
+	unwilling to accept the connection, then a different error code such
+	as <span class="errorcode">EXIT_PRNERR_ENGAGED</span> or
+	EXIT_PRNERR_NORETRY_ACCESS_DENIED should be used instead.</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR_NORETRY_BAD_SETTINGS</span></span></dt><dd><p>If the interfaces finds that any of parameters two through six
+	are syntactically incorrect, or logically incompatible, or have
+	values which are incompatible with the interface program or the
+	means of communication with the printer, it should call
+	<tt class="function">alert()</tt> to append a message to the printers
+	alerts log and then exit with this code.  Printing will be halted
+	until an administrator changes the settings and restarts the
+	printer with the <b class="command">ppop start</b> command.</p><p>The interface should not use this code to report that an
+	address lookup failed.  The code
+	<span class="errorcode">EXIT_PRNERR_NO_SUCH_ADDRESS</span> should be used
+	instead.  The only address problem that should be reported with this
+	code is an unparsable address.</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR_NO_SUCH_ADDRESS</span></span></dt><dd><p>This exit code should be used if an attempt to look up the
+	specified printer address fails.  This code should be used if no
+	answer was received, the failure might be temporary, or the failure
+	may indicate that the device is simply turned off.  An appropriate
+	message should be posted to the printers alerts log by calling
+	<tt class="function">alert()</tt>.  The operation will be retried after a
+	delay.</p><p>If the result is definite information that a printer with the
+	indicated address does not exist, then
+	<span class="errorcode">EXIT_PRNERR_NORETRY_NO_SUCH_ADDRESS</span> should be
+	used instead.</p></dd><dt><span class="term"><span class="errorcode">EXIT_PRNERR_NORETRY_NO_SUCH_ADDRESS</span></span></dt><dd><p>This code should be used when printer address lookup results
+	in an answer which unambiguously indicates that the address does not
+	exist.  An appropriate message should be posted to the printers
+	alerts log by calling <tt class="function">alert()</tt>.  The operation
+	will not be retried until an operator intervens by running the
+	<b class="command">ppop start</b> command.</p></dd></dl></div><p>The interface program should not return any value other than those
+defined above.  Any undefined value will be interpreted as a
+<span class="errorcode">EXIT_PRNERR</span>.  Note that Perl's
+<tt class="function">die</tt> returns the code 255, which is not among those
+defined above.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2487371"></a>Posting Alerts</h3></div></div><div></div></div><p>An interface program can post alerts to the printer's alerts log by calling
+the alert() function or runing the <b class="command">alert</b> command.  An
+interface program is required to do so before exiting with any of the codes
+whose names begin with <span class="errorcode">EXIT_PRNERR</span>.</p><p>The function <tt class="function">alert()</tt> requires three or more
+parameters.  The first is the name of the printer
+(from <tt class="varname">argv[1]</tt>).  The second is a boolean.  One may build
+up the alert message by calling <tt class="function">alert()</tt> several times to
+add lines to it.  This boolean should be TRUE on the first call and FALSE on
+subsequent calls.  The third parameter is a <tt class="function">printf()</tt>
+style format string.  Any addition parameters are values for interpolation
+into the format string.</p><p>A newline will automatically be appended to the format string.  Format
+strings containing embedded newlines are an acceptable way to create
+multi-line alert messages.</p><p>Here is a simplified example of how one might do this in C.  It is
+somewhat contrived.  It verifies the address by making sure that it begins
+with "/dev/".</p><pre class="programlisting">
+if(strncmp(argv[2], "/dev/", 5) != 0)
+	{
+	alert(argv[1], TRUE, "Address \"%s\" is syntactically invalid.", argv[2]);
+	exit(EXIT_PRNERR_BAD_SETTINGS);
+	}
+</pre><p>For interfaces written as shell scripts, the
+<tt class="function">alert()</tt> has been wrapped in a tiny program.  It may be
+used like this:</p><pre class="programlisting">
+. lib/interface.sh
+
+if [ "`echo $2 | cut -c1-5`" != "/dev/" ]
+	then
+	lib/alert $1 TRUE "The address \"$2\" is syntactically invalid."
+	exit(EXIT_PRNERR_BAD_SETTINGS);
+	fi
+</pre></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2487468"></a>Robust Bidirectional Operation</h3></div></div><div></div></div><p>If your interface program supports bidirectional communication with the printer (which
+is refered to elsewhere as "feedback"), care should be taken to avoid situations which
+could cause communications to lock up.  Lockups can occur if your interface program fails
+to give top priority to receiving messages from the printer.  If the printer has a large 
+amount of data to transmit to the interface program, its output buffer could fill.  When 
+a printer has a message to send, it will not process additional input until it has placed 
+the message in its output buffer.  If your interface program refuses
+to accept data from the printer until after the printer has accepted the next data block,
+a lockup will occur and both parties will wait forever.  A particularly insidious 
+aspect of this problem is that it will not happen every time.  It is most likely to happen
+when the printer has a great deal of data to send back, such as query results or
+status messages.</p><p>This means that your interface program must place the file descriptor connected
+to the printer in non-blocking mode.  When activity is detected (perhaps by the <tt class="function">select()
+</tt> function), data that can be read from the desciptor must be read.  It should
+then be sent out on stdout.  Since <b class="command">pprdrv</b> lives by the same rules,
+giving highest priority to the data which your interface program sends to its stdout, it is
+not absolutely necessary to run stdout in non-blocking mode.</p><p>Your interface program must not block on reads from stdin.  This is because, after the
+job has been transmitted, <b class="command">pprdrv</b> tries to keep the connexion open until
+the job is completed.  It will stop sending data.  But your interface program must go on
+relaying messages from the printer to <b class="command">pprdrv</b>.  These messages are used 
+by <b class="command">pprdrv</b> not only to keep the printer status up-to-date, but also
+to determine when the job has been completed.  If your interface program blocks on stdin,
+then <span class="application">PPR</span> will likely get stuck at the end of each job.</p><p>The interfaces <b class="command">tcpip</b> and <b class="command">serial</b> are good sources
+of example code.  They share a function call <tt class="function">int_copy_job()</tt>.  This function
+handles correct two-way communication between stdin, stdout, and the printer file descriptor.</p><p>In the same directory you will find several PostScript files with names such as
+<tt class="filename">feedback_test1.ps</tt>.  If you print them using your interface program, then
+will do things such as commanding the printer to send huge amounts of data back.  They 
+will quickly smoke out interfaces with fragile two-way communication implementions.</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2487607"></a>Special Messages</h3></div></div><div></div></div><p>There are special messages which an interface program can send to
+<b class="command">pprdrv</b> to inform it of its progress or to report the
+status of the printer.  These messages are similiar to those which many
+PostScript printers send back to the computer connecting to them.</p><p>Note that an interface program is not required to send any of these
+messages.  However, their use may result in better user feedback.</p><div class="variablelist"><dl><dt><span class="term">%%[ PPR address lookup ]%%</span></dt><dd><p>This message indicates that the interface program has
+		parsed its arguments without finding any problems and is not
+		begining a potentially time-consuming address lookup.  This
+		message is simply ignored by <b class="command">pprdrv</b>, but
+		when <b class="command">ppad</b> is running the interface in
+		probe mode it will extend the timeout after receiving this
+		message.</p></dd><dt><span class="term">%%[ PPR connecting ]%%</span></dt><dd><p>This message indicates that the interface is begining
+		a the potentially time-consuming process of connecting to
+		the printer.  When <b class="command">pprdrv</b> receives this
+		message, it sets the cooresponding flag in a status file so
+		that <b class="command">ppop status</b> will show the user that
+		a connexion attempt is in progress.</p></dd><dt><span class="term">%%[ PPR connected ]%%</span></dt><dd><p>This message indicate that the connexion process has
+		been complete successfully.</p></dd><dt><span class="term">%%[ PrinterError: <i class="replaceable"><tt>message</tt></i> ]%%</span></dt><dd><p>Indicates that the printer is unable to print due some disabling condition
+		described by <i class="replaceable"><tt>message</tt></i>.  If it is among those listed
+		in <tt class="filename">lw-messages.conf</tt>, then <b class="command">pprdrv</b> will alter
+		the printer status appropriately.</p></dd><dt><span class="term">%%[ status: <i class="replaceable"><tt>message</tt></i> ]%%</span></dt><dd><p>Indicates a printer condition that is either normal, transient, not critical,
+		or not yet critical.  If it is among those listed
+		in <tt class="filename">lw-messages.conf</tt>, then <b class="command">pprdrv</b> will alter
+		the printer status appropriately.</p></dd><dt><span class="term">%%[ PrinterError: out of paper ]%%</span></dt><dd><p>Indicates that the printer has gone off line because it is out of paper.
+		</p></dd><dt><span class="term">%%[ PrinterError: off line ]%%</span></dt><dd><p>Indicates that the printer explicitly indicates that it has
+		been taken off line, generally by a user pressing a button.  If the
+		interface prints this message before exiting with the code EXIT_ENGAGED,
+		then <b class="command">ppop status</b> will show the printer status as
+		"off line" rather than "otherwise engaged or off line".</p></dd><dt><span class="term">%%[ PrinterError: printer disconnected or powered down ]%%</span></dt><dd><p>Indicates that a printer directly connected to the server does not appear
+		to be electrically alive at the end of its cable.</p></dd><dt><span class="term">%%[ status: busy ]%%</span></dt><dd><p>Indicates that the printer is online and ready and that any disabling
+		PrinterError conditions (such as off line) have cleared.</p></dd><dt><span class="term">%%[ PPR SNMP: <i class="replaceable"><tt>hrDeviceStatus</tt></i> <i class="replaceable"><tt>hrPrinterStatus</tt></i> <i class="replaceable"><tt>hrPrinterDetectedErrorState</tt></i> ]%%</span></dt><dd><p>This message reports the SNMP status of the printer.  The value
+		<i class="replaceable"><tt>hrDeviceStatus</tt></i> and <i class="replaceable"><tt>hrPrinterStatus</tt></i>
+		are decimal integers.  The value <i class="replaceable"><tt>hrPrinterDetectedErrorState</tt></i>
+		is an eight digit hexadecimal unsigned integer.</p></dd></dl></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2487889"></a>Probe Mode</h3></div></div><div></div></div><p>The <b class="command">ppad ppdq</b> and <b class="command">ppad ppd query</b> commands provide
+a way to automatically determine a printer's type.  They use a number of techniques to
+accomplish this goal.</p><p>One technique is to connect to the printer and sending it query messages to which it
+will hopefully respond.  These queries use langauges such as PostScript and PJL.  These techniques
+do not generally change according to the connection method, so interface programs need
+only support two-way communication in order to support them.</p><p>But some connection methods, such as USB and IP may provide additional methods
+for obtaining information about the printer, such as alternative communications channels.
+For example, many printers which accept jobs over TCP/IP also response to SNMP queries.
+Since these methods depend very much on the method of connecting to the printer, probes
+of this type, called out-of-band probes, are implemented in interface programs.</p><p>Interface programs which support out-of-band probe will recognize and
+act on <tt class="option">--probe</tt>.  It will interrogate the printer in some
+way rather than connecting to it with the intention of transmitting a print
+job.  The results of the probe are sent back to <b class="command">pprdrv</b> as
+a series of <tt class="literal">PROBE:</tt> lines.
+</p><p>If the probe may take more than a few seconds, it is recommended that
+the interface immedately send a <tt class="literal">PROBE:</tt> line with no value
+in order to let <b class="command">ppad</b> know that it supports probe mode. 
+Otherwise, <b class="command">ppad</b> may conclude that the interface program
+doesn't implement <tt class="option">--probe</tt> and give up too soon.</p><p>If the interface is able to obtain information about the printer, it
+should report it by printing addional <tt class="literal">PROBE:</tt> lines. 
+These show be in the form <tt class="literal">PROBE:</tt>
+<i class="replaceable"><tt>name</tt></i><tt class="literal">=</tt><i class="replaceable"><tt>value</tt></i>. 
+The <i class="replaceable"><tt>value</tt></i> should not be quoted, even if it
+contains spaces.  Currently defined names are listed below.  Since the probe
+feature is very new, this list is subject to change.</p><div class="variablelist"><dl><dt><span class="term">PostScript Product=</span></dt><dd><p>The PostScript product name.  The value should be the
+		bare name without surounding partheses.</p></dd><dt><span class="term">PostScript Version=</span></dt><dd><p>The PostScript interpreter's version number.</p></dd><dt><span class="term">PostScript Revision=</span></dt><dd><p>The PostScript interpreter's revision number.</p></dd><dt><span class="term">SNMP sysDescr=</span></dt><dd><p>???</p></dd><dt><span class="term">SNMP hrDeviceDescr=</span></dt><dd><p>???</p></dd><dt><span class="term">1284DeviceID MANUFACTURER=</span></dt><dd><p>???</p></dd><dt><span class="term">1284DeviceID MFG=</span></dt><dd><p>same as above</p></dd><dt><span class="term">1284DeviceID MODEL=</span></dt><dd><p>???</p></dd><dt><span class="term">1284DeviceID MDL=</span></dt><dd><p>same as above</p></dd></dl></div><p>When running in probe mode, the interface program will be invoked with
+the printer name on the command line set to "-".  The
+<tt class="function">alert()</tt> knows about this special name.  When it is
+asked to post an alert to the printer "-", it sends the alert to stderr
+instead.  The result is that the messages will be visible to the user of
+<b class="command">ppad</b> rather than being hidden away in the alert
+log.</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="filters"></a>Input Filters</h2></div></div><div></div></div><p>If <b class="command">ppr</b> determines that the input file is not
+PostScript, it will seek to use a filter to convert it to PostScript.  This
+appendix provides the information you will need to write your own
+<span class="application">PPR</span> input filters.</p><p>The filters are found in the directory <tt class="filename">/usr/lib/ppr/filters/</tt>.  Each of these files has
+a name that consists of <tt class="filename">filter_</tt> followed by the
+<span class="application">PPR</span> input type name.  For example, the filter for
+JPEG files is called
+<tt class="filename">/usr/lib/ppr/filters/filter_jpeg</tt>.</p><p>A filter should read the file from STDIN and write PostScript code on
+STDOUT. If it must, it can write messages on STDERR.  STDIN is guaranteed to
+be seekable.  Messages sent to STDERR will go wherever STDERR was going when
+<b class="command">ppr</b> was invoked.</p><p>
+The parameters are as follows:
+</p><div class="orderedlist"><ol type="1"><li><p>
+The first parameter is the list of filter options.  These are expressed as a
+space seperated list of name-value pairs.  The name and value are joined by an
+equal sign.  The options list is formed by concatrnating the contents of the
+<tt class="literal">DefFiltOpts:</tt> line in the printer or group configuration file with the
+contents of any <tt class="option">-o</tt> lines the user put on the <b class="command">ppr</b> command line.
+
+Before passing the option list to the filter, <b class="command">ppr</b> pre-processes it.  Any
+options whose names begin with a file type name and a hyphen will have the file
+type name and the hyphen removed if the file type name matches the filter being
+invoked, otherwise, such options are discarded.  The names of the parameters (the
+part to the left of the equals sign) are converted to lower case.  The values (the
+part to the right of the equals sign) are not.
+
+A responder should ignore any option it does not recognize.  If the same option
+appears more than once, the value from the last instance is the one that should be
+used.
+
+</p></li><li><p>
+The name of the printer or group to which the job was submitted.  This will
+generally be ignored.
+
+</p></li><li><p>
+The third is the job title.  This may be used by filters which format
+their input as pages with headers and footers.
+
+</p></li><li><p>
+The directory which was current when <b class="command">ppr</b> was invoked.  This is used
+by the TeX, TeXinfo, and DVI filters when searching for include files.
+
+</p></li></ol></div><p>When a filter is invoked, the environment variable <tt class="envar">IFS</tt>
+is set to a space and a tab, and the variable <tt class="envar">PATH</tt> is set to
+a value which is just adequate to find standard shell script helper programs
+such as test, sed, and grep.  On most systems, that value of
+<tt class="envar">PATH</tt> is <tt class="literal">/bin:/usr/bin</tt>.</p><p>
+Here is an example.  Suppose this line is in the printer's configuration file:
+</p><p>
+
+</p><pre class="screen">
+DefFiltOpts: level=2 colour=False resolution=300 freevm=1048576 mfmode=CanonCX
+</pre><p>
+
+</p><p>
+and the user submits a JPEG (JFIF) file with this command:
+</p><p>
+
+</p><pre class="screen">
+$ ppr -d myprn -o noisy=no -o 'fortran-width=130 jpeg-noisy=yes' picture.jpg
+</pre><p>
+
+</p><p>
+The filter will be invoked like this:
+</p><p>
+
+</p><pre class="screen">
+filter_jpeg 'level=2 colour=False resolution=300 freevm=1048576 mfmode=CanonCX \
+	noisy=no noisy=yes' myprn 'picture.jpg' /home/me
+</pre><p>
+
+</p><p>
+A filter should interpret any options it recognizes and ignore any it does
+not.  If it finds two contradictory options, it should obey the last one.  In
+the example above, the option <tt class="option">noisy=yes</tt> is the one that prevails.  The
+options <tt class="option">freevm=1048576</tt> and <tt class="option">mfmodes=CanonCX</tt> would be ignored simply
+because the JPEG filter has no code to use them.
+</p><p>
+If the filter exits with a value other than 0, the job will not be discarded.
+A message may be informed by printing on stderr or invoking a responder, the
+exect behaviour being controled by the <tt class="option">-e</tt> switch.
+</p><p>
+When a filter is executed, the real user id is that of the user who executed
+<b class="command">ppr</b>.  The effective user id and the saved user id's are
+<tt class="literal">ppr</tt>.  The real
+group id is the same as it was when <b class="command">ppr</b> was executed.  The effective and
+saved group id's are <tt class="literal">ppop</tt>.
+</p><p>
+It is possible to determine precisely what filter is being executed with what
+arguments by running <b class="command">ppr</b> with the <tt class="option">-G infile:filter</tt> option.
+
+</p><p>The filters supplied with PPR, together with their options are
+described in <a href="../refman/ppr.1.html" target="_top">the ppr(1) man page</a>,
+under the section for the <tt class="option">-T</tt> switch.</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2490607"></a>Fonts</h2></div></div><div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="fontsub"></a>Font Substitution Configuration File</h3></div></div><div></div></div><p>
+This file resides in the directory <tt class="filename">/usr/lib/ppr/lib/</tt>.  It is
+replaced whenever a new version of PPR is installed, so if you modify
+it you should keep a copy of your modifications elsewhere.
+</p><p>
+The file contains a list of PostScript font names and possible substitute
+fonts.
+</p><p>
+Any line that has <tt class="literal">#</tt> or <tt class="literal">;</tt> in the first column is a comment.
+Blank lines are ignored.  A font substitution record begins with the name of
+the font for which there are substitutes.  The name should start in column
+one and be on a line by
+itself.  The list of possible substitutes follows, one per line.  Each
+substitute font line should start with a space or tab.  You may list as many
+substitute fonts as you like.  The first substitute font to be found in the
+printer's PPD file, in the cache directories or in the index created with
+<b class="command">ppr-index fonts</b> will be used.
+</p><p>
+Here is an example of four records which indicate that the IBM Courier fonts are
+suitable substitutes for the Adobe Courier fonts:
+</p><p>
+
+</p><pre class="screen">
+Courier
+	IBMCourier
+Courier-Bold
+	IBMCourier-Bold
+Courier-Oblique
+	IBMCourier-Italic
+Courier-BoldOblique
+	IBMCourier-BoldItalic
+</pre><p>
+
+</p><p>
+You have the option of specifying a PostScript transform matrix to be applied to
+the substitute font.  Generally this will be used to adjust the width.  The
+should appear on the substitute font line, after the substitute font name.  Here
+is an example:
+</p><p>
+
+</p><pre class="screen">
+Helvetica-Condensed
+	Helvetica [0.80 0 0 1 0 0]
+Helvetica-Condensed-Bold
+	Helvetica-Bold [0.80 0 0 1 0 0]
+Helvetica-Condensed-Oblique
+	Helvetica-Oblique [0.80 0 0 1 0 0]
+Helvetica-Condensed-BoldOblique
+	Helvetica-BoldOblique [0.80 0 0 1 0 0]
+</pre><p>
+
+</p><p>
+This approximates Helvetica Condensed by scaling Helvetica to 80% of
+its normal width.  The role of the other members of the matrix, refer to the
+PostScript language reference manual.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2491406"></a><span class="application">MetaFont</span> Modes Configuration File</h3></div></div><div></div></div><p>
+This file <tt class="filename">mfmodes.conf</tt> is used by <b class="command">ppad</b> when setting the default
+filter options.  Specifically, the <tt class="option">mfmode=</tt> option is selected with the
+aid of this file.  The <tt class="option">mfmode=</tt> option is used by the
+DVI filter to select an appropriate <span class="application">MetaFont</span> mode for a given printer.
+</p><p>
+Before consulting this file, <b class="command">ppad</b> reads the printer's PPD file and extracts
+the values from the following lines:
+</p><p>
+
+</p><pre class="screen">
+*Product:
+*ModelName:
+*NickName:
+*DefaultResolution:
+</pre><p>
+
+</p><p>
+The extracted values are then compared to values on lines in the <tt class="filename">mfmodes.conf</tt>
+file.  Each line in the <tt class="filename">mfmodes.conf</tt> file has the following format:
+</p><p>
+
+</p><pre class="screen">
+<i class="replaceable"><tt>product</tt></i>:<i class="replaceable"><tt>modelname</tt></i>:<i class="replaceable"><tt>nickname</tt></i>:<i class="replaceable"><tt>resolution</tt></i>:<i class="replaceable"><tt>mfmode</tt></i>
+</pre><p>
+
+</p><p>
+The file is read top to bottom until a match is found or the end is reached.
+The information from the PPD file is compared to the first four fields of each
+line.  A <tt class="literal">*</tt> may be used as a wildcard in any or all of the first four fields.
+When a match is found, the value from the fifth field is used as the value for
+the default filter option <span class="emphasis"><em>mfmode=</em></span>.
+</p><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2491532"></a>Identification by Product</h4></div></div><div></div></div><p>
+The <tt class="literal">*Product:</tt> line from the PPD file generally identifies the manufacturer and
+model line of which the printer is a part.  Since all printers which use one
+product string generally use the same print mechanism, this parameter alone is
+usually enough to make selection of the correct MetaFont mode possible.  For
+this reason, most entries in the <tt class="filename">mfmodes.conf</tt> file will have the <i class="replaceable"><tt>product</tt></i>
+field filled in but the <i class="replaceable"><tt>modelname</tt></i>, <i class="replaceable"><tt>nickname</tt></i>, and <i class="replaceable"><tt>resolution</tt></i> fields will
+all be <tt class="literal">*</tt>.
+</p><p>
+For example, the following line:
+</p><p>
+
+</p><pre class="screen">
+LaserJet 4:*:*:*:ljfour
+</pre><p>
+
+</p><p>
+will match if the <tt class="literal">*Product:</tt> line from the PPD file has a value of
+<tt class="literal">(LaserJet 4)</tt>.  The fact that fields two through four contain astrisks indicates that any
+value is acceptable for product, modelname, and resolution.
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2491612"></a>Identification by ModelName</h4></div></div><div></div></div><p>
+The GhostScript interpreter has a product string of <tt class="literal">Ghostscript</tt>
+or <tt class="literal">Alladin GhostScript</tt>.  Therefor, the printer must be identified by means of its PPD
+files <tt class="literal">*ModelName:</tt> line.  Here are some reasonable configuration lines for
+printers driven by Ghostscript:
+</p><p>
+
+</p><pre class="screen">
+*:Dot Matrix 24 pin Ghostscript:*:*:NEChi
+*:HP LaserJet III Ghostscript:*:*:CanonCX
+*:HP DeskJet 500 Ghostscript:*:*:HPDeskJet
+</pre><p>
+
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2491655"></a>Identification by NickName</h4></div></div><div></div></div><p>
+In a PPD file obtained from Adobe or the printer's manufacture,
+the <tt class="literal">*NickName:</tt> line is identical to the <tt class="literal">*ModelName:</tt> line.
+You might change it if you make a special hacked-up copy of
+the PPD file for a particular printer.  For example, you might change it to
+<tt class="literal">David's HP DeskJet 500 Ghostscript</tt>.
+</p><p>
+There are valid reasons for using a modified PPD file, but why changes to the
+PPD file should dictate a different MetaFont mode is hard to say.  (Changes to
+the <tt class="literal">*DefaultResolution:</tt> line are covered by the next section.)  Unless you
+know a good reason not to, you should always put a "*" in this field.
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2491701"></a>Identification by Resolution</h4></div></div><div></div></div><p>
+Generally, you can just put <tt class="literal">*</tt> in the <i class="replaceable"><tt>resolution</tt></i> field.  There
+are however two possible reasons for filling in the value from the PPD file's
+<tt class="literal">*DefaultResolution:</tt> line.
+</p><p>
+One is if the printer's resolution can be changed.  A change in resolution
+requires a change in the MetaFont mode.  You might have several different PPD
+files for the same make and model of printer, one for each resolution.  Here is
+a (fictitous) example:
+</p><p>
+
+</p><pre class="screen">
+*:HP LaserJet III Ghostscript:*:300dpi:CanonCX
+*:HP LaserJet III Ghostscript 150DPI:*:150dpi:ljlo
+</pre><p>
+
+</p><p>
+The other reason for putting a value other than <tt class="literal">*</tt> in the
+<i class="replaceable"><tt>resolution</tt></i> field
+is if the line is one at the end of the file which is intened to to be a best
+guess for printers which have not matched any of the lines above.  These are
+some reasonable last resort lines:
+</p><p>
+
+</p><pre class="screen">
+*:*:*:300dpi:CanonCX
+*:*:*:600dpi:ljfour
+*:*:*:360dpi:NEChi
+</pre><p>
+
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2491774"></a>Selecting MetaFont Mode Names</h4></div></div><div></div></div><p>
+The MetaFont mode names in the <tt class="filename">mfmodes.conf</tt> file that comes with PPR are
+taken from the <tt class="filename">modes.mf</tt> file maintained by Karl Berry.  A recent version
+of his <tt class="filename">modes.mf</tt> file is distributed with the PPR source code, in the
+<tt class="filename">misc</tt> directory.  His file defines a number of aliases for each mode.  When
+adding entries to PPR's <tt class="filename">mfmodes.conf</tt> file you should try not to use two
+different names that both refer to the same mode in <tt class="filename">modes.mf</tt> because that
+would result in the generation of duplicate sets of identical pk font files.
+The <tt class="filename">mfmodes.conf</tt> file supplied with PPR always uses the first alias from
+Karl Berry's <tt class="filename">modes.mf</tt> file which may be abtained from
+<a href="ftp://ftp.tug.org/tex/modes.mf" target="_top">ftp://ftp.tug.org/tex/modes.mf</a>.
+</p></div></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2492511"></a>Protocol for Comunicating with <b class="command">pprd</b></h2></div></div><div></div></div><p>This section describes the protocol which use commands such as
+<b class="command">ppr</b>, <b class="command">ppop</b>, and <b class="command">ppad</b>
+use to communicate with <b class="command">pprd</b>. This information may assist
+those attempting to understand the source code.  However, one should not
+implement this protocol since it changes from version to version.  Instead
+one should run <b class="command">ppop</b> with the <tt class="option">-M</tt> option
+and parse its output.  For this reason, only a few example commands are
+described here.</p><p>The spooler daemon, <b class="command">pprd</b> receives commands over a
+named pipe and acts on them.  The program <b class="command">ppr</b> sends one
+such command to <b class="command">pprd</b> in order to inform it that a new
+jobs has been placed in the queue directories.  The program
+<b class="command">ppad</b> uses two different commands which it uses to
+inform <b class="command">pprd</b> that a printer, group configuration
+file has been modified.  Finally, <b class="command">ppop</b> has many commands
+which it uses to control <b class="command">pprd</b> or to request information
+from it.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2492586"></a>Accepting Jobs</h3></div></div><div></div></div><p>Once the job submission program <b class="command">ppr</b> has created the
+queue files it sends a command to <b class="command">pprd</b> telling it that
+the job is there and is ready for printing or transfer to the remote system. 
+This command takes the form:
+
+</p><pre class="programlisting">
+j <i class="replaceable"><tt>destination_node destination_queue id subid home_node initial_priority</tt></i>
+</pre><p>
+
+The <i class="replaceable"><tt>destination_node</tt></i> is the node to which the job
+should be sent.  Since transmission to remote notes is not yet supported,
+this will always be the name of the local node.  The
+<i class="replaceable"><tt>destination_queue</tt></i> is the name of the print queue
+on the destination node.  The <i class="replaceable"><tt>id</tt></i> and
+<i class="replaceable"><tt>subid</tt></i> are the queue id and the job fragment
+number respectively.  The <i class="replaceable"><tt>subid</tt></i> will most often
+be zero. The <i class="replaceable"><tt>home_node</tt></i> is the node name of the
+system on which the job originated (again, the local node).</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2492650"></a>Reloading Configuration Files</h3></div></div><div></div></div><p>Whenever a printer or group configuration file is modified or
+a new one created, <b class="command">pprd</b> must be directed to read it.  To
+inform <b class="command">pprd</b> that it must read a new or revised printer
+configuration file, a command line of this form is sent:
+
+</p><pre class="programlisting">
+NP <i class="replaceable"><tt>printername</tt></i>
+</pre><p>
+
+To indicate that a group configuration file must be re-read or that a new
+group configuration file must be read for the first time:
+
+</p><pre class="programlisting">
+NG <i class="replaceable"><tt>groupname</tt></i>
+</pre><p>
+
+Neither command is acknowledged by <b class="command">pprd</b>.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2492704"></a>Yielding Information to <b class="command">ppop</b></h3></div></div><div></div></div><p>The utility <b class="command">ppop</b> must communicate with
+<b class="command">pprd</b> in order to list the queue, show the status of
+printers, mount forms, and do other tasks.  Most of these communications
+take the form of a query and a reply.</p><p>As currently implemented, the interprocess communications is crude but
+effective.  The queries are sent by writing to <b class="command">pprd</b>'s
+named pipe.  The replies are sent back in temporary files.  The command
+which <b class="command">ppop</b> writes to the name pipe begin with
+<b class="command">ppop</b>'s process id.  After writing the command,
+<b class="command">ppop</b> waits for a signal, USR1 to be specific.  The
+process ID is read by <b class="command">ppad</b> which creates a temporary file
+called <tt class="filename">/tmp/ppr-ppop-<i class="replaceable"><tt>pid</tt></i></tt>
+where <i class="replaceable"><tt>pid</tt></i> is the process id sent by
+<b class="command">ppop</b>.  Once <b class="command">pprd</b> has finished writing
+the reply, it closes the temporary file and sends SIGUSR1 to
+<b class="command">ppop</b> which opens the file, deletes it, reads its
+contents, and formats and displays said contents.</p><p>Many of the replies take the form of a numberic exit code for
+<b class="command">ppop</b> and a human-language message to display.  Some
+include many additional lines of results but only if the code in the first
+line is zero (indicating success).</p><p>Much of the code in the parts of <b class="command">ppop</b> and
+<b class="command">pprd</b> which communication with one another was written
+before any attempt was mode to internationalize
+<span class="application">PPR</span>.  This is a problem because
+<b class="command">pprd</b> may be generating messages in one language while
+<b class="command">ppop</b> is generating them in another.  The plan is to
+eventually eliminate all user visible messages from these files leaving only
+code information.  At the same time <b class="command">ppop</b> will be modified
+to digest this information and produce text in the users language.</p></div></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2492417"></a>How Continuous Queue and Printer Status Display Works</h2></div></div><div></div></div><p>
+[This section has not been written yet.]
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="responders"></a>Requirements for a Responder</h2></div></div><div></div></div><p>
+A responder is a small program.  All responders are stored in the responders
+directory <tt class="filename">/usr/ppr/responders</tt>.  The responder which will eventually be
+used to tell the user what happened to the job is selected when the job is
+submitted.  It is selected using <b class="command">ppr</b>'s <b class="command">-m</b>. switch.  The argument to
+the <b class="command">-m</b> switch is the name of the program in the responders directory which
+should be used.  A responder can be very simple.  Here is an example:
+</p><p>
+
+</p><pre class="screen">
+#!/bin/sh
+echo "Message for $1:\n$3" | write $2
+exit 0
+</pre><p>
+
+</p><p>
+The responder shown above is a stript down version of the responder <b class="command">write</b>.
+If the <b class="command">-m</b> switch is not used then the name of the responder will be read
+from the environment variable PPR_RESPONDER.  If PPR_RESPONDER is not defined
+then the responder <b class="command">write</b> will be used.
+</p><p>
+A responder program is invoked with the name of the user as the first
+parameter.  It is the name just as it appears in queue listings and on banner
+pages.
+</p><p>
+The address to which the message should be sent is the second parameter.  The
+address is specified at the time <b class="command">ppr</b> is invoked by using the <b class="command">-r</b>
+switch.  The proper format for the address depends on the responder.  If the
+<b class="command">-r</b> switch is absent then the value of the environment variable
+PPR_RESPONDER_ADDRESS is used.  If that too is absent then the name of the Unix
+user who invoked <b class="command">ppr</b> is used.  The value used in the absence of both
+<b class="command">-r</b> and PPR_RESPONDER_ADDRESS is appropriate since the default responder is
+a script which invokes the Unix program <b class="command">write</b>.
+</p><p>
+The third parameter is the suggested message text.  The message text will
+contain embedded line feeds.  The length of the lines will depend on the
+responder.  The routine get_responder_width() in <tt class="filename">libppr/reswidth.c</tt>
+determines what length to limit the lines to.  For most responders, this
+routine returns 0 which means to use a predetermined set of line breaks which
+generally results in lines less than 80 characters long.
+</p><p>
+The fourth parameter is reserved for future use, at present it is an empty
+string.
+</p><p>
+The fifth parameter is a space separated list of responder options.  Each of
+this options is a name=value pair.  Common options include <b class="command">printed=no</b> and
+<b class="command">timeout=60</b>.  The value of this option comes from the <b class="command">ppr</b>
+<b class="command">--responder-options</b> switch or from the environment variable
+PPR_RESPONDER_OPTIONS.  A responder should ignore any options it does not
+recognize.
+</p><p>
+The sixth parameter is a code number which represents the approximate content
+of the message.  It is provided in case a responder wants to send different
+types of message by different methods or wishes to provide its own wording for
+one or more of the messages.  For example, it might want to send a popup
+message but then follow it up with email if the message indicated that the job
+was arrested.  The code numbers are defined in C include file
+<tt class="filename">include/respond.h</tt>, the Bourne shell script include file
+<tt class="filename">lib/respond.sh</tt>, and the Perl include file <tt class="filename">lib/respond.ph</tt>.
+</p><p>
+The seventh parameter contains the complete job id.  This is probably only
+useful if the responder is constructing its own messages since the default
+messages provided in the third parameter already mention the job id.  The job
+id is not provided in the normal form since that is rather difficult to parse.
+In stead, the elements are separated by spaces.  The elements are, in order,
+destination node, <i class="replaceable"><tt>destination name</tt></i>, <i class="replaceable"><tt>queue id number</tt></i>,
+<i class="replaceable"><tt>sub id number</tt></i>, 
+and <i class="replaceable"><tt>home node</tt></i>.  For example, <tt class="literal">mouse chipmunk 1000 0 mouse</tt>.
+This id would normally appear as <tt class="literal">mouse:chipmunk-1000.0(mouse)</tt> or more
+likely in abreviated form as <tt class="literal">chipmunk-1000</tt>.
+</p><p>
+The eight parameter is also necessary for constructing replacement messages.
+Some of the messages normally contain a blank space which is filled with a
+piece of text.  Normally this is the name of the printer which the job was
+printed on, but if the user database is being used and PPR refuses access the
+the printer, the piece of text is the name of the user who was refused access.
+At other times the piece of text will be an error message.
+</p><p>
+The ninth parameter is the title of the job.  This title will be derived from a
+"%%Title:" line if present.  Failing that, the title will be the
+name of the file being printed.  If the file was received on stdin, this field
+will generally be blank.
+</p><p>
+The tenth parameter is the time at which the job was submitted.  It is
+represented in Unix format (as a count of the seconds since 12:00am, January
+1, 1970).  The program <b class="command">lib/time_elapsed</b> may be used to express this
+time in terms of how far in the past it is.
+</p><p>
+The eleventh parameter will contain a short message which indicates the
+reason the job was arrested.  If the response code does not indicated that
+the job has been arrested, this string will be blank.
+</p><p>
+The twelth parameter contains the number of pages printed.  If this is unknown,
+it is "?".  If the response code (the fourth parameter) has a value other than
+<b class="command">RESP_FINISHED</b> then the contents of this field is undefined.
+</p><p>
+When the responder is run, stdin with either be connected to <tt class="filename">/dev/null</tt>
+or it will be connected to the job's log file.  This is so that the responder
+may send the job log back to the user.  Some of the supplied responders exploit
+this feature.
+</p><p>
+When exiting, the responder should return a value of zero if the message was
+delivered.  It should also return a value of zero if the addresse was not
+found.  Non-zero exit values should be reserved for truly abnormal conditions
+such as insufficient system resources or syntactically invalid addresses.  If a
+responder does return a non-zero exit value, <b class="command">ppr</b> will print a notice to
+that effect on stderr or <b class="command">pprd</b> will put a notice in its log file, depending
+on which one invoked the responder.
+</p><p>
+When the responder is invoked by <b class="command">pprd</b>, it will always have a real uid,
+effective uid and saved uid of <tt class="literal">ppr</tt>.  When it is invoked by <b class="command">ppr</b> (due to
+the use of the <b class="command">-e</b> responder option) things will be different.  The program
+<b class="command">ppr</b> is setuid <tt class="literal">ppr</tt>, so the effective and saved uids are
+<tt class="literal">ppr</tt> and the
+real uid is the id of the user who invoked it.  Just before executing the
+responder <b class="command">ppr</b> sets the effective user id equal to the real user id.  This
+last feature is not intended as a security measure, rather, the <b class="command">xwin</b>
+responder will not work if this is not done since the X library uses access()
+on the .Xauthority file before trying to open it which means that the
+.Xauthority file in the user's home directory must be readable under both the
+real and the effective uids.  This feature may be overridden by setting the
+setuid bit on the responder.  If this is done then the effective uid will remain
+<tt class="literal">ppr</tt>.
+</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom_hooks"></a>Custom Hooks</h2></div></div><div></div></div><p>A custom hooks is a small program which <span class="application">PPR</span>
+runs at predetermined points in the process of sending a job to a printer. 
+Anything that the program sends to standard output will be transmitted to
+the printer.  The program has access to the queue file, so it can determine
+the characteristics of the job.  For example, you could write a custom hook
+program which printed a banner page.  If a print queue is properly
+configured, your program will be used to print banner pages instead of
+<span class="application">PPR</span>'s internal banner page printing code.</p><p>In the file <tt class="filename">pprdrv/pprdrv.h</tt>
+the following constants are defined:
+
+</p><pre class="screen">
+#define CUSTOM_HOOK_BANNER 1
+#define CUSTOM_HOOK_TRAILER 2
+#define CUSTOM_HOOK_COMMENTS 4
+#define CUSTOM_HOOK_PROLOG 8
+#define CUSTOM_HOOK_DOCSETUP 16
+#define CUSTOM_HOOK_PAGEZERO 32
+</pre><p>
+
+We will get to what they individually mean in a minute.  For now let us say
+that they each one of them stands for a point at which your custom hook may
+be called to insert additional text into the PostScript job.  Notice that
+they are powers of two.  That means that they may be added up to produce a
+number that represents a set of choices as a bitmap.  In order to tell
+<span class="application">PPR</span> at which insertion points in the job a custom hook
+should be run, one adds up the code numbers which represent the desired
+points.</p><p>Where does this value go?  You should enter it, together with the name
+of your custom hook program, on a line in the printer configuration file. 
+The line has the following format:
+
+</p><pre class="programlisting">
+CustomHook: <i class="replaceable"><tt>bitmask</tt></i> <i class="replaceable"><tt>program</tt></i>
+</pre><p>
+
+The <i class="replaceable"><tt>bitmask</tt></i> is the total of the codes and the
+<i class="replaceable"><tt>program</tt></i> is the name of your custom hook program. 
+You should probably specify the complete path.  Since
+<b class="command">ppad</b> doesn't have a command for manipulating entries like
+this one, you should add the line using a text editor.  You will find the
+file in <tt class="filename">/etc/ppr/printers/</tt>.</p><p>When your custom hook program is run, stdout will be connected to the
+printer.  That is, anything you print on stdout will be transmitted to the
+printer.  What you are expected to send to the printer depends on the
+insertion point and will be discussed below when the insertin points are
+described.  Stdin will be connected to <tt class="filename">/dev/null</tt>. 
+Stderr will be directed to the <b class="command">pprdrv</b> log file
+(<tt class="filename">/var/spool/ppr/logs/pprdrv</tt>).  While developing a
+custom hook program it is helpful to print debugging messages to
+stderr.</p><p>The custom hook program will receive three command line parameters. 
+The first parameter is the code for the part of the PostScript document that
+is being generated.  The second parameter gives details.  For most document
+parts it is zero.  The third parameter is the full queue ID of the job.  It
+may be passed to <b class="command">ppop qquery</b> to get details about the job
+or, since it is also the name of the queue file, it may be used to open the
+queue file in <tt class="filename">/var/spool/ppr/queue/</tt>.</p><p>And now for a description of the various points at which your custom
+hook program can be called.
+
+</p><div class="variablelist"><dl><dt><span class="term">CUSTOM_HOOK_BANNER (1)</span></dt><dd><p>The custom hook program is invoked to print a substitute banner page. 
+The regular banner page is suppressed.  Remember that a banner page comes
+before the job in the sense that it is placed in the output tray in front of
+page one.  Whether it is actually printed before the job depends on whether
+PPR thinks the tray is face up or face down.  If your code needs to know if
+is being printed (chronologically) before the job's pages or after, it
+should examine its second command line parameter which will be
+<tt class="literal">0</tt> for before the job and <tt class="literal">1</tt> for after. 
+[Note: verify that I have that right.]  Note that your custom hook program
+should generate a complete PostScript document.  The printer's PostScript
+interpreter will be reset before and after your banner page.</p></dd><dt><span class="term">CUSTOM_HOOK_TRAILER (2)</span></dt><dd><p>The custom hook program is invoked to print a substitute trailer
+page.  Again, the second parameter indicates whether the body of the job has
+been printed yet.</p></dd><dt><span class="term">CUSTOM_HOOK_COMMENTS (4)</span></dt><dd><p>The custom hook program is invoked just before the document header
+comments are sent.  Thus the program can add any additional document header
+comments it likes.  Notice that each and every line generated must begin
+with <tt class="literal">%</tt> and be followed by a printable character other
+than space tab or newline.</p></dd><dt><span class="term">CUSTOM_HOOK_PROLOG (8)</span></dt><dd><p>The custom hook program is invoked at the end of the document prolog
+maybe so that it can insert any procedure sets it might need.  It is
+unlikely you would want to do this, unless perhaps the intent of your custom
+hook is to do something like N-Up printing.  (Of course,
+<span class="application">PPR</span> can already do N-Up printing.)</p></dd><dt><span class="term">CUSTOM_HOOK_DOCSETUP (16)</span></dt><dd><p>The custom hook program is invoked at the end of the document setup
+section.  This is where you would turn on your replacement N-Up printing
+implementation.</p></dd><dt><span class="term">CUSTOM_HOOK_PAGEZERO (32)</span></dt><dd><p>The custom hook program is invoked just before the first page of the
+document.  It can insert one or more additional pages.  Basically, it can be
+used to add a banner page inside a job.  This is for use in environments
+where banner pages outside the job would confuse some system furthure down
+the line.  This is the case when printing to a Xerox Docutech.  Since the
+document setup section's code may have already set up transform matrixes
+which could squish or shift the page you will be generating, it should wrap
+itself in <tt class="literal">save initmatrix</tt> <i class="replaceable"><tt>...</tt></i>
+<tt class="literal">restore</tt>.</p></dd></dl></div><p>
+
+</p><p>You may have noticed that there is no provision for calling separate
+custom hook programs for separate insertion points.  Your custom hook
+program should examine its first command line parameter and select the code
+path that cooresponds to the current insertion point.  If you really need
+separate program, you will have to create a shell custom hook program that
+examines its first parameter and then executes the desired program.</p><p>If you need to invoke any printer-specific features, such as to select
+a particular paper size, you should print a DSC comment line like this
+one:
+
+</p><pre class="programlisting">
+%%%%IncludeFeature: <i class="replaceable"><tt>feature</tt></i> <i class="replaceable"><tt>setting</tt></i>
+</pre><p>
+
+The <i class="replaceable"><tt>features</tt></i> is a PPD feature name such as
+<tt class="literal">*PageSize</tt> and the value is on of the possible values such
+as <tt class="literal">Letter</tt> or <tt class="literal">A4</tt>.  Before your
+program's output is sent to the printer, this comment will be replaced with
+the proper code from the printer's PPD file.</p><p>Of course, since you will be generating PostScript code or at least
+PostScript comments, the is always the possibility that you will turn a job
+into an invalid PostScript program that won't print.  In that case,
+<span class="application">PPR</span> will come to your rescue by arresting the job
+so that you can examine its log with <b class="command">ppop log</b> in order to
+see what the PostScript error messages are.</p><p>You will almost certainly want to look at the final output sent to the
+printer in order to verify that your text is being inserted where you
+expect.  To do that, set up a test queue using the <b class="command">dummy</b>
+interface.  It will print to a file which you can then examine.</p><p><span class="application">PPR</span> currently includes one sample custom
+hook program.  It is installed at
+<tt class="filename">/usr/lib/ppr/lib/custom_hook_docutech</tt>.  Among other
+things it demonstrates how to do CUSTOM_HOOK_PAGEZERO.</p></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2494265"></a>Plugin Raster Image Processors</h2></div></div><div></div></div><p>
+If you want to supply your own RIP to use instead of
+<b class="command">ppr-gs</b>, you should
+create a program and put it in <tt class="filename">/usr/lib/ppr/lib</tt>.  It
+should connect stdin, stdout, and stderr to the cooresponding file
+descriptors of the PostScript interpreter and should send the print date to
+file descriptor 3.  The RIP options will be on the command line and the
+filename of the printer's PPD file will be in the environment variable PPD. 
+If the <tt class="option">ppr --ripopts</tt> option is used, the argument will be
+passed to your RIP in the environment variable <tt class="envar">PPR_RIPOPTS</tt>.
+</p></div><div class="footnotes"><br><hr width="100" align="left"><div class="footnote"><p><sup>[<a name="ftn.id2484512" href="#id2484512">1</a>] </sup>Adobe makes a large collection of
+PPD files available by anonymouse FTP.  See <a href="ftp://ftp.adobe.com/pub/adobe/" target="_top">ftp://ftp.adobe.com/pub/adobe/</a>
+to find their latest PPD file library.</p></div></div></div></body></html>

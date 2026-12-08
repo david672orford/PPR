@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+ <META NAME="GENERATOR" CONTENT="SGML-Tools 1.0.9">
+ <TITLE>PPR, a Print Spooler for PostScript: Media Handling</TITLE>
+ <LINK HREF="pprdoc-13.html" REL=next>
+ <LINK HREF="pprdoc-11.html" REL=previous>
+ <LINK HREF="pprdoc.html#toc12" REL=contents>
+</HEAD>
+<BODY>
+<A HREF="pprdoc-13.html">Next</A>
+<A HREF="pprdoc-11.html">Previous</A>
+<A HREF="pprdoc.html#toc12">Contents</A>
+<HR>
+<H2><A NAME="media-handling"></A> <A NAME="s12">12. Media Handling</A></H2>
+
+<P>Modern laser printers very often have multiple input trays.  At the same
+time, version 3.0 of the Document Structuring Convention describes a
+method whereby the type of medium required for each page in a job may be
+specified.
+<P>When a job enters the queue, PPR attempts to determine what media types are
+required to print it.  If the document contains comments which explicitly
+indicate this, that information is used.  If not, PPR assumes that only one
+type of medium is required and attempts to deduce what that is.  It starts
+with a default medium.  The default medium is defined by "default medium ="
+in the [internationalization] section of <CODE>/etc/ppr/ppr.conf</CODE>.  The
+default medium should be US Letter or A4.  PPR then looks for comments in the
+document setup section, such as <SF>%%PageSize:</SF> comments and
+invokations of the features <SF>*MediaType</SF>, <SF>*MediaColor</SF>, and
+<SF>*MediaWeight</SF>bf> which would seem to indicate a different sort of medium.
+Each time one of these comments is encountered PPR revises it idea of what
+the required medium is like.
+<P>Once the characteristics of all the requested media are determined, PPR
+attempts, for each one, to select a medium known to it that matches the
+requirements.  The list of known types is stored in the file
+<CODE>/etc/ppr/media.db</CODE>.  For each required medium type, PPR makes
+multiple passes over the known media list, relaxing its standards each time
+until if finds a match.  If the proofmode is ``NotifyMe'' and PPR has to
+relax its standards more than a little, it will reject the job.  The list of
+known media types may be edited with the <B>ppad media</B> commands.
+<P>For each printer the operator has the option of describing what known media type
+is available in each bin or of forgoing automatic media handling entirely.  The
+<B>ppad bins</B> series of commands tells PPR what input bins are available.  If the
+bin list is empty, PPR assumes that the printer can immediately print any job
+queued for it, regardless of what media are required.  If the bin list is not
+empty, PPR will not attempt to print a job until all the required media are
+mounted on one or more bins.  In the case of a group, the job will be started on
+the first member of the group which has the required media in place.
+<P>The operator must indicate what type of medium is in each bin by using the
+<B>ppop mount</B> command.  The media currently mounted on all the bins of a
+printer or of a group may be seen by using the <B>ppop media</B> command.  If
+a job is not being printed because the required media are not mounted on any
+candidate printer, its queue status (as indicated by <B>ppop list</B>) will be
+``waiting for media''.  A list of the required media will also be displayed.
+Media handling is closely related to but not the same as automatic bin
+selection which is described in section 
+<A HREF="pprdoc-13.html#automatic-bin-selection">Automatic Bin Selection</A>.
+<P>
+<HR>
+<A HREF="pprdoc-13.html">Next</A>
+<A HREF="pprdoc-11.html">Previous</A>
+<A HREF="pprdoc.html#toc12">Contents</A>
+</BODY>
+</HTML>

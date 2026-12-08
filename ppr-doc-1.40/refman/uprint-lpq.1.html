@@ -1,0 +1,62 @@
+<HTML>
+<HEAD>
+<TITLE>uprint-lpq - Shows print jobs</TITLE>
+<LINK REV="made" HREF="mailto:chappell@mouse.trincoll.edu">
+</HEAD>
+
+<BODY>
+
+<!-- INDEX BEGIN -->
+
+<UL>
+
+	<LI><A HREF="#NAME">NAME</A>
+	<LI><A HREF="#SYNOPSIS">SYNOPSIS</A>
+	<LI><A HREF="#DESCRIPTION">DESCRIPTION</A>
+	<LI><A HREF="#AUTHOR">AUTHOR</A>
+</UL>
+<!-- INDEX END -->
+
+<HR>
+<P>
+<H1><A NAME="NAME">NAME</A></H1>
+<P>
+uprint-lpq - Shows print jobs
+
+<P>
+<HR>
+<H1><A NAME="SYNOPSIS">SYNOPSIS</A></H1>
+<P>
+<STRONG>uprint-lpq</STRONG> [<STRONG>-P</STRONG>  <EM>queue</EM>] [<STRONG>-l</STRONG>] [<EM>user</EM>] [<EM>job number</EM>] ...
+
+<P>
+<HR>
+<H1><A NAME="DESCRIPTION">DESCRIPTION</A></H1>
+<P>
+This program is part of the PPR uprint suite. See the
+<CODE>UPRINT(1)</CODE> man page for an explaination of what this means.
+
+<P>
+This program is used to view print queues. The <STRONG>-P</STRONG> switch can be used to specify the queue to be viewed. If the <STRONG>-P</STRONG> switch is not used then the queue specified by the environment variable
+PRINTER is shown. If the PRINTER environment variable is not defined then
+the queue specified by the item ``uprint-lpr='' in the ``[default
+destinations]'' section of <EM>uprint.conf</EM> is displayed. If that too is undefined then the queue called ``lp'' is
+shown (assuming it exists).
+
+<P>
+If the <STRONG>-l</STRONG> switch is used then a more verbose queue listing format is used.
+
+<P>
+If user names or job numbers appear on the command lines then only jobs
+which are owned by one of those users or have one of the ids specified are
+shown.
+
+<P>
+<HR>
+<H1><A NAME="AUTHOR">AUTHOR</A></H1>
+<P>
+David Chappell, Trinity College Computing Center, Hartford, Connecticut.
+
+</BODY>
+
+</HTML>

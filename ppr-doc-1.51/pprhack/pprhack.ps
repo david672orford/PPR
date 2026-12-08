@@ -1,0 +1,2159 @@
+%!PS-Adobe-3.0
+%%BoundingBox: 0 0 595 792
+%%LanguageLevel: 2
+%%Creator: htmldoc 1.8.18 Copyright 1997-2002 Easy Software Products, All Rights Reserved.
+%%CreationDate: D:20030514171919+0400
+%%Title: The PPR Hacker's Guide
+%%Generator: DocBook XSL Stylesheets V1.60.1
+%%Pages: 22
+%%DocumentNeededResources:
+%%+ font Courier
+%%+ font Courier-Bold
+%%+ font Courier-Oblique
+%%+ font Times-Roman
+%%+ font Times-Bold
+%%+ font Times-Italic
+%%+ font Helvetica
+%%+ font Helvetica-Bold
+%%DocumentData: Clean7bit
+%%EndComments
+%%BeginProlog
+/fontencoding[
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+/parenleft/parenright/asterisk/plus/comma/minus/period/slash
+/zero/one/two/three/four/five/six/seven
+/eight/nine/colon/semicolon/less/equal/greater/question
+/at/A/B/C/D/E/F/G
+/H/I/J/K/L/M/N/O
+/P/Q/R/S/T/U/V/W
+/X/Y/Z/bracketleft/backslash/bracketright/asciicircum/underscore
+/grave/a/b/c/d/e/f/g
+/h/i/j/k/l/m/n/o
+/p/q/r/s/t/u/v/w
+/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+/Euro/.notdef/quotesinglbase/florin/quotedblbase/ellipsis/dagger/daggerdbl
+/circumflex/perthousand/Scaron/guilsinglleft/OE/.notdef/.notdef/.notdef
+/.notdef/quoteleft/quoteright/quotedblleft/quotedblright/bullet/endash/emdash
+/tilde/trademark/scaron/guilsinglright/oe/.notdef/.notdef/Ydieresis
+/space/exclamdown/cent/sterling/currency/yen/brokenbar/section
+/dieresis/copyright/ordfeminine/guillemotleft/logicalnot/hyphen/registered/macron
+/degree/plusminus/twosuperior/threesuperior/acute/mu/paragraph/periodcentered
+/cedilla/onesuperior/ordmasculine/guillemotright/onequarter/onehalf/threequarters/questiondown
+/Agrave/Aacute/Acircumflex/Atilde/Adieresis/Aring/AE/Ccedilla
+/Egrave/Eacute/Ecircumflex/Edieresis/Igrave/Iacute/Icircumflex/Idieresis
+/Eth/Ntilde/Ograve/Oacute/Ocircumflex/Otilde/Odieresis/multiply
+/Oslash/Ugrave/Uacute/Ucircumflex/Udieresis/Yacute/Thorn/germandbls
+/agrave/aacute/acircumflex/atilde/adieresis/aring/ae/ccedilla
+/egrave/eacute/ecircumflex/edieresis/igrave/iacute/icircumflex/idieresis
+/eth/ntilde/ograve/oacute/ocircumflex/otilde/odieresis/divide
+/oslash/ugrave/uacute/ucircumflex/udieresis/yacute/thorn/ydieresis
+]def/Courier findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F0 exch definefont pop
+/Courier-Bold findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F1 exch definefont pop
+/Courier-Oblique findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F2 exch definefont pop
+/Times-Roman findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F4 exch definefont pop
+/Times-Bold findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F5 exch definefont pop
+/Times-Italic findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F6 exch definefont pop
+/Helvetica findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F8 exch definefont pop
+/Helvetica-Bold findfont
+dup length dict begin{1 index/FID ne{def}{pop pop}ifelse}forall/Encoding fontencoding def currentdict end
+/F9 exch definefont pop
+%%BeginResource: procset htmldoc-page 1.8 15
+/BD{bind def}bind def
+/B{dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto closepath stroke}BD
+/C{setrgbcolor}BD
+/CM{concat}BD/F{dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto closepath fill}BD
+/FS{/hdFontSize exch def}BD/GS{gsave}BD/GR{grestore}BD/J{0 exch ashow}BD/L{0 rlineto stroke}BD/M{moveto}BD
+/S{show}BD/SF{findfont hdFontSize scalefont setfont}BD/SP{showpage}BD/T{translate}BD
+%%EndResource
+%%BeginResource: procset htmldoc-device 1.8 15
+
+%
+% The following procedures use setpagedevice, which is not supported by
+% Level 1 PostScript interpreters.  For these systems, make setpagedevice
+% a no-op.
+%
+
+languagelevel 1 eq { /setpagedevice {pop} BD } if
+
+%
+% trayMap
+%
+% The trayMap variable defines an array of tray positions that are
+% used when looking up the "MEDIA POSITION nnn" page comment.  The
+% array should be exactly 8 elements long.  Unavailable trays should
+% be set to -1.
+%
+
+/trayMap [-1 -1 -1 -1 -1 -1 -1 -1] def
+
+product (Xerox DocuPrint N4025 PS3) eq
+  { /trayMap [0 1 2 3 4 -1 -1 -1] def } if
+
+product (Xerox DocuPrint N2025 PS) eq
+  { /trayMap [0 1 2 3 -1 -1 -1 -1] def } if
+
+product (HP LaserJet 5Si/5Si MX PS) eq
+  { /trayMap [3 0 1 4 -1 -1 -1 -1] def } if
+
+product (HP LaserJet 2100 Series) eq
+  { /trayMap [3 0 1 -1 -1 -1 -1 -1] def } if
+
+product (Xerox Document Centre 220/230) eq
+  { /trayMap [1 2 3 4 -1 5 -1 -1] def } if
+
+product (Xerox Document Centre 332/340) eq
+  { /trayMap [1 2 3 4 -1 5 -1 -1] def } if
+
+%product (Insert ModelName string here) eq
+%  { /trayMap [-1 -1 -1 -1 -1 -1 -1 -1] def } if
+
+%
+% haveMediaColor
+%
+% The haveMediaColor variable defines whether a printer supports the
+% MediaColor attribute in the page device dictionary.
+%
+
+/haveMediaColor
+  product (Xerox Document Centre 220/230) eq
+  product (Xerox Document Centre 332/340) eq or
+%  product (Insert ModelName string here) eq or
+def
+
+%
+% haveMediaPosition
+%
+% The haveMediaPosition variable defines whether a printer supports
+% the MediaPosition attribute in the page device dictionary.
+%
+
+/haveMediaPosition
+  product (Xerox DocuPrint N2025 PS) eq
+  product (Xerox DocuPrint N4025 PS3) eq or
+  product (Xerox Document Centre 220/230) eq or
+  product (Xerox Document Centre 332/340) eq or
+  product (HP LaserJet 5Si/5Si MX PS) eq or
+  product (HP LaserJet 2100 Series) eq or
+%  product (Insert ModelName string here) eq or
+def
+
+%
+% haveMediaType
+%
+% The haveMediaType variable defines whether a printer supports
+% the MediaType attribute in the page device dictionary.
+%
+
+/haveMediaType
+  product (Xerox DocuPrint N2025 PS) eq
+  product (Xerox DocuPrint N4025 PS3) eq or
+  product (Xerox Document Centre 220/230) eq or
+  product (Xerox Document Centre 332/340) eq or
+  product (HP LaserJet 5Si/5Si MX PS) eq or
+%  product (Insert ModelName string here) eq or
+def
+
+%
+% haveDeferredMediaSelection
+%
+% The haveDeferredMediaSelection variable defines whether a printer supports
+% the DeferredMediaSelection attribute in the page device dictionary.
+%
+
+/haveDeferredMediaSelection
+  product (Xerox DocuPrint N2025 PS) eq
+  product (Xerox DocuPrint N4025 PS3) eq or
+  product (HP LaserJet 5Si/5Si MX PS) eq or
+%  product (Insert ModelName string here) eq or
+  not
+def
+
+%
+% haveManualFeed
+%
+% The haveManualFeed variable defines whether a printer supports
+% the ManualFeed attribute in the page device dictionary.
+%
+
+/haveManualFeed
+  product (Xerox DocuPrint N2025 PS) eq
+  product (Xerox DocuPrint N4025 PS3) eq or
+  product (HP LaserJet 5Si/5Si MX PS) eq or
+  product (HP LaserJet 2100 Series) eq or
+  product (Xerox Document Centre 220/230) eq or
+  product (Xerox Document Centre 332/340) eq or
+%  product (Insert ModelName string here) eq or
+  not
+def
+
+%
+% haveTraySwitch
+%
+% The haveTraySwitch variable defines whether a printer supports
+% the TraySwitch attribute in the page device dictionary.
+%
+
+/haveTraySwitch
+  product (Xerox DocuPrint N2025 PS) eq
+  product (Xerox DocuPrint N4025 PS3) eq or
+  product (Xerox Document Centre 220/230) eq or
+  product (Xerox Document Centre 332/340) eq or
+%  product (Insert ModelName string here) eq or
+  not
+def
+
+%
+% copies SetCopies -
+%
+% Set the number of copies to print.
+%
+
+/SetCopies {
+  % Set the number of copies of each page. For Level 1 printers, use the
+  % #copies variable; otherwise, use the NumCopies attribute in the
+  % page device dictionary...
+  languagelevel 1 eq
+  { /#copies 1 index def }
+  { << /NumCopies 2 index >> setpagedevice }
+  ifelse
+
+  % Discard the argument on the stack...
+  pop
+} BD
+
+%
+% duplex tumble SetDuplexMode -
+%
+% Set the duplexing mode; "duplex" and "tumble" are boolean values.
+%
+
+/SetDuplexMode {
+  % Build a page device dictionary with the Duplex and Tumble
+  % attributes...
+  <<
+    /Duplex 3 index
+    /Tumble 5 index
+  >>
+
+  % Register the new attributes...
+  setpagedevice
+
+  % Discard the arguments on the stack...
+  pop pop
+} BD
+
+%
+% string SetMediaColor -
+%
+% Set the media color for the output.
+%
+
+/SetMediaColor {
+  haveMediaType {
+    haveMediaColor {
+      % Build a page device dictionary with the MediaColor attribute set to
+      % the argument...
+      <<
+	/MediaColor 2 index
+      >>
+    } {
+      % Build a page device dictionary with the MediaType attribute set to
+      % "Color"...
+      <<
+	/MediaType (Color)
+      >>
+    } ifelse
+
+    % Register any new attributes...
+    setpagedevice
+  } if
+
+  % Discard the media color on the stack...
+  pop
+} BD
+
+%
+% number SetMediaPosition -
+%
+% Set the media position (tray) for the output.
+%
+
+/SetMediaPosition {
+  haveMediaPosition {
+    % Add any tray position offset to the tray number.
+    trayMap exch 1 sub get dup 0 ge
+    {
+      % Build a page device dictionary with the MediaPosition,
+      % DeferredMediaSelection, ManualFeed, and TraySwitch attributes...
+      <<
+	/MediaPosition 2 index
+	haveDeferredMediaSelection { /DeferredMediaSelection true } if
+	haveTraySwitch { /TraySwitch false } if
+	haveManualFeed { /ManualFeed false } if
+      >>
+
+      % Register the new attributes...
+      setpagedevice
+    }
+    { pop }
+    ifelse
+  } if
+
+  % Discard the media position on the stack...
+  pop
+} BD
+
+%
+% string SetMediaType -
+%
+% Set the media type for the output.  Use a null string to do auto selection.
+%
+
+/SetMediaType {
+  % Build a page device dictionary with the MediaPosition attribute...
+  <<
+    /MediaType 2 index
+  >>
+
+  % Register the new attribute...
+  setpagedevice
+
+  % Discard the media type on the stack...
+  pop
+} BD
+
+%
+% width height SetPageSize -
+%
+% Set the media size for the output.
+%
+
+/SetPageSize {
+  % Put the arguments in an array...
+  2 array astore
+
+  % Build a page device dictionary with the PageSize and ImageableArea
+  % attributes...
+  <<
+    /PageSize 2 index
+    /ImageableArea null
+  >>
+
+  % Register the new attributes...
+  setpagedevice
+
+  % Discard the size on the stack...
+  pop
+} BD
+
+%%EndResource
+%%EndProlog
+%%Page: title 1
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+20 FS/F9 SF 127.19 354.6 M(The PPR Hacker's Guide)S
+GR
+SP
+%%Page: 1 2
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+0 582.6 M 487.0 2.0 F
+20 FS/F9 SF 0 678 M(The PPR Hacker's Guide)S
+14 FS/F9 SF 0 646.8 M(David Chappell)S
+11 FS/F4 SF 0 619.8 M(Copyright \251 1995--2003 Trinity College Computing Center)S
+0 593.4 M(17 March 2003)S
+/F5 SF 0 565 M(Table of Contents)S
+/F6 SF 0 538.6 M(Configuration File Formats)S
+36 525.4 M(Format of a Printer Configuration File)S
+36 512.2 M(Format of a Group Configuration File)S
+0 499 M(Directories and Files)S
+36 485.8 M(The /var/spool/ppr/ Directory)S
+36 472.6 M(The /etc/ppr/ Directory)S
+36 459.4 M(The /usr/lib/ppr/ Directory)S
+36 446.2 M(The /usr/share/ppr/ Directory)S
+0 433 M(Requirements for an Interface)S
+36 419.8 M(The Parameters)S
+36 406.6 M(The Return Codes)S
+36 393.4 M(Interpretation of the Fifth Parameter)S
+0 380.2 M(Requirements for an Input Filter)S
+0 367 M(Fonts)S
+36 353.8 M(Font Substitution Configuration File)S
+36 340.6 M(MetaFont Modes Configuration File)S
+0 327.4 M(Protocol for Comunicating with pprd)S
+36 314.2 M(Accepting Jobs)S
+36 301 M(Reloading Configuration Files)S
+36 287.8 M(Yielding Information to ppop)S
+0 274.6 M(How Continuous Queue and Printer Status Display Works)S
+0 261.4 M(Requirements for a Responder)S
+0 248.2 M(Custom Hooks)S
+0 235 M(Plugin Raster Image Processors)S
+/F5 SF 0 208.6 M(Abstract)S
+/F4 SF 0 182.2 M(This document provides information of interest to those wishing to modify the PPR source code or to add)S
+0 169 M(plugin modules such as printer interface programs and programs that send messages to users.)S
+17 FS/F9 SF 0 136.6 M(Configuration File Formats)S
+11 FS/F4 SF 0 109 M(Configuration files which the system administrator is expected to modify directly are described within the)S
+0 95.8 M(reference manual. The files described in this section are modified automatically by programs such as ppad.)S
+0 82.6 M(That is why they are described here in the Hacker's Guide.)S
+/F8 SF 0 0 M(The PPR Hacker's Guide)S
+480.884 0 M(1)S
+GR
+SP
+%%Page: 2 3
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+14 FS/F9 SF 0 684 M(Format of a Printer Configuration File)S
+11 FS/F4 SF 0 657 M(Each file in the directory )S
+/F0 SF (/etc/ppr/printers/)S
+/F4 SF ( represents one printer. It is permissible to create and edit)S
+0 643.8 M(these files manually, however the command)S
+/F5 SF ( ppad)S
+/F4 SF ( has been provided to do this automatically.)S
+0 617.4 M(A new printer configuration file is created by the)S
+/F5 SF ( ppad interface)S
+/F4 SF ( command. The new configuration file is)S
+0 604.2 M(created by turning the arguments of the)S
+/F5 SF ( ppad interface)S
+/F4 SF ( command into a )S
+/F0 SF (Interface:)S
+/F4 SF ( and an )S
+/F0 SF (Address:)S
+/F4 SF 0 591 M(line and appending the file )S
+/F0 SF (/etc/ppr/newprn.conf)S
+/F4 SF (. The )S
+/F0 SF (newprn.conf)S
+/F4 SF ( file is normally created by the)S
+/F5 SF 0 577.8 M(ppad new alerts)S
+/F4 SF ( command.)S
+0 551.4 M(Any lines begining with )S
+/F0 SF (;)S
+/F4 SF ( or )S
+/F0 SF (#)S
+/F4 SF ( are comments. Blank lines are ignored. All other lines should begin with a)S
+0 538.2 M(keyword which is followed by one or more values. Only the )S
+/F0 SF (Bin:)S
+/F4 SF ( and )S
+/F0 SF (PPDOpt:)S
+/F4 SF ( lines should occur more)S
+0 525 M(than once. If any other line occurs multiple times, all but the last instance are ignored.)S
+0 498.6 M(Any line that begins with an unrecognized keyword is ignored. This is so that you can add lines of your own)S
+0 485.4 M(which will be understood and acted on by other programs. The program)S
+/F5 SF ( ppr2samba)S
+/F4 SF ( works on this principle.)S
+/F2 SF 0 459 M(Comment:)S
+55.55 459 M(string)S
+/F4 SF 36 445.8 M(This line contains a comment which describes the printer. The comment is displayed when the)S
+/F5 SF ( ppad)S
+36 432.6 M(show)S
+/F4 SF ( command is used to display the printer configuration. This line is optional.)S
+/F2 SF 0 406.2 M(Interface:)S
+68.75 406.2 M(interface)S
+/F4 SF 36 393 M(This line is required. It gives the name of the program which the spooler should invoke in order to)S
+36 379.8 M(make contact with the printer. If the)S
+/F2 SF 196.688 379.8 M(interface)S
+/F4 SF ( does not begin with a slash, then it refers to a)S
+36 366.6 M(subdirectory of the )S
+/F0 SF (/usr/lib/ppr/interfaces/)S
+/F4 SF ( directory. Common values for this line are)S
+/F0 SF 36 353.4 M(atalk)S
+/F4 SF (, )S
+/F0 SF (tcpip)S
+/F4 SF (, and )S
+/F0 SF (serial)S
+/F4 SF (.)S
+/F2 SF 0 327 M(Address:)S
+55.55 327 M(address_string)S
+/F4 SF 36 313.8 M(The address string is passed to the interface program as its second parameter. The proper format for)S
+36 300.6 M(this string depends on the interface. Reasonable values for use with the interfaces named in the above)S
+36 287.4 M(paragraph are )S
+/F0 SF (Mac Laser Printer: LaserWriter@MYZONE)S
+/F4 SF (,)S
+/F0 SF 36 274.2 M(smith.prn.myorg.org:9100)S
+/F4 SF (, and )S
+/F0 SF (/dev/ttys05)S
+/F4 SF (. If the address contains leading or trailing)S
+36 261 M(spaces it should be enclosed in double quotes. Technically, this line is not required, but the default)S
+36 247.8 M(address is the name of the printer which is unlikely to be useful.)S
+/F2 SF 0 221.4 M(Options:)S
+55.55 221.4 M(string)S
+/F4 SF 36 208.2 M(This line is optional. The value)S
+/F2 SF 175.634 208.2 M(string)S
+/F4 SF ( is passed to the interface as its third parameter.)S
+/F2 SF 0 181.8 M(PPDFile:)S
+55.55 181.8 M(filename)S
+/F4 SF 36 168.6 M(This line specifies the path and name of an Adobe Post Script Printer Description file which describes)S
+36 155.4 M(the printer. If the name does not begin with a slash, it referes to a file in the directory)S
+/F0 SF 36 142.2 M(/usr/lib/ppr/PPDFiles)S
+/F4 SF (. This line may not be required but it really ought to be present.)S
+/F2 SF 0 115.8 M(Alert:)S
+42.35 115.8 M(interval)S
+97.9 115.8 M(method)S
+140.25 115.8 M(address)S
+/F4 SF 36 102.6 M(This line is optional. If it is present, then messages will be sent to the designated person when faults)S
+36 89.4 M(occur on the printer.)S
+36 63 M(The integer)S
+/F2 SF 89.152 63 M(interval)S
+/F4 SF ( indicates how often these messages will be sent. For instance, if the value is)S
+/F0 SF 36 49.8 M(5)S
+/F4 SF (, then a message will be sent for every 5th fault.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Format of a Printer Configuration File)S
+480.884 0 M(2)S
+GR
+SP
+%%Page: 3 4
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 36 687 M(The)S
+/F2 SF 55.855 687 M(method)S
+/F4 SF ( parameter indicates the method by which the message should be sent. Currently, this)S
+36 673.8 M(parameter is ignored. Set it to )S
+/F0 SF (mail)S
+/F4 SF (.)S
+36 647.4 M(The)S
+/F2 SF 55.855 647.4 M(address)S
+/F4 SF ( indicates the person to whom the message should be sent. Since )S
+/F0 SF (mail)S
+/F4 SF ( is currently the)S
+36 634.2 M(only supported method, this should be a e-mail address.)S
+/F2 SF 0 607.8 M(FlagPages:)S
+68.75 607.8 M(integer)S
+117.7 607.8 M(integer)S
+/F4 SF 36 594.6 M(This line is optional. The first integer refers to banner pages, the second to trailer pages. Four different)S
+36 581.4 M(values are allowed. They are )S
+/F0 SF (0)S
+/F4 SF ( for 'never', )S
+/F0 SF (1)S
+/F4 SF ( for 'preferably not', )S
+/F0 SF (2)S
+/F4 SF ( for 'preferably yes', and )S
+/F0 SF (3)S
+/F4 SF ( for)S
+36 568.2 M('always'.)S
+/F2 SF 0 541.8 M(Feedback:)S
+62.15 541.8 M(boolean)S
+/F4 SF 36 528.6 M(This line is optional. It indicates whether or not the connexion to the printer allows it to send)S
+36 515.4 M(messages back to the spooler. There is a list of default values for all the interfaces supplied with PPR)S
+36 502.2 M(compiled into)S
+/F5 SF ( pprdrv)S
+/F4 SF (. \(This list is defined in )S
+/F0 SF (include/interfaces.h)S
+/F4 SF (.\) If this line is not present)S
+36 489 M(and the interface is not in the list, it is assumed to be )S
+/F0 SF (false)S
+/F4 SF (. Any instances of this line which occur)S
+36 475.8 M(before the )S
+/F0 SF (Interface:)S
+/F4 SF ( line are ignored.)S
+/F2 SF 0 449.4 M(JobBreak:)S
+62.15 449.4 M(integer)S
+/F4 SF 36 436.2 M(This line is optional. The integer is the code number of a job break method. This line is only)S
+36 423 M(necessary if a job break method other than the default for the interface is desired. Default job break)S
+36 409.8 M(numbers for the interfaces which come with PPR are defined in the source file)S
+/F0 SF 36 396.6 M(include/interfaces.h)S
+/F4 SF (. The meaning of the values in )S
+/F0 SF (interfaces.h)S
+/F4 SF ( can be understood by)S
+36 383.4 M(reading the)S
+/F5 SF ( ppad jobbreak)S
+/F4 SF ( section of the ppad\(8\) man page. Any instances of this line which occur)S
+36 370.2 M(before the )S
+/F0 SF (Interface:)S
+/F4 SF ( line are ignored.)S
+/F2 SF 0 343.8 M(Codes:)S
+42.35 343.8 M(integer)S
+/F4 SF 36 330.6 M(This line is optional. It indicates the range of character codes which the interface can transmit to the)S
+36 317.4 M(printer. The acceptable values are )S
+/F0 SF (1)S
+/F4 SF ( for Clean7Bit, )S
+/F0 SF (2)S
+/F4 SF ( for Clean8Bit, )S
+/F0 SF (3)S
+/F4 SF ( for Binary and )S
+/F0 SF (4)S
+/F4 SF ( for Binary if)S
+36 304.2 M(TBCP is used.)S
+/F2 SF 0 277.8 M(GrayOK:)S
+48.95 277.8 M(boolean)S
+/F4 SF 36 264.6 M(This line is optional. The default value is )S
+/F0 SF (true)S
+/F4 SF (. If this parameter is set to )S
+/F0 SF (false)S
+/F4 SF (, the printer will)S
+36 251.4 M(refuse to print any job which does not have )S
+/F0 SF (color)S
+/F4 SF ( in a )S
+/F0 SF (%%Requirements:)S
+/F4 SF ( line in its header. A)S
+/F0 SF 36 238.2 M(GrayOK:)S
+/F4 SF ( line can be used to prevent black-and-white or grayscale jobs from begin printed on an)S
+36 225 M(expensive colour printer.)S
+/F2 SF 0 198.6 M(Charge:)S
+48.95 198.6 M(money)S
+/F6 SF ( [)S
+/F2 SF (money)S
+/F6 SF (])S
+/F4 SF 36 185.4 M(This line is optional. If this line is present, then the printer becomes a protected printer. Each)S
+36 172.2 M(parameter)S
+/F2 SF 82.728 172.2 M(money)S
+/F4 SF ( will normally be a positive number with two decimal places. If both are )S
+/F0 SF (0.00)S
+/F4 SF (,)S
+36 159 M(then the printer is protected, but no actual charges are mode to the user's account. The first number is)S
+36 145.8 M(the amount that should be charged for each sheet of paper printed on both sides. The second is the)S
+36 132.6 M(amount that should be charged for each sheet printed on only one side. If the second number is)S
+36 119.4 M(missing it is assumed to be the same as the first.)S
+/F2 SF 0 93 M(OutputOrder:)S
+81.95 93 M(direction)S
+/F4 SF 36 79.8 M(This line is optional. If it is absent, it is assumed that direction is )S
+/F0 SF (Normal)S
+/F4 SF (. If direction is set to)S
+/F0 SF 36 66.6 M(Reverse)S
+/F4 SF (, the spooler will cause the pages to be printed in reverse order, if possible. The value of)S
+36 53.4 M(this line can be set with the command)S
+/F5 SF ( ppad outputorder printer Normal)S
+/F4 SF (,)S
+/F5 SF ( ppad outputorder)S
+36 40.2 M(printer Reverse)S
+/F4 SF (, or)S
+/F5 SF ( ppad outputorder printer ppd)S
+/F4 SF (. The command)S
+/F5 SF ( ppad outputorder printer ppd)S
+/F4 SF 36 27 M(deletes any )S
+/F0 SF (OutputOrder:)S
+/F4 SF ( line which may exist.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Format of a Printer Configuration File)S
+480.884 0 M(3)S
+GR
+SP
+%%Page: 4 5
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F2 SF 0 687 M(Bin:)S
+29.15 687 M(binname)S
+/F4 SF 36 673.8 M(The)S
+/F2 SF 55.855 673.8 M(binname)S
+/F4 SF ( parameter is the bin name as it appears in a )S
+/F0 SF (*InputSlot)S
+/F4 SF ( line of the PPD file.)S
+36 660.6 M(Common values are )S
+/F0 SF (Upper)S
+/F4 SF (, )S
+/F0 SF (Lower)S
+/F4 SF (, and )S
+/F0 SF (Cassette)S
+/F4 SF (. If automatic bin selection and media handling)S
+36 647.4 M(are desired, there should be one )S
+/F0 SF (Bin:)S
+/F4 SF ( line for each installed bin. Removing all the )S
+/F0 SF (Bin:)S
+/F4 SF ( lines)S
+36 634.2 M(disables automatic bin selection and media handling.)S
+/F2 SF 0 607.8 M(DefFiltOpts:)S
+81.95 607.8 M(options)S
+/F4 SF 36 594.6 M(This line is optional. If present, it contains input filter options in the form of name-value pairs. \(If the)S
+36 581.4 M(user employs one or more )S
+/F0 SF (-o)S
+/F4 SF ( switches when submitting a job with)S
+/F5 SF ( ppr)S
+/F4 SF (, then the argument of each )S
+/F0 SF (-o)S
+/F4 SF 36 568.2 M(switch is appended to this list. Thus, )S
+/F0 SF (-o)S
+/F4 SF ( switches can be used to override settings in this list.\) This)S
+36 555 M(line is automatically updated whenever the)S
+/F5 SF ( ppad ppd)S
+/F4 SF ( command is used to select a new PPD file or)S
+36 541.8 M(the)S
+/F5 SF ( ppad ppdopts)S
+/F4 SF ( command is used to change the PPD options. An update may be forced at any time)S
+36 528.6 M(with the)S
+/F5 SF ( ppad deffiltopts)S
+/F4 SF ( command.)S
+/F2 SF 0 502.2 M(Switchset:)S
+68.75 502.2 M(switch_description)S
+/F4 SF 36 489 M(This line is optional. If present, it contains a compressed description of the switch settings which were)S
+36 475.8 M(saved with the)S
+/F5 SF ( ppad switchset)S
+/F4 SF ( command.)S
+/F2 SF 0 449.4 M(PassThru:)S
+62.15 449.4 M(typelist)S
+/F4 SF 36 436.2 M(This line is optional. If present, it contains a space separated list of file types which should be passed)S
+36 423 M(directly through to the printer.)S
+/F2 SF 0 396.6 M(PagesLimit:)S
+75.35 396.6 M(integer)S
+/F4 SF 36 383.4 M(This line is optional. If present it indicates the maximum number of pages this printer is allowed to)S
+36 370.2 M(print in a single job. Jobs with more pages than the number indicated are rejected. If the job was)S
+36 357 M(submitted to a group, it may be printed on another member of the group. If no printer will print it,)S
+36 343.8 M(then it is arrested.)S
+36 317.4 M(This line may be edited with the)S
+/F5 SF ( ppad pageslimit)S
+/F4 SF ( command.)S
+/F2 SF 0 291 M(PageCountQuery:)S
+101.75 291 M(integer)S
+/F4 SF 36 277.8 M(This line can be used to enable pair of queries which fetch the printers lifetime page count before and)S
+36 264.6 M(after the printing of the job \(exclusive of banner and trailer pages\).)S
+36 238.2 M(The information obtained through these queries can be logged. See Section ???.)S
+36 211.8 M(If this line is absent or the)S
+/F2 SF 153.018 211.8 M(integer)S
+/F4 SF ( is 0, then this feature is disabled.)S
+36 185.4 M(If the value is 1, then then the PostScript code)S
+/F5 SF ( statusdict /pagecount get exec ==)S
+/F4 SF ( is used to get the)S
+36 172.2 M(page count. No attempt is made to make sure that the print engine has come to a stop and the printer)S
+36 159 M(has updated the count before making the query. On some printers this does not cause a problem)S
+36 145.8 M(because the page count is updated imediately. On others it may be solved by using the )S
+/F0 SF (pjl)S
+/F4 SF ( or)S
+/F0 SF 36 132.6 M(signal/pjl)S
+/F4 SF ( jobbreak method which causes PPR to wait until all of the pages have hit the output)S
+36 119.4 M(bin before considering the job complete.)S
+36 93 M(In the future, additional values for this parameter may be defined. These additional values will use)S
+36 79.8 M(different techniques to obtain the page count.)S
+/F2 SF 0 53.4 M(Commentator:)S
+81.95 53.4 M(number name address options)S
+/F4 SF 36 40.2 M(A printer configuration file may have zero or more of these lines. Their purpose is explained in)S
+36 27 M(Appendix ???.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Format of a Printer Configuration File)S
+480.884 0 M(4)S
+GR
+SP
+%%Page: 5 6
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F2 SF 0 687 M(PPDOpt:)S
+48.95 687 M(option value)S
+/F6 SF ( \()S
+/F2 SF (description)S
+/F6 SF (\))S
+/F4 SF 36 673.8 M(A printer configuration file may have zero or more of these lines. Each line describes the setting of)S
+36 660.6 M(the options listed in the PPD file. These settings generally describe optional equipment which may be)S
+36 647.4 M(installed in or attatched to the printer such as additional paper trays or duplex attachements. The)S
+/F2 SF 36 634.2 M(option)S
+/F4 SF ( is the option name from the PPD file, without the translation string \(the part which may)S
+36 621 M(follow a slash\). The)S
+/F2 SF 126.123 621 M(value)S
+/F4 SF ( is one of the possible option values listed in the PPD file, again without)S
+36 607.8 M(the translation string. The description is formed by combining the translation strings for the option)S
+36 594.6 M(and the value. \(Option settings and the related terminology are explained in Adobe's PostScript Printer)S
+36 581.4 M(Description File Format Specification.\) These lines can be generated automatically with the)S
+/F5 SF ( ppad)S
+36 568.2 M(ppdopts)S
+/F4 SF ( command.)S
+/F2 SF 0 541.8 M(ppr2samba:)S
+68.75 541.8 M(include)S
+117.7 541.8 M(prototype)S
+/F4 SF 36 528.6 M(Used by)S
+/F5 SF ( ppr2samba)S
+/F4 SF (. See the man page ppr2samba\(8\).)S
+/F2 SF 0 502.2 M(ppr2samba-drivername:)S
+141.35 502.2 M(name)S
+/F4 SF 36 489 M(Used by)S
+/F5 SF ( ppr2samba)S
+/F4 SF (. See the man page ppr2samba\(8\).)S
+/F2 SF 0 462.6 M(ms-driver-name:)S
+101.75 462.6 M(name)S
+/F4 SF 36 449.4 M(Formerly used by)S
+/F5 SF ( ppr2samba)S
+/F4 SF (. See the man page ppr2samba\(8\).)S
+14 FS/F9 SF 0 420 M(Format of a Group Configuration File)S
+11 FS/F4 SF 0 393 M(Each file in the )S
+/F0 SF (/etc/ppr/groups/)S
+/F4 SF ( directory represents a group. It is permissible to create and edit these)S
+0 379.8 M(files manually, however it is generally more convient to use the command)S
+/F5 SF ( ppad)S
+/F4 SF ( to do it automatically. The)S
+/F0 SF 0 366.6 M(Printer:)S
+/F4 SF ( line is the only one which should appear more than once. If any other line occurs more than once,)S
+0 353.4 M(all but the last instance are ignored. Lines with )S
+/F0 SF (;)S
+/F4 SF ( or )S
+/F0 SF (#)S
+/F4 SF ( in the first column are comments. The remaining lines)S
+0 340.2 M(are of two types:)S
+/F2 SF 0 313.8 M(Comment:)S
+55.55 313.8 M(string)S
+/F4 SF 36 300.6 M(This line contains a comment describing the group. This comment is displayed by the)S
+/F5 SF ( ppad group)S
+36 287.4 M(show)S
+/F4 SF ( command. This line is optional.)S
+/F2 SF 0 261 M(Printer:)S
+55.55 261 M(name)S
+/F4 SF 36 247.8 M(The)S
+/F2 SF 55.855 247.8 M(name)S
+/F4 SF ( is the name a printer that should be a member of the group. There should be one line for)S
+36 234.6 M(each group member.)S
+/F2 SF 0 208.2 M(Rotate:)S
+48.95 208.2 M(boolean)S
+/F4 SF 36 195 M(This value indicates if the spooler should attempt to distribute the load evenly among the printers. If it)S
+36 181.8 M(is )S
+/F0 SF (False)S
+/F4 SF (, the spooler will always take the first idle printer in the group. If it is )S
+/F0 SF (True)S
+/F4 SF (, the spooler will)S
+36 168.6 M(attempt to use each printer in turn. The default is )S
+/F0 SF (True)S
+/F4 SF (.)S
+/F2 SF 0 142.2 M(DefFiltOpts:)S
+81.95 142.2 M(options)S
+/F4 SF 36 129 M(This line is optional. If present, it contains some name-value pairs to be prepended to any the user)S
+36 115.8 M(supplies with)S
+/F5 SF ( ppr)S
+/F4 SF ('s)S
+/F5 SF ( -o)S
+/F4 SF ( switch. This line will be automatically updated by)S
+/F5 SF ( ppad)S
+/F4 SF ( whenever a group)S
+36 102.6 M(member is added or deleted.)S
+/F2 SF 0 76.2 M(Switchset:)S
+68.75 76.2 M(switch_description)S
+/F4 SF 36 63 M(If this line is present, it contains a compress representation if the switches saved with the)S
+/F5 SF ( ppad group)S
+36 49.8 M(switchset)S
+/F4 SF ( command.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Format of a Group Configuration File)S
+480.884 0 M(5)S
+GR
+SP
+%%Page: 6 7
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F2 SF 0 687 M(PassThru:)S
+62.15 687 M(type_list)S
+/F4 SF 36 673.8 M(This line is optional. If present, it contains a space separated list of file types which should be passed)S
+36 660.6 M(directly through to the printer.)S
+/F2 SF 0 634.2 M(ppr2samba:)S
+68.75 634.2 M(include)S
+117.7 634.2 M(prototype)S
+/F4 SF 36 621 M(Used by ppr2samba. See the man page ppr2samba\(8\).)S
+17 FS/F9 SF 0 588.6 M(Directories and Files)S
+11 FS/F4 SF 0 561 M(This section describes the directory structure found within PPR's home directory \()S
+/F0 SF (/usr/lib/ppr/)S
+/F4 SF (\), in its)S
+0 547.8 M(spooling directory, \()S
+/F0 SF (/var/spool/ppr/)S
+/F4 SF (\) and in its configuration directory \()S
+/F0 SF (/etc/ppr/)S
+/F4 SF (\).)S
+14 FS/F9 SF 0 518.4 M(The )S
+/F1 SF (/var/spool/ppr/)S
+/F9 SF ( Directory)S
+11 FS/F9 SF 0 491.4 M(The )S
+/F1 SF (/var/spool/ppr/queue/)S
+/F9 SF ( Directory)S
+/F4 SF 0 465 M(The )S
+/F0 SF (/var/spool/ppr/queue/)S
+/F4 SF ( directory contains one file for each print job currently in the queue. Each)S
+0 451.8 M(file name is the same as the queue id of the job is describes. These files are created by the program)S
+/F5 SF ( ppr)S
+/F4 SF ( and)S
+0 438.6 M(removed by the print daemon)S
+/F5 SF ( pprd)S
+/F4 SF ( when the job has been printed or is canceled.)S
+/F9 SF 0 412.2 M(The )S
+/F1 SF (/var/spool/ppr/jobs/)S
+/F9 SF ( Directory)S
+/F4 SF 0 385.8 M(The )S
+/F0 SF (/var/spool/ppr/jobs/)S
+/F4 SF ( directory contains three to five files for each job currently in the queue.)S
+0 359.4 M(The first part of each file name is the queue id of the job. The file whose name ends in )S
+/F0 SF (-comments)S
+/F4 SF ( contains)S
+0 346.2 M(any header and trailer comment lines which have not been removed and represented by parameters in the file)S
+0 333 M(in the queue directory.)S
+0 306.6 M(The file whose name ends in )S
+/F0 SF (-pages)S
+/F4 SF ( contains the text of the document default section, if it exists, and a list)S
+0 293.4 M(of the pages in the document. The record for each page includes the offset in the )S
+/F0 SF (-text)S
+/F4 SF ( file at which it begins)S
+0 280.2 M(and any page header and trailer comments for that page.)S
+0 253.8 M(The file whose name ends in )S
+/F0 SF (-text)S
+/F4 SF ( contains most of the text of the job. If the )S
+/F0 SF (-S true)S
+/F4 SF ( switch was used)S
+0 240.6 M(when)S
+/F5 SF ( ppr)S
+/F4 SF ( was invoked, then resources will be missing from this file, having been stript out and replaced by)S
+0 227.4 M(comments which will later be used to put them back.)S
+0 201 M(The files with names ending in )S
+/F0 SF (-log)S
+/F4 SF ( contain the print job logs. If)S
+/F5 SF ( ppr)S
+/F4 SF ( was invoked with the )S
+/F0 SF (-w log)S
+/F4 SF ( switch)S
+0 187.8 M(then any warnings will be in this file. Any text received from the printer, including printer error messages,)S
+0 174.6 M(will also be in this file. Messages which explain why the job was routed away from a particular printer will be)S
+0 161.4 M(in this file, but each line of such messages will begin with a "+". Whenever a banner or trailer page is printed,)S
+0 148.2 M(the contents of the log file is printed and the log file is deleted.)S
+/F9 SF 0 121.8 M(The )S
+/F1 SF (/var/spool/ppr/printers/alerts/)S
+/F9 SF ( Directory)S
+/F4 SF 0 95.4 M(Each time a fault message is generated for a printer, it is appended to a file in this directory. There is one file)S
+0 82.2 M(for each printer. If the file is more than one hour old, the file is truncated to zero length before writing the new)S
+0 69 M(alert instead of appending. This ensures that only recent messages will be sent to the operator.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Directories and Files)S
+480.884 0 M(6)S
+GR
+SP
+%%Page: 7 8
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F9 SF 0 687 M(The )S
+/F1 SF (/var/spool/ppr/printers/status/)S
+/F9 SF ( Directory)S
+/F4 SF 0 660.6 M(This file may contain one file for each printer. If present, the file contains the last status message received)S
+0 647.4 M(from the printer.)S
+/F9 SF 0 621 M(The )S
+/F1 SF (/var/spool/ppr/logs/)S
+/F9 SF ( Directory)S
+/F4 SF 0 594.6 M(This directory contains log files. Error messages may be written in these log files when PPR component fail.)S
+0 581.4 M(If this directory contains the file )S
+/F0 SF (printlog)S
+/F4 SF (, PPR will append a line for each file printed. \(See Appendix)S
+0 568.2 M(???.\))S
+/F9 SF 0 541.8 M(The )S
+/F1 SF (/etc/ppr/)S
+/F9 SF ( Directory)S
+/F4 SF 0 515.4 M(This directory contains a number of configuration files. In also contains subdirectories which will be)S
+0 502.2 M(described in later sections.)S
+0 475.8 M(The file )S
+/F0 SF (papsrv.conf)S
+/F4 SF ( is descibed in the papsrv.conf\(5\) man page.)S
+0 449.4 M(The purpose of )S
+/F0 SF (newprn.conf)S
+/F4 SF ( is explained in Appendix Section , \34Format of a Printer Configuration)S
+0 436.2 M(File\35.)S
+0 409.8 M(The file )S
+/F0 SF (smb-include.conf)S
+/F4 SF ( is a segment of Samba configuration file. It is generated by the program)S
+/F5 SF 0 396.6 M(ppr2samba)S
+/F4 SF (.)S
+0 370.2 M(The file )S
+/F0 SF (charge_users.db)S
+/F4 SF ( is the user charge accounts database. The program)S
+/F5 SF ( ppuser)S
+/F4 SF ( can be used to read)S
+0 357 M(and modify this file.)S
+0 330.6 M(The documentation for the file )S
+/F0 SF (lw-messages.conf)S
+/F4 SF ( can be found in )S
+/F0 SF (lw-messages.conf.sample)S
+/F4 SF (.)S
+0 304.2 M(The file )S
+/F0 SF (media.db)S
+/F4 SF ( is the list of known media types. It is consulted by)S
+/F5 SF ( ppr)S
+/F4 SF ( and)S
+/F5 SF ( pprdrv)S
+/F4 SF (. It may be read and)S
+0 291 M(modified by the)S
+/F5 SF ( ppad media)S
+/F4 SF ( series of commands.)S
+14 FS/F9 SF 0 261.6 M(The )S
+/F1 SF (/etc/ppr/)S
+/F9 SF ( Directory)S
+11 FS/F9 SF 0 234.6 M(The )S
+/F1 SF (/etc/ppr/printers/)S
+/F9 SF ( Directory)S
+/F4 SF 0 208.2 M(There is one file in this directory for each printer. Each file has the same name as the printer it describes. The)S
+0 195 M(format of one of these files is described in Appendix Section , \34Format of a Printer Configuration File\35.)S
+/F9 SF 0 168.6 M(The )S
+/F1 SF (/etc/ppr/groups/)S
+/F9 SF ( Directory)S
+/F4 SF 0 142.2 M(There is one file in this directory for each group. Each file has the same name as the group it describes. The)S
+0 129 M(format of these files is described in Appendix Section , \34Format of a Group Configuration File\35.)S
+/F9 SF 0 102.6 M(The )S
+/F1 SF (/etc/ppr/mounted/)S
+/F9 SF ( Directory)S
+/F4 SF 0 76.2 M(This directory contains one file for each printer. Each file contains a list of a printer's bins and the medium)S
+0 63 M(mounted on each bin. This file is created by the main print daemon)S
+/F5 SF ( pprd)S
+/F4 SF (. When)S
+/F5 SF ( pprd)S
+/F4 SF ( starts up it looks in this)S
+0 49.8 M(directory to determine what media was mounted last time it was running. It automatically re-mounts all those)S
+0 36.6 M(media.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(The /var/spool/ppr/printers/status/ Directory)S
+480.884 0 M(7)S
+GR
+SP
+%%Page: 8 9
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 0 687 M(The program)S
+/F5 SF ( pprdrv)S
+/F4 SF ( also uses this file in order to select bins for printing banner pages and to automatically)S
+0 673.8 M(select bins for print jobs according to their required media.)S
+14 FS/F9 SF 0 644.4 M(The )S
+/F1 SF (/usr/lib/ppr/)S
+/F9 SF ( Directory)S
+11 FS/F9 SF 0 617.4 M(The )S
+/F1 SF (/usr/lib/ppr/bin/)S
+/F9 SF ( Directory)S
+/F4 SF 0 591 M(This directory contains the program)S
+/F5 SF ( ppr)S
+/F4 SF ( which submits jobs, various utility programs such as)S
+/F5 SF ( ppop)S
+/F4 SF ( and)S
+/F5 SF ( ppad)S
+/F4 SF (,)S
+0 577.8 M(the PPR daemons)S
+/F5 SF ( pprd)S
+/F4 SF (, and the)S
+/F5 SF ( papsrv)S
+/F4 SF (.)S
+/F9 SF 0 551.4 M(The )S
+/F1 SF (/usr/lib/ppr/lib/)S
+/F9 SF ( Directory)S
+/F4 SF 0 525 M(This directory contains)S
+/F5 SF ( pprdrv)S
+/F4 SF ( and as well as other programs a user or administrator wouldn't normally)S
+0 511.8 M(execute directly. It also contains some configuration files which even a system administrator wouldn't)S
+0 498.6 M(ordinarily modify. These files would be modified by people who are creating new components for PPR.)S
+0 472.2 M(The documenation for the file file )S
+/F0 SF (lw-messages.conf)S
+/F4 SF ( is in the file itself.)S
+0 445.8 M(The file )S
+/F0 SF (mfmodes.conf)S
+/F4 SF ( is used by)S
+/F5 SF ( ppad)S
+/F4 SF ( when determining the default filter options for a printer or group.)S
+0 432.6 M(The format of this file is described in Section ???.)S
+0 406.2 M(The file )S
+/F0 SF (fontsub.conf)S
+/F4 SF ( is used to find substitutes for missing fonts. It is described in Section , \34Font)S
+0 393 M(Substitution Configuration File\35.)S
+/F9 SF 0 366.6 M(The )S
+/F1 SF (/usr/lib/ppr/interfaces/)S
+/F9 SF ( Directory)S
+/F4 SF 0 340.2 M(Each file in this directory is a program which is responsible for making contact with any printer which has a)S
+0 327 M(particular kind of interface. For instance, )S
+/F0 SF (interfaces/atalk)S
+/F4 SF ( is used to communicate with printers)S
+0 313.8 M(connected through Apple's Printer Access Protocol. The requirements imposed on such an interface program)S
+0 300.6 M(are described in Appendix Section , \34Requirements for an Interface\35.)S
+/F9 SF 0 274.2 M(The )S
+/F1 SF (/usr/lib/ppr/responders/)S
+/F9 SF ( Directory)S
+/F4 SF 0 247.8 M(Each file in the )S
+/F0 SF (responders/)S
+/F4 SF ( directory is a program which can be used to attempt to send a message to the)S
+0 234.6 M(user who submitted the job. A responder program is selected at the time the user invokes)S
+/F5 SF ( ppr)S
+/F4 SF (, by using the )S
+/F0 SF (-m)S
+/F4 SF 0 221.4 M(switch. The parameter for the )S
+/F0 SF (-m)S
+/F4 SF ( switch is the name of the program in the )S
+/F0 SF (responders/)S
+/F4 SF ( directory which)S
+0 208.2 M(should be used. If the )S
+/F0 SF (-m)S
+/F4 SF ( switch is not used, the default responder, )S
+/F0 SF (write)S
+/F4 SF (, is used. \(You can change the)S
+0 195 M(default by setting the environment variable )S
+/F0 SF (PPR_RESPONDER)S
+/F4 SF (.\) The manner in which a responder is invoked)S
+0 181.8 M(is described in Appendix Section , \34Requirements for a Responder\35.)S
+/F9 SF 0 155.4 M(The )S
+/F1 SF (/usr/lib/ppr/filters/)S
+/F9 SF ( Directory)S
+/F4 SF 0 129 M([This section hasn't been written yet.])S
+/F9 SF 0 102.6 M(The )S
+/F1 SF (/usr/lib/ppr/commentators/)S
+/F9 SF ( Directory)S
+/F4 SF 0 76.2 M([This section hasn't been written yet.])S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(The /usr/lib/ppr/ Directory)S
+480.884 0 M(8)S
+GR
+SP
+%%Page: 9 10
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F9 SF 0 687 M(The )S
+/F1 SF (/usr/lib/ppr/cgi-bin/)S
+/F9 SF ( Directory)S
+/F4 SF 0 660.6 M([This section hasn't been written yet.])S
+/F9 SF 0 634.2 M(The )S
+/F1 SF (/usr/lib/ppr/fixup/)S
+/F9 SF ( Directory)S
+/F4 SF 0 607.8 M([This section hasn't been written yet.])S
+14 FS/F9 SF 0 578.4 M(The )S
+/F1 SF (/usr/share/ppr/)S
+/F9 SF ( Directory)S
+11 FS/F9 SF 0 551.4 M(The )S
+/F1 SF (/usr/share/ppr/cache/)S
+/F9 SF ( Directory)S
+/F4 SF 0 525 M([This section hasn't been written yet.])S
+/F9 SF 0 498.6 M(The )S
+/F1 SF (/usr/share/ppr/www/)S
+/F9 SF ( Directory)S
+/F4 SF 0 472.2 M([This section hasn't been written yet.])S
+/F9 SF 0 445.8 M(The )S
+/F1 SF (/usr/share/ppr/fonts/)S
+/F9 SF ( Directory)S
+/F4 SF 0 419.4 M([This section hasn't been written yet.])S
+/F9 SF 0 393 M(The )S
+/F1 SF (/usr/share/ppr/man/)S
+/F9 SF ( Directory)S
+/F4 SF 0 366.6 M([This section hasn't been written yet.])S
+/F9 SF 0 340.2 M(The )S
+/F1 SF (/usr/share/ppr/PPDFiles/)S
+/F9 SF ( Directory)S
+/F4 SF 0 313.8 M(This is the default location for PPD files. It contains a collection of PPD files for common printers. Most of)S
+0 300.6 M(these were provided by the manufacturers or by Adobe)S
+8 FS/F4 SF 241.934 305.1 M([)S
+(1])S
+11 FS/F4 SF 251.262 300.6 M( but a few are part of PPR.)S
+/F9 SF 0 274.2 M(The )S
+/F1 SF (/usr/share/ppr/locale/)S
+/F9 SF ( Directory)S
+/F4 SF 0 247.8 M([This section hasn't been written yet.])S
+/F9 SF 0 221.4 M(The )S
+/F1 SF (/usr/share/ppr/speach/)S
+/F9 SF ( Directory)S
+/F4 SF 0 195 M([This section hasn't been written yet.])S
+17 FS/F9 SF 0 162.6 M(Requirements for an Interface)S
+11 FS/F4 SF 0 135 M(This appendix provides the information you will need to write a PPR printer interface program. An interface is)S
+0 121.8 M(a program, possibly a shell script, which takes the text of the print job from standard input and sends it to the)S
+0 108.6 M(printer. Errors, such as PostScript error messages, should be sent to stdout or stderr.)S
+14 FS/F9 SF 0 79.2 M(The Parameters)S
+11 FS/F4 SF 0 52.2 M(There are 10 parameters in all, but most interfaces ignore all but the first two or three. There were 8)S
+0 39 M(parameters in version 1.31. In version 1.32 there are 10. The order of parameters 1-3 did not change but the)S
+0 25.8 M(order of parameters 4-9 did changed.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(The /usr/lib/ppr/cgi-bin/ Directory)S
+480.884 0 M(9)S
+GR
+SP
+%%Page: 10 11
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 0 687 M(The interface is invoked with the first parameter set to the name of the printer. The interface should use this)S
+0 673.8 M(name when posting alerts using either the alert\(\) function in libppr.a or lib/alert.)S
+0 647.4 M(The second parameter is set to the string following the )S
+/F0 SF (Address:)S
+/F4 SF ( keyword in the printer configuration file or)S
+0 634.2 M(to the printer name if there is no address line. \(That last feature is a holdover from very old versions of PPR.)S
+0 621 M(Printer configuration files created by)S
+/F5 SF ( ppad)S
+/F4 SF ( always have )S
+/F0 SF (Address:)S
+/F4 SF ( lines.\))S
+0 594.6 M(The third parameter is set to the string following the )S
+/F0 SF (Options:)S
+/F4 SF ( keyword in the printer config uration file.)S
+0 581.4 M(This will be zero or more space separated name=value pairs.)S
+0 555 M(The fourth parameter is the value from the printer configuration file's )S
+/F0 SF (JobBreak:)S
+/F4 SF ( line. This value is a small)S
+0 541.8 M(integer. The possible values are defined in )S
+/F0 SF (include/interface.h)S
+/F4 SF (.)S
+0 515.4 M(The fifth is the value from the printer configuration file's )S
+/F0 SF (Feedback:)S
+/F4 SF ( line. It is zero if the printer is)S
+0 502.2 M(incapable of sending data back to the computer running PPR over the communications line, non-zero if it is)S
+0 489 M(capable. The )S
+/F0 SF (Feedback:)S
+/F4 SF ( line is set with the)S
+/F5 SF ( ppad feedback)S
+/F4 SF ( command.)S
+0 462.6 M(The sixth parameter is the value from the printer configuration file's )S
+/F0 SF (Codes:)S
+/F4 SF ( line. The value is a small)S
+0 449.4 M(integer. The possible values are defined in )S
+/F0 SF (include/interface.h)S
+/F4 SF (.)S
+0 423 M(The seventh parameter is set to the name of the job. \(For example, )S
+/F0 SF (mouse:chipmunk-148.0\(mouse\))S
+/F4 SF (.)S
+0 409.8 M(This will not generally be used. The)S
+/F5 SF ( lpr)S
+/F4 SF ( interface passes this information on to the remote system.)S
+0 383.4 M(The eight parameter is set the the text of the %%Routing: comment in the print job. If the %%Routing:)S
+0 370.2 M(comment is absent, then the fourth parameter is blank. This parameter will generally be ignored. If a fax)S
+0 357 M(interface is every written it will read the telephone number from this parameter.)S
+0 330.6 M(The ninth parameter is the text of the )S
+/F0 SF (%%For:)S
+/F4 SF ( comment in the print job. \(The )S
+/F0 SF (%%For:)S
+/F4 SF ( line in the job as sent)S
+0 317.4 M(to the printer which is not necessarily the same as the )S
+/F0 SF (%%For:)S
+/F4 SF ( line in the input file.\) If this information is)S
+0 304.2 M(unavailable, the field is blank. The)S
+/F5 SF ( lpr)S
+/F4 SF ( interface passes this on to the remote system.)S
+0 277.8 M(The tenth parameter indicates the type of the file on stdin, that is, the file which the interface program is going)S
+0 264.6 M(to transmit to the printer. Normally this parameter is an empty string, which indicates that the file is in)S
+0 251.4 M(PostScript format.)S
+0 225 M(If passthru mode is in effect \(see)S
+/F5 SF ( ppad passthru)S
+/F4 SF ( and)S
+/F5 SF ( ppad group passthru)S
+/F4 SF (\), that is if the file to be)S
+0 211.8 M(transmitted to the printer is not a PostScript file, then this parameter will be the name of the file type, such as)S
+/F0 SF 0 198.6 M(pcl)S
+/F4 SF ( or )S
+/F0 SF (pdf)S
+/F4 SF (. \(The file type names which appear in this parameter are the same names as are used with the)S
+/F5 SF ( ppr)S
+0 185.4 M(-T)S
+/F4 SF ( switch. A non-empty tenth parameter)S
+/F6 SF ( does not)S
+/F4 SF ( necessarily indicate that a)S
+/F5 SF ( -T)S
+/F4 SF ( switch was used.\))S
+0 159 M(Also, if transparent mode is in effect \(see)S
+/F5 SF ( ppr -H transparent)S
+/F4 SF (\), then this parameter will contain a space)S
+0 145.8 M(separated list of the filters which would be required \(and may actually have been invoked\) to convert the input)S
+0 132.6 M(file to PostScript. Uncompression with)S
+/F5 SF ( uncompress)S
+/F4 SF ( and)S
+/F5 SF ( gunzip)S
+/F4 SF ( are indicated by the strings )S
+/F0 SF (uncompress)S
+/F4 SF 0 119.4 M(and )S
+/F0 SF (gunzip)S
+/F4 SF ( respectively. Here are some examples: if the input file is already PostScript, then this parameter)S
+0 106.2 M(will be empty. If the file is PCL data, then this paramater will be )S
+/F0 SF (pcl)S
+/F4 SF (. If the file is)S
+/F5 SF ( gzip)S
+/F4 SF ( compressed)S
+0 93 M(PostScript, then this parameter will be )S
+/F0 SF (gunzip)S
+/F4 SF (. If the file is)S
+/F5 SF ( gzip)S
+/F4 SF ( compressed PCL, then this parameter will)S
+0 79.8 M(be )S
+/F0 SF (gunzip pcl)S
+/F4 SF (.)S
+0 53.4 M(The various Ghostscript interfaces examine the value of this 10th parameter, and if it is not empty, remove)S
+0 40.2 M(Ghostscript from the pipeline.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(The /usr/lib/ppr/cgi-bin/ Directory)S
+474.768 0 M(10)S
+GR
+SP
+%%Page: 11 12
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+14 FS/F9 SF 0 684 M(The Return Codes)S
+11 FS/F4 SF 0 657 M(The exit codes which interface programs should use are defined in )S
+/F0 SF (include/interface.h)S
+/F4 SF ( and)S
+/F0 SF 0 643.8 M(/lib/interface.sh)S
+/F4 SF (.)S
+0 617.4 M(If the interface prints the job successfully, it should return an exit code of)S
+/F5 SF ( EXIT_PRINTED)S
+/F4 SF (.)S
+0 591 M(If there was a printer error, the interface should exit with code)S
+/F5 SF ( EXIT_PRNERR)S
+/F4 SF ( and the printer will be placed)S
+0 577.8 M(in fault-auto-retry mode.)S
+0 551.4 M(If the printer error was caused by a circumstance which will not disappear spontainiously, such as a)S
+0 538.2 M(syntactically invalid printer address, then the interface should return)S
+/F5 SF ( EXIT_PRNERR_NORETRY)S
+/F4 SF ( and the)S
+0 525 M(printer will be placed in fault-no-auto-retry mode.)S
+0 498.6 M(If a PostScript error occured in the job and the interface detects it it should use the code)S
+/F5 SF ( EXIT_JOBERR)S
+/F4 SF (.)S
+0 485.4 M(Generally the interface will leave the job of detecting PostScript errors to)S
+/F5 SF ( pprdrv)S
+/F4 SF ( which examines the)S
+0 472.2 M(messages received from the printer.)S
+0 445.8 M(If the interface program catches a signal such as SIGTERM, it should exit with code)S
+/F5 SF ( EXIT_SIGNAL)S
+/F4 SF ( at the)S
+0 432.6 M(end of the signal handler function.)S
+0 406.2 M(If no printer error occured but the printer was busy or off line, the interface should return)S
+/F5 SF ( EXIT_ENGAGED)S
+/F4 SF (.)S
+0 379.8 M(The interface program should not return any value other than those defined above. Any undefined value will)S
+0 366.6 M(be interpreted as a)S
+/F5 SF ( EXIT_PRNERR)S
+/F4 SF (.)S
+14 FS/F9 SF 0 337.2 M(Interpretation of the Fifth Parameter)S
+11 FS/F4 SF 0 310.2 M(If the)S
+/F2 SF 26.268 310.2 M(jobbreak)S
+/F4 SF ( value for the printer \(the firth parameter\) is)S
+/F5 SF ( JOBBREAK_SIGNAL)S
+/F4 SF (, or)S
+/F5 SF 0 297 M(JOBBREAK_SIGNAL_PJL)S
+/F4 SF ( then the interface should send its parent SIGUSR1 as soon as it has established)S
+0 283.8 M(its own SIGUSR1 handler. Thereafter, whenever it receives SIGUSR1, it should read all bytes currently)S
+0 270.6 M(available from the pipe, send them to the printer and then send the printer an end of job indication. When it)S
+0 257.4 M(receives an acknowleding end of job indication from the printer, it should send its parent SIGUSR1. The)S
+0 244.2 M(interface)S
+/F5 SF ( atalk)S
+/F4 SF ( does this. This handshaking method is necessary because the PAP \(AppleTalk Printer Access)S
+0 231 M(Protocol\) end of file marker has no representation in the byte stream. Instead it is sent by setting a special flag)S
+0 217.8 M(in the header of the packet.)S
+0 191.4 M(Other job break values do not require any special action on the part of the interface.)S
+0 165 M(It might be useful to have the interface test for jobbreak settings with which it is known to be incompatible. It)S
+0 151.8 M(should only check for settings)S
+/F6 SF ( known)S
+/F4 SF ( to be incompatible. It should not limit jobbreak settings to a list of those)S
+0 138.6 M(known to be compatible since other, compatible settings may be added in future versions of PPR. The various)S
+0 125.4 M(possible jobbreak settings are briefly described in the ppad\(8\) man page under the section for the)S
+/F5 SF ( ppad)S
+0 112.2 M(jobbreak)S
+/F4 SF ( command. A more thorough discussion may be found in section ???. The code numbers for the)S
+0 99 M(various jobbreak values are defined in the include file )S
+/F0 SF (include/interface.h)S
+/F4 SF ( and in the shell script)S
+0 85.8 M(fragment )S
+/F0 SF (/lib/interface.sh)S
+/F4 SF (.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(The Return Codes)S
+474.768 0 M(11)S
+GR
+SP
+%%Page: 12 13
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+17 FS/F9 SF 0 681 M(Requirements for an Input Filter)S
+11 FS/F4 SF 0 653.4 M(If)S
+/F5 SF ( ppr)S
+/F4 SF ( determines that the input file is not PostScript, it will seek to use a filter to convert it to PostScript. This)S
+0 640.2 M(appendix provides the information you will need to write your own PPR input filters.)S
+0 613.8 M(The filters are found in the directory )S
+/F0 SF (/usr/lib/ppr/filters/)S
+/F4 SF (. Each of these files has a name that)S
+0 600.6 M(consists of )S
+/F0 SF (filter_)S
+/F4 SF ( followed by the PPR input type name. For example, the filter for JPEG files is called)S
+/F0 SF 0 587.4 M(/usr/lib/ppr/filters/filter_jpeg)S
+/F4 SF (.)S
+0 561 M(A filter should read the file from STDIN and write PostScript code on STDOUT. If it must, it can write)S
+0 547.8 M(messages on STDERR. STDIN is guaranteed to be seekable. Messages sent to STDERR will go wherever)S
+0 534.6 M(STDERR was going when)S
+/F5 SF ( ppr)S
+/F4 SF ( was invoked.)S
+0 508.2 M(The parameters are as follows:)S
+25 481.8 M(1. )S
+36 468.6 M(The first parameter is the list of filter options. These are expressed as a space seperated list of)S
+36 455.4 M(name-value pairs. The name and value are joined by an equal sign. The options list is formed by)S
+36 442.2 M(concatrnating the contents of the )S
+/F0 SF (DefFiltOpts:)S
+/F4 SF ( line in the printer or group configuration file with)S
+36 429 M(the contents of any )S
+/F0 SF (-o)S
+/F4 SF ( lines the user put on the)S
+/F5 SF ( ppr)S
+/F4 SF ( command line. Before passing the option list to)S
+36 415.8 M(the filter,)S
+/F5 SF ( ppr)S
+/F4 SF ( pre-processes it. Any options whose names begin with a file type name and a hyphen)S
+36 402.6 M(will have the file type name and the hyphen removed if the file type name matches the filter being)S
+36 389.4 M(invoked, otherwise, such options are discarded. The names of the parameters \(the part to the left of the)S
+36 376.2 M(equals sign\) are converted to lower case. The values \(the part to the right of the equals sign\) are not. A)S
+36 363 M(responder should ignore any option it does not recognize. If the same option appears more than once,)S
+36 349.8 M(the value from the last instance is the one that should be used.)S
+25 323.4 M(2. )S
+36 310.2 M(The name of the printer or group to which the job was submitted. This will generally be ignored.)S
+25 283.8 M(3. )S
+36 270.6 M(The third is the job title. This may be used by filters which format their input as pages with headers)S
+36 257.4 M(and footers.)S
+25 231 M(4. )S
+36 217.8 M(The directory which was current when)S
+/F5 SF ( ppr)S
+/F4 SF ( was invoked. This is used by the TeX, TeXinfo, and DVI)S
+36 204.6 M(filters when searching for include files.)S
+0 178.2 M(When a filter is invoked, the environment variable )S
+/F0 SF (IFS)S
+/F4 SF ( is set to a space and a tab, and the variable )S
+/F0 SF (PATH)S
+/F4 SF ( is)S
+0 165 M(set to a value which is just adequate to find standard shell script helper programs such as test, sed, and grep.)S
+0 151.8 M(On most systems, that value of )S
+/F0 SF (PATH)S
+/F4 SF ( is )S
+/F0 SF (/bin:/usr/bin)S
+/F4 SF (.)S
+0 125.4 M(Here is an example. Suppose this line is in the printer's configuration file:)S
+9 FS/F0 SF 0 101 M(DefFiltOpts: level=2 colour=False resolution=300 freevm=1048576 mfmode=CanonCX)S
+11 FS/F4 SF 0 75 M(and the user submits a JPEG \(JFIF\) file with this command:)S
+9 FS/F0 SF 0 50.6 M($ ppr -d myprn -o noisy=no -o 'fortran-width=130 jpeg-noisy=yes' picture.jpg)S
+11 FS/F4 SF 0 24.6 M(The filter will be invoked like this:)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Requirements for an Input Filter)S
+474.768 0 M(12)S
+GR
+SP
+%%Page: 13 14
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+9 FS/F0 SF 0 689 M(filter_jpeg 'level=2 colour=False resolution=300 freevm=1048576 mfmode=CanonCX noisy=no noisy=yes' myprn 'picture.jpg' /home/me)S
+11 FS/F4 SF 0 663 M(A filter should interpret any options it recognizes and ignore any it does not. If it finds two contradictory)S
+0 649.8 M(options, it should obey the last one. In the example above, the option )S
+/F0 SF (noisy=yes)S
+/F4 SF ( is the one that prevails.)S
+0 636.6 M(The options )S
+/F0 SF (freevm=1048576)S
+/F4 SF ( and )S
+/F0 SF (mfmodes=CanonCX)S
+/F4 SF ( would be ignored simply because the JPEG filter)S
+0 623.4 M(has no code to use them.)S
+0 597 M(If the filter exits with a value other than 0, the job will not be discarded. A message may be informed by)S
+0 583.8 M(printing on stderr or invoking a responder, the exect behaviour being controled by the )S
+/F0 SF (-e)S
+/F4 SF ( switch.)S
+0 557.4 M(When a filter is executed, the real user id is that of the user who executed)S
+/F5 SF ( ppr)S
+/F4 SF (. The effective user id and the)S
+0 544.2 M(saved user id's are )S
+/F0 SF (ppr)S
+/F4 SF (. The real group id is the same as it was when)S
+/F5 SF ( ppr)S
+/F4 SF ( was executed. The effective and)S
+0 531 M(saved group id's are )S
+/F0 SF (ppop)S
+/F4 SF (.)S
+0 504.6 M(It is possible to determine precisely what filter is being executed with what arguments by running)S
+/F5 SF ( ppr)S
+/F4 SF ( with)S
+0 491.4 M(the )S
+/F0 SF (-G infile:filter)S
+/F4 SF ( option.)S
+0 465 M(The filters supplied with PPR, together with their options are described in the ppr\(1\) man page, under the)S
+0 451.8 M(section for the )S
+/F0 SF (-T)S
+/F4 SF ( switch.)S
+17 FS/F9 SF 0 419.4 M(Fonts)S
+14 FS/F9 SF 0 388.8 M(Font Substitution Configuration File)S
+11 FS/F4 SF 0 361.8 M(This file resides in the directory )S
+/F0 SF (/usr/lib/ppr/lib/)S
+/F4 SF (. It is replaced whenever a new version of PPR is)S
+0 348.6 M(installed, so if you modify it you should keep a copy of your modifications elsewhere.)S
+0 322.2 M(The file contains a list of PostScript font names and possible substitute fonts.)S
+0 295.8 M(Any line that has )S
+/F0 SF (#)S
+/F4 SF ( or )S
+/F0 SF (;)S
+/F4 SF ( in the first column is a comment. Blank lines are ignored. A font substitution record)S
+0 282.6 M(begins with the name of the font for which there are substitutes. The name should start in column one and be)S
+0 269.4 M(on a line by itself. The list of possible substitutes follows, one per line. Each substitute font line should start)S
+0 256.2 M(with a space or tab. You may list as many substitute fonts as you like. The first substitute font to be found in)S
+0 243 M(the printer's PPD file, in the cache directories or in the index created with)S
+/F5 SF ( ppr-index fonts)S
+/F4 SF ( will be used.)S
+0 216.6 M(Here is an example of four records which indicate that the IBM Courier fonts are suitable substitutes for the)S
+0 203.4 M(Adobe Courier fonts:)S
+9 FS/F0 SF 0 179 M(Courier)S
+0 168.2 M(        IBMCourier)S
+0 157.4 M(Courier-Bold)S
+0 146.6 M(        IBMCourier-Bold)S
+0 135.8 M(Courier-Oblique)S
+0 125 M(        IBMCourier-Italic)S
+0 114.2 M(Courier-BoldOblique)S
+0 103.4 M(        IBMCourier-BoldItalic)S
+11 FS/F4 SF 0 77.4 M(You have the option of specifying a PostScript transform matrix to be applied to the substitute font. Generally)S
+0 64.2 M(this will be used to adjust the width. The should appear on the substitute font line, after the substitute font)S
+0 51 M(name. Here is an example:)S
+9 FS/F0 SF 0 26.6 M(Helvetica-Condensed)S
+11 FS/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Fonts)S
+474.768 0 M(13)S
+GR
+SP
+%%Page: 14 15
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+9 FS/F0 SF 0 689 M(        Helvetica [0.80 0 0 1 0 0])S
+0 678.2 M(Helvetica-Condensed-Bold)S
+0 667.4 M(        Helvetica-Bold [0.80 0 0 1 0 0])S
+0 656.6 M(Helvetica-Condensed-Oblique)S
+0 645.8 M(        Helvetica-Oblique [0.80 0 0 1 0 0])S
+0 635 M(Helvetica-Condensed-BoldOblique)S
+0 624.2 M(        Helvetica-BoldOblique [0.80 0 0 1 0 0])S
+11 FS/F4 SF 0 598.2 M(This approximates Helvetica Condensed by scaling Helvetica to 80% of its normal width. The role of the)S
+0 585 M(other members of the matrix, refer to the PostScript language reference manual.)S
+14 FS/F9 SF 0 555.6 M(MetaFont Modes Configuration File)S
+11 FS/F4 SF 0 528.6 M(This file )S
+/F0 SF (mfmodes.conf)S
+/F4 SF ( is used by)S
+/F5 SF ( ppad)S
+/F4 SF ( when setting the default filter options. Specifically, the )S
+/F0 SF (mfmode=)S
+/F4 SF 0 515.4 M(option is selected with the aid of this file. The )S
+/F0 SF (mfmode=)S
+/F4 SF ( option is used by the DVI filter to select an)S
+0 502.2 M(appropriate MetaFont mode for a given printer.)S
+0 475.8 M(Before consulting this file,)S
+/F5 SF ( ppad)S
+/F4 SF ( reads the printer's PPD file and extracts the values from the following lines:)S
+9 FS/F0 SF 0 451.4 M(*Product:)S
+0 440.6 M(*ModelName:)S
+0 429.8 M(*NickName:)S
+0 419 M(*DefaultResolution:)S
+11 FS/F4 SF 0 393 M(The extracted values are then compared to values on lines in the )S
+/F0 SF (mfmodes.conf)S
+/F4 SF ( file. Each line in the)S
+/F0 SF 0 379.8 M(mfmodes.conf)S
+/F4 SF ( file has the following format:)S
+9 FS/F2 SF 0 355.4 M(product)S
+/F0 SF (:)S
+/F2 SF (modelname)S
+/F0 SF (:)S
+/F2 SF (nickname)S
+/F0 SF (:)S
+/F2 SF (resolution)S
+/F0 SF (:)S
+/F2 SF (mfmode)S
+11 FS/F4 SF 0 329.4 M(The file is read top to bottom until a match is found or the end is reached. The information from the PPD file)S
+0 316.2 M(is compared to the first four fields of each line. A )S
+/F0 SF (*)S
+/F4 SF ( may be used as a wildcard in any or all of the first four)S
+0 303 M(fields. When a match is found, the value from the fifth field is used as the value for the default filter option)S
+/F6 SF 0 289.8 M(mfmode=)S
+/F4 SF (.)S
+/F9 SF 0 263.4 M(Identification by Product)S
+/F4 SF 0 237 M(The )S
+/F0 SF (*Product:)S
+/F4 SF ( line from the PPD file generally identifies the manufacturer and model line of which the)S
+0 223.8 M(printer is a part. Since all printers which use one product string generally use the same print mechanism, this)S
+0 210.6 M(parameter alone is usually enough to make selection of the correct MetaFont mode possible. For this reason,)S
+0 197.4 M(most entries in the )S
+/F0 SF (mfmodes.conf)S
+/F4 SF ( file will have the)S
+/F2 SF 242.66 197.4 M(product)S
+/F4 SF ( field filled in but the)S
+/F2 SF 384.802 197.4 M(modelname)S
+/F4 SF (,)S
+/F2 SF 0 184.2 M(nickname)S
+/F4 SF (, and)S
+/F2 SF 76.934 184.2 M(resolution)S
+/F4 SF ( fields will all be )S
+/F0 SF (*)S
+/F4 SF (.)S
+0 157.8 M(For example, the following line:)S
+9 FS/F0 SF 0 133.4 M(LaserJet 4:*:*:*:ljfour)S
+11 FS/F4 SF 0 107.4 M(will match if the )S
+/F0 SF (*Product:)S
+/F4 SF ( line from the PPD file has a value of )S
+/F0 SF (\(LaserJet 4\))S
+/F4 SF (. The fact that fields)S
+0 94.2 M(two through four contain astrisks indicates that any value is acceptable for product, modelname, and)S
+0 81 M(resolution.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(MetaFont Modes Configuration File)S
+474.768 0 M(14)S
+GR
+SP
+%%Page: 15 16
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F9 SF 0 687 M(Identification by ModelName)S
+/F4 SF 0 660.6 M(The GhostScript interpreter has a product string of )S
+/F0 SF (Ghostscript)S
+/F4 SF ( or )S
+/F0 SF (Alladin GhostScript)S
+/F4 SF (. Therefor,)S
+0 647.4 M(the printer must be identified by means of its PPD files )S
+/F0 SF (*ModelName:)S
+/F4 SF ( line. Here are some reasonable)S
+0 634.2 M(configuration lines for printers driven by Ghostscript:)S
+9 FS/F0 SF 0 609.8 M(*:Dot Matrix 24 pin Ghostscript:*:*:NEChi)S
+0 599 M(*:HP LaserJet III Ghostscript:*:*:CanonCX)S
+0 588.2 M(*:HP DeskJet 500 Ghostscript:*:*:HPDeskJet)S
+11 FS/F9 SF 0 562.2 M(Identification by NickName)S
+/F4 SF 0 535.8 M(In a PPD file obtained from Adobe or the printer's manufacture, the )S
+/F0 SF (*NickName:)S
+/F4 SF ( line is identical to the)S
+/F0 SF 0 522.6 M(*ModelName:)S
+/F4 SF ( line. You might change it if you make a special hacked-up copy of the PPD file for a)S
+0 509.4 M(particular printer. For example, you might change it to )S
+/F0 SF (David's HP DeskJet 500 Ghostscript)S
+/F4 SF (.)S
+0 483 M(There are valid reasons for using a modified PPD file, but why changes to the PPD file should dictate a)S
+0 469.8 M(different MetaFont mode is hard to say. \(Changes to the )S
+/F0 SF (*DefaultResolution:)S
+/F4 SF ( line are covered by the)S
+0 456.6 M(next section.\) Unless you know a good reason not to, you should always put a "*" in this field.)S
+/F9 SF 0 430.2 M(Identification by Resolution)S
+/F4 SF 0 403.8 M(Generally, you can just put )S
+/F0 SF (*)S
+/F4 SF ( in the)S
+/F2 SF 158.444 403.8 M(resolution)S
+/F4 SF ( field. There are however two possible reasons for filling in)S
+0 390.6 M(the value from the PPD file's )S
+/F0 SF (*DefaultResolution:)S
+/F4 SF ( line.)S
+0 364.2 M(One is if the printer's resolution can be changed. A change in resolution requires a change in the MetaFont)S
+0 351 M(mode. You might have several different PPD files for the same make and model of printer, one for each)S
+0 337.8 M(resolution. Here is a \(fictitous\) example:)S
+9 FS/F0 SF 0 313.4 M(*:HP LaserJet III Ghostscript:*:300dpi:CanonCX)S
+0 302.6 M(*:HP LaserJet III Ghostscript 150DPI:*:150dpi:ljlo)S
+11 FS/F4 SF 0 276.6 M(The other reason for putting a value other than )S
+/F0 SF (*)S
+/F4 SF ( in the)S
+/F2 SF 244.277 276.6 M(resolution)S
+/F4 SF ( field is if the line is one at the end of)S
+0 263.4 M(the file which is intened to to be a best guess for printers which have not matched any of the lines above.)S
+0 250.2 M(These are some reasonable last resort lines:)S
+9 FS/F0 SF 0 225.8 M(*:*:*:300dpi:CanonCX)S
+0 215 M(*:*:*:600dpi:ljfour)S
+0 204.2 M(*:*:*:360dpi:NEChi)S
+11 FS/F9 SF 0 178.2 M(Selecting MetaFont Mode Names)S
+/F4 SF 0 151.8 M(The MetaFont mode names in the )S
+/F0 SF (mfmodes.conf)S
+/F4 SF ( file that comes with PPR are taken from the )S
+/F0 SF (modes.mf)S
+/F4 SF 0 138.6 M(file maintained by Karl Berry. A recent version of his )S
+/F0 SF (modes.mf)S
+/F4 SF ( file is distributed with the PPR source)S
+0 125.4 M(code, in the )S
+/F0 SF (misc)S
+/F4 SF ( directory. His file defines a number of aliases for each mode. When adding entries to PPR's)S
+/F0 SF 0 112.2 M(mfmodes.conf)S
+/F4 SF ( file you should try not to use two different names that both refer to the same mode in)S
+/F0 SF 0 99 M(modes.mf)S
+/F4 SF ( because that would result in the generation of duplicate sets of identical pk font files. The)S
+/F0 SF 0 85.8 M(mfmodes.conf)S
+/F4 SF ( file supplied with PPR always uses the first alias from Karl Berry's )S
+/F0 SF (modes.mf)S
+/F4 SF ( file which)S
+0 72.6 M(may be abtained from ftp://ftp.tug.org/tex/modes.mf.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Identification by ModelName)S
+474.768 0 M(15)S
+GR
+SP
+%%Page: 16 17
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+17 FS/F9 SF 0 681 M(Protocol for Comunicating with pprd)S
+11 FS/F4 SF 0 653.4 M(This section describes the protocol which use commands such as)S
+/F5 SF ( ppr)S
+/F4 SF (,)S
+/F5 SF ( ppop)S
+/F4 SF (, and)S
+/F5 SF ( ppad)S
+/F4 SF ( use to communicate)S
+0 640.2 M(with)S
+/F5 SF ( pprd)S
+/F4 SF (. This information may assist those attempting to understand the source code. However, one should)S
+0 627 M(not implement this protocol since it changes from version to version. Instead one should run)S
+/F5 SF ( ppop)S
+/F4 SF ( with the )S
+/F0 SF (-M)S
+/F4 SF 0 613.8 M(option and parse its output. For this reason, only a few example commands are described here.)S
+0 587.4 M(The spooler daemon,)S
+/F5 SF ( pprd)S
+/F4 SF ( receives commands over a named pipe and acts on them. The program)S
+/F5 SF ( ppr)S
+/F4 SF ( sends)S
+0 574.2 M(one such command to)S
+/F5 SF ( pprd)S
+/F4 SF ( in order to inform it that a new jobs has been placed in the queue directories. The)S
+0 561 M(program)S
+/F5 SF ( ppad)S
+/F4 SF ( uses two different commands which it uses to inform)S
+/F5 SF ( pprd)S
+/F4 SF ( that a printer, group configuration)S
+0 547.8 M(file has been modified. Finally,)S
+/F5 SF ( ppop)S
+/F4 SF ( has many commands which it uses to control)S
+/F5 SF ( pprd)S
+/F4 SF ( or to request)S
+0 534.6 M(information from it.)S
+14 FS/F9 SF 0 505.2 M(Accepting Jobs)S
+11 FS/F4 SF 0 478.2 M(Once the job submission program)S
+/F5 SF ( ppr)S
+/F4 SF ( has created the queue files it sends a command to)S
+/F5 SF ( pprd)S
+/F4 SF ( telling it that)S
+0 465 M(the job is there and is ready for printing or transfer to the remote system. This command takes the form:)S
+9 FS/F0 SF 0 440.6 M(j )S
+/F2 SF (destination_node destination_queue id subid home_node initial_priority)S
+11 FS/F4 SF 0 414.6 M(The)S
+/F2 SF 19.855 414.6 M(destination_node)S
+/F4 SF ( is the node to which the job should be sent. Since transmission to remote notes is)S
+0 401.4 M(not yet supported, this will always be the name of the local node. The)S
+/F2 SF 308.572 401.4 M(destination_queue)S
+/F4 SF ( is the name of)S
+0 388.2 M(the print queue on the destination node. The)S
+/F2 SF 196.449 388.2 M(id)S
+/F4 SF ( and)S
+/F2 SF 231.033 388.2 M(subid)S
+/F4 SF ( are the queue id and the job fragment number)S
+0 375 M(respectively. The)S
+/F2 SF 78.507 375 M(subid)S
+/F4 SF ( will most often be zero. The)S
+/F2 SF 241.043 375 M(home_node)S
+/F4 SF ( is the node name of the system on which)S
+0 361.8 M(the job originated \(again, the local node\).)S
+14 FS/F9 SF 0 332.4 M(Reloading Configuration Files)S
+11 FS/F4 SF 0 305.4 M(Whenever a printer or group configuration file is modified or a new one created,)S
+/F5 SF ( pprd)S
+/F4 SF ( must be directed to)S
+0 292.2 M(read it. To inform)S
+/F5 SF ( pprd)S
+/F4 SF ( that it must read a new or revised printer configuration file, a command line of this)S
+0 279 M(form is sent:)S
+9 FS/F0 SF 0 254.6 M(NP )S
+/F2 SF (printername)S
+11 FS/F4 SF 0 228.6 M(To indicate that a group configuration file must be re-read or that a new group configuration file must be read)S
+0 215.4 M(for the first time:)S
+9 FS/F0 SF 0 191 M(NG )S
+/F2 SF (groupname)S
+11 FS/F4 SF 0 165 M(Neither command is acknowledged by)S
+/F5 SF ( pprd)S
+/F4 SF (.)S
+14 FS/F9 SF 0 135.6 M(Yielding Information to ppop)S
+11 FS/F4 SF 0 108.6 M(The utility)S
+/F5 SF ( ppop)S
+/F4 SF ( must communicate with)S
+/F5 SF ( pprd)S
+/F4 SF ( in order to list the queue, show the status of printers, mount)S
+0 95.4 M(forms, and do other tasks. Most of these communications take the form of a query and a reply.)S
+0 69 M(As currently implemented, the interprocess communications is crude but effective. The queries are sent by)S
+0 55.8 M(writing to)S
+/F5 SF ( pprd)S
+/F4 SF ('s named pipe. The replies are sent back in temporary files. The command which)S
+/F5 SF ( ppop)S
+/F4 SF ( writes)S
+0 42.6 M(to the name pipe begin with)S
+/F5 SF ( ppop)S
+/F4 SF ('s process id. After writing the command,)S
+/F5 SF ( ppop)S
+/F4 SF ( waits for a signal, USR1 to)S
+0 29.4 M(be specific. The process ID is read by)S
+/F5 SF ( ppad)S
+/F4 SF ( which creates a temporary file called )S
+/F0 SF (/tmp/ppr-ppop-)S
+/F2 SF (pid)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Protocol for Comunicating with pprd)S
+474.768 0 M(16)S
+GR
+SP
+%%Page: 17 18
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 0 687 M(where)S
+/F2 SF 29.623 687 M(pid)S
+/F4 SF ( is the process id sent by)S
+/F5 SF ( ppop)S
+/F4 SF (. Once)S
+/F5 SF ( pprd)S
+/F4 SF ( has finished writing the reply, it closes the temporary)S
+0 673.8 M(file and sends SIGUSR1 to)S
+/F5 SF ( ppop)S
+/F4 SF ( which opens the file, deletes it, reads its contents, and formats and displays)S
+0 660.6 M(said contents.)S
+0 634.2 M(Many of the replies take the form of a numberic exit code for)S
+/F5 SF ( ppop)S
+/F4 SF ( and a human-language message to)S
+0 621 M(display. Some include many additional lines of results but only if the code in the first line is zero \(indicating)S
+0 607.8 M(success\).)S
+0 581.4 M(Much of the code in the parts of)S
+/F5 SF ( ppop)S
+/F4 SF ( and)S
+/F5 SF ( pprd)S
+/F4 SF ( which communication with one another was written before)S
+0 568.2 M(any attempt was mode to internationalize PPR. This is a problem because)S
+/F5 SF ( pprd)S
+/F4 SF ( may be generating messages)S
+0 555 M(in one language while)S
+/F5 SF ( ppop)S
+/F4 SF ( is generating them in another. The plan is to eventually eliminate all user visible)S
+0 541.8 M(messages from these files leaving only code information. At the same time)S
+/F5 SF ( ppop)S
+/F4 SF ( will be modified to digest)S
+0 528.6 M(this information and produce text in the users language.)S
+17 FS/F9 SF 0 496.2 M(How Continuous Queue and Printer Status Display Works)S
+11 FS/F4 SF 0 468.6 M([This section has not been written yet.])S
+17 FS/F9 SF 0 436.2 M(Requirements for a Responder)S
+11 FS/F4 SF 0 408.6 M(A responder is a small program. All responders are stored in the responders directory)S
+/F0 SF 0 395.4 M(/usr/ppr/responders)S
+/F4 SF (. The responder which will eventually be used to tell the user what happened to)S
+0 382.2 M(the job is selected when the job is submitted. It is selected using)S
+/F5 SF ( ppr)S
+/F4 SF ('s)S
+/F5 SF ( -m)S
+/F4 SF (. switch. The argument to the)S
+/F5 SF ( -m)S
+/F4 SF 0 369 M(switch is the name of the program in the responders directory which should be used. A responder can be very)S
+0 355.8 M(simple. Here is an example:)S
+9 FS/F0 SF 0 331.4 M(#!/bin/sh)S
+0 320.6 M(echo "Message for $1:\\n$3" | write $2)S
+0 309.8 M(exit 0)S
+11 FS/F4 SF 0 283.8 M(The responder shown above is a stript down version of the responder)S
+/F5 SF ( write)S
+/F4 SF (. If the)S
+/F5 SF ( -m)S
+/F4 SF ( switch is not used then)S
+0 270.6 M(the name of the responder will be read from the environment variable PPR_RESPONDER. If)S
+0 257.4 M(PPR_RESPONDER is not defined then the responder)S
+/F5 SF ( write)S
+/F4 SF ( will be used.)S
+0 231 M(A responder program is invoked with the name of the user as the first parameter. It is the name just as it)S
+0 217.8 M(appears in queue listings and on banner pages.)S
+0 191.4 M(The address to which the message should be sent is the second parameter. The address is specified at the time)S
+/F5 SF 0 178.2 M(ppr)S
+/F4 SF ( is invoked by using the)S
+/F5 SF ( -r)S
+/F4 SF ( switch. The proper format for the address depends on the responder. If the)S
+/F5 SF ( -r)S
+/F4 SF 0 165 M(switch is absent then the value of the environment variable PPR_RESPONDER_ADDRESS is used. If that)S
+0 151.8 M(too is absent then the name of the Unix user who invoked)S
+/F5 SF ( ppr)S
+/F4 SF ( is used. The value used in the absence of both)S
+/F5 SF 0 138.6 M(-r)S
+/F4 SF ( and PPR_RESPONDER_ADDRESS is appropriate since the default responder is a script which invokes)S
+0 125.4 M(the Unix program)S
+/F5 SF ( write)S
+/F4 SF (.)S
+0 99 M(The third parameter is the suggested message text. The message text will contain embedded line feeds. The)S
+0 85.8 M(length of the lines will depend on the responder. The routine get_responder_width\(\) in)S
+/F0 SF 0 72.6 M(libppr/reswidth.c)S
+/F4 SF ( determines what length to limit the lines to. For most responders, this routine)S
+0 59.4 M(returns 0 which means to use a predetermined set of line breaks which generally results in lines less than 80)S
+0 46.2 M(characters long.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(How Continuous Queue and Printer Status Display Works)S
+474.768 0 M(17)S
+GR
+SP
+%%Page: 18 19
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 0 687 M(The fourth parameter is reserved for future use, at present it is an empty string.)S
+0 660.6 M(The fifth parameter is a space separated list of responder options. Each of this options is a name=value pair.)S
+0 647.4 M(Common options include)S
+/F5 SF ( printed=no)S
+/F4 SF ( and)S
+/F5 SF ( timeout=60)S
+/F4 SF (. The value of this option comes from the)S
+/F5 SF ( ppr)S
+0 634.2 M(--responder-options)S
+/F4 SF ( switch or from the environment variable PPR_RESPONDER_OPTIONS. A responder)S
+0 621 M(should ignore any options it does not recognize.)S
+0 594.6 M(The sixth parameter is a code number which represents the approximate content of the message. It is provided)S
+0 581.4 M(in case a responder wants to send different types of message by different methods or wishes to provide its own)S
+0 568.2 M(wording for one or more of the messages. For example, it might want to send a popup message but then)S
+0 555 M(follow it up with email if the message indicated that the job was arrested. The code numbers are defined in C)S
+0 541.8 M(include file )S
+/F0 SF (include/respond.h)S
+/F4 SF (, the Bourne shell script include file )S
+/F0 SF (lib/respond.sh)S
+/F4 SF (, and the Perl)S
+0 528.6 M(include file )S
+/F0 SF (lib/respond.ph)S
+/F4 SF (.)S
+0 502.2 M(The seventh parameter contains the complete job id. This is probably only useful if the responder is)S
+0 489 M(constructing its own messages since the default messages provided in the third parameter already mention the)S
+0 475.8 M(job id. The job id is not provided in the normal form since that is rather difficult to parse. In stead, the)S
+0 462.6 M(elements are separated by spaces. The elements are, in order, destination node,)S
+/F2 SF 348.854 462.6 M(destination name)S
+/F4 SF (,)S
+/F2 SF 0 449.4 M(queue id number)S
+/F4 SF (,)S
+/F2 SF 104.5 449.4 M(sub id number)S
+/F4 SF (, and)S
+/F2 SF 214.434 449.4 M(home node)S
+/F4 SF (. For example, )S
+/F0 SF (mouse chipmunk 1000 0)S
+0 436.2 M(mouse)S
+/F4 SF (. This id would normally appear as )S
+/F0 SF (mouse:chipmunk-1000.0\(mouse\))S
+/F4 SF ( or more likely in)S
+0 423 M(abreviated form as )S
+/F0 SF (chipmunk-1000)S
+/F4 SF (.)S
+0 396.6 M(The eight parameter is also necessary for constructing replacement messages. Some of the messages normally)S
+0 383.4 M(contain a blank space which is filled with a piece of text. Normally this is the name of the printer which the)S
+0 370.2 M(job was printed on, but if the user database is being used and PPR refuses access the the printer, the piece of)S
+0 357 M(text is the name of the user who was refused access. At other times the piece of text will be an error message.)S
+0 330.6 M(The ninth parameter is the title of the job. This title will be derived from a "%%Title:" line if present. Failing)S
+0 317.4 M(that, the title will be the name of the file being printed. If the file was received on stdin, this field will)S
+0 304.2 M(generally be blank.)S
+0 277.8 M(The tenth parameter is the time at which the job was submitted. It is represented in Unix format \(as a count of)S
+0 264.6 M(the seconds since 12:00am, January 1, 1970\). The program)S
+/F5 SF ( lib/time_elapsed)S
+/F4 SF ( may be used to express this time)S
+0 251.4 M(in terms of how far in the past it is.)S
+0 225 M(The eleventh parameter will contain a short message which indicates the reason the job was arrested. If the)S
+0 211.8 M(response code does not indicated that the job has been arrested, this string will be blank.)S
+0 185.4 M(The twelth parameter contains the number of pages printed. If this is unknown, it is "?". If the response code)S
+0 172.2 M(\(the fourth parameter\) has a value other than)S
+/F5 SF ( RESP_FINISHED)S
+/F4 SF ( then the contents of this field is undefined.)S
+0 145.8 M(When the responder is run, stdin with either be connected to )S
+/F0 SF (/dev/null)S
+/F4 SF ( or it will be connected to the job's)S
+0 132.6 M(log file. This is so that the responder may send the job log back to the user. Some of the supplied responders)S
+0 119.4 M(exploit this feature.)S
+0 93 M(When exiting, the responder should return a value of zero if the message was delivered. It should also return a)S
+0 79.8 M(value of zero if the addresse was not found. Non-zero exit values should be reserved for truly abnormal)S
+0 66.6 M(conditions such as insufficient system resources or syntactically invalid addresses. If a responder does return a)S
+0 53.4 M(non-zero exit value,)S
+/F5 SF ( ppr)S
+/F4 SF ( will print a notice to that effect on stderr or)S
+/F5 SF ( pprd)S
+/F4 SF ( will put a notice in its log file,)S
+0 40.2 M(depending on which one invoked the responder.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(How Continuous Queue and Printer Status Display Works)S
+474.768 0 M(18)S
+GR
+SP
+%%Page: 19 20
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 0 687 M(When the responder is invoked by)S
+/F5 SF ( pprd)S
+/F4 SF (, it will always have a real uid, effective uid and saved uid of )S
+/F0 SF (ppr)S
+/F4 SF (.)S
+0 673.8 M(When it is invoked by)S
+/F5 SF ( ppr)S
+/F4 SF ( \(due to the use of the)S
+/F5 SF ( -e)S
+/F4 SF ( responder option\) things will be different. The program)S
+/F5 SF 0 660.6 M(ppr)S
+/F4 SF ( is setuid )S
+/F0 SF (ppr)S
+/F4 SF (, so the effective and saved uids are )S
+/F0 SF (ppr)S
+/F4 SF ( and the real uid is the id of the user who invoked it.)S
+0 647.4 M(Just before executing the responder)S
+/F5 SF ( ppr)S
+/F4 SF ( sets the effective user id equal to the real user id. This last feature is)S
+0 634.2 M(not intended as a security measure, rather, the)S
+/F5 SF ( xwin)S
+/F4 SF ( responder will not work if this is not done since the X)S
+0 621 M(library uses access\(\) on the .Xauthority file before trying to open it which means that the .Xauthority file in)S
+0 607.8 M(the user's home directory must be readable under both the real and the effective uids. This feature may be)S
+0 594.6 M(overridden by setting the setuid bit on the responder. If this is done then the effective uid will remain )S
+/F0 SF (ppr)S
+/F4 SF (.)S
+17 FS/F9 SF 0 562.2 M(Custom Hooks)S
+11 FS/F4 SF 0 534.6 M(A custom hooks is a small program which PPR runs at predetermined points in the process of sending a job to)S
+0 521.4 M(a printer. Anything that the program sends to standard output will be transmitted to the printer. The program)S
+0 508.2 M(has access to the queue file, so it can determine the characteristics of the job. For example, you could write a)S
+0 495 M(custom hook program which printed a banner page. If a print queue is properly configured, your program will)S
+0 481.8 M(be used to print banner pages instead of PPR's internal banner page printing code.)S
+0 455.4 M(In the file )S
+/F0 SF (pprdrv/pprdrv.h)S
+/F4 SF ( the following constants are defined:)S
+9 FS/F0 SF 0 431 M(#define CUSTOM_HOOK_BANNER 1)S
+0 420.2 M(#define CUSTOM_HOOK_TRAILER 2)S
+0 409.4 M(#define CUSTOM_HOOK_COMMENTS 4)S
+0 398.6 M(#define CUSTOM_HOOK_PROLOG 8)S
+0 387.8 M(#define CUSTOM_HOOK_DOCSETUP 16)S
+0 377 M(#define CUSTOM_HOOK_PAGEZERO 32)S
+11 FS/F4 SF 0 351 M(We will get to what they individually mean in a minute. For now let us say that they each one of them stands)S
+0 337.8 M(for a point at which your custom hook may be called to insert additional text into the PostScript job. Notice)S
+0 324.6 M(that they are powers of two. That means that they may be added up to produce a number that represents a set)S
+0 311.4 M(of choices as a bitmap. In order to tell PPR at which insertion points in the job a custom hook should be run,)S
+0 298.2 M(one adds up the code numbers which represent the desired points.)S
+0 271.8 M(Where does this value go? You should enter it, together with the name of your custom hook program, on a)S
+0 258.6 M(line in the printer configuration file. The line has the following format:)S
+9 FS/F0 SF 0 234.2 M(CustomHook: )S
+/F2 SF (bitmask)S
+108 234.2 M(program)S
+11 FS/F4 SF 0 208.2 M(The)S
+/F2 SF 19.855 208.2 M(bitmask)S
+/F4 SF ( is the total of the codes and the)S
+/F2 SF 208.12 208.2 M(program)S
+/F4 SF ( is the name of your custom hook program. You)S
+0 195 M(should probably specify the complete path. Since)S
+/F5 SF ( ppad)S
+/F4 SF ( doesn't have a command for manipulating entries like)S
+0 181.8 M(this one, you should add the line using a text editor. You will find the file in )S
+/F0 SF (/etc/ppr/printers/)S
+/F4 SF (.)S
+0 155.4 M(When your custom hook program is run, stdout will be connected to the printer. That is, anything you print on)S
+0 142.2 M(stdout will be transmitted to the printer. What you are expected to send to the printer depends on the insertion)S
+0 129 M(point and will be discussed below when the insertin points are described. Stdin will be connected to)S
+/F0 SF 0 115.8 M(/dev/null)S
+/F4 SF (. Stderr will be directed to the)S
+/F5 SF ( pprdrv)S
+/F4 SF ( log file \()S
+/F0 SF (/var/spool/ppr/logs/pprdrv)S
+/F4 SF (\). While)S
+0 102.6 M(developing a custom hook program it is helpful to print debugging messages to stderr.)S
+0 76.2 M(The custom hook program will receive three command line parameters. The first parameter is the code for the)S
+0 63 M(part of the PostScript document that is being generated. The second parameter gives details. For most)S
+0 49.8 M(document parts it is zero. The third parameter is the full queue ID of the job. It may be passed to)S
+/F5 SF ( ppop)S
+0 36.6 M(qquery)S
+/F4 SF ( to get details about the job or, since it is also the name of the queue file, it may be used to open the)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Custom Hooks)S
+474.768 0 M(19)S
+GR
+SP
+%%Page: 20 21
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+11 FS/F4 SF 0 687 M(queue file in )S
+/F0 SF (/var/spool/ppr/queue/)S
+/F4 SF (.)S
+0 660.6 M(And now for a description of the various points at which your custom hook program can be called.)S
+/F6 SF 0 634.2 M(CUSTOM_HOOK_BANNER \(1\))S
+/F4 SF 36 621 M(The custom hook program is invoked to print a substitute banner page. The regular banner page is)S
+36 607.8 M(suppressed. Remember that a banner page comes before the job in the sense that it is placed in the)S
+36 594.6 M(output tray in front of page one. Whether it is actually printed before the job depends on whether PPR)S
+36 581.4 M(thinks the tray is face up or face down. If your code needs to know if is being printed)S
+36 568.2 M(\(chronologically\) before the job's pages or after, it should examine its second command line)S
+36 555 M(parameter which will be )S
+/F0 SF (0)S
+/F4 SF ( for before the job and )S
+/F0 SF (1)S
+/F4 SF ( for after. [Note: verify that I have that right.] Note)S
+36 541.8 M(that your custom hook program should generate a complete PostScript document. The printer's)S
+36 528.6 M(PostScript interpreter will be reset before and after your banner page.)S
+/F6 SF 0 502.2 M(CUSTOM_HOOK_TRAILER \(2\))S
+/F4 SF 36 489 M(The custom hook program is invoked to print a substitute trailer page. Again, the second parameter)S
+36 475.8 M(indicates whether the body of the job has been printed yet.)S
+/F6 SF 0 449.4 M(CUSTOM_HOOK_COMMENTS \(4\))S
+/F4 SF 36 436.2 M(The custom hook program is invoked just before the document header comments are sent. Thus the)S
+36 423 M(program can add any additional document header comments it likes. Notice that each and every line)S
+36 409.8 M(generated must begin with )S
+/F0 SF (%)S
+/F4 SF ( and be followed by a printable character other than space tab or newline.)S
+/F6 SF 0 383.4 M(CUSTOM_HOOK_PROLOG \(8\))S
+/F4 SF 36 370.2 M(The custom hook program is invoked at the end of the document prolog maybe so that it can insert)S
+36 357 M(any procedure sets it might need. It is unlikely you would want to do this, unless perhaps the intent of)S
+36 343.8 M(your custom hook is to do something like N-Up printing. \(Of course, PPR can already do N-Up)S
+36 330.6 M(printing.\))S
+/F6 SF 0 304.2 M(CUSTOM_HOOK_DOCSETUP \(16\))S
+/F4 SF 36 291 M(The custom hook program is invoked at the end of the document setup section. This is where you)S
+36 277.8 M(would turn on your replacement N-Up printing implementation.)S
+/F6 SF 0 251.4 M(CUSTOM_HOOK_PAGEZERO \(32\))S
+/F4 SF 36 238.2 M(The custom hook program is invoked just before the first page of the document. It can insert one or)S
+36 225 M(more additional pages. Basically, it can be used to add a banner page inside a job. This is for use in)S
+36 211.8 M(environments where banner pages outside the job would confuse some system furthure down the line.)S
+36 198.6 M(This is the case when printing to a Xerox Docutech. Since the document setup section's code may)S
+36 185.4 M(have already set up transform matrixes which could squish or shift the page you will be generating, it)S
+36 172.2 M(should wrap itself in )S
+/F0 SF (save initmatrix)S
+/F2 SF 230.634 172.2 M(...)S
+/F0 SF 253.184 172.2 M(restore)S
+/F4 SF (.)S
+0 145.8 M(You may have noticed that there is no provision for calling separate custom hook programs for separate)S
+0 132.6 M(insertion points. Your custom hook program should examine its first command line parameter and select the)S
+0 119.4 M(code path that cooresponds to the current insertion point. If you really need separate program, you will have to)S
+0 106.2 M(create a shell custom hook program that examines its first parameter and then executes the desired program.)S
+0 79.8 M(If you need to invoke any printer-specific features, such as to select a particular paper size, you should print a)S
+0 66.6 M(DSC comment line like this one:)S
+9 FS/F0 SF 0 42.2 M(%%%%IncludeFeature: )S
+/F2 SF (feature)S
+151.2 42.2 M(setting)S
+11 FS/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Custom Hooks)S
+474.768 0 M(20)S
+GR
+SP
+%%Page: 21 22
+%%PageBoundingBox: 72 36 559 756
+GS
+72 36 T
+0 325.8 M 71.6 2.0 F
+11 FS/F4 SF 0 687 M(The)S
+/F2 SF 19.855 687 M(features)S
+/F4 SF ( is a PPD feature name such as )S
+/F0 SF (*PageSize)S
+/F4 SF ( and the value is on of the possible values such)S
+0 673.8 M(as )S
+/F0 SF (Letter)S
+/F4 SF ( or )S
+/F0 SF (A4)S
+/F4 SF (. Before your program's output is sent to the printer, this comment will be replaced with the)S
+0 660.6 M(proper code from the printer's PPD file.)S
+0 634.2 M(Of course, since you will be generating PostScript code or at least PostScript comments, the is always the)S
+0 621 M(possibility that you will turn a job into an invalid PostScript program that won't print. In that case, PPR will)S
+0 607.8 M(come to your rescue by arresting the job so that you can examine its log with)S
+/F5 SF ( ppop log)S
+/F4 SF ( in order to see what)S
+0 594.6 M(the PostScript error messages are.)S
+0 568.2 M(You will almost certainly want to look at the final output sent to the printer in order to verify that your text is)S
+0 555 M(being inserted where you expect. To do that, set up a test queue using the)S
+/F5 SF ( dummy)S
+/F4 SF ( interface. It will print to a)S
+0 541.8 M(file which you can then examine.)S
+0 515.4 M(PPR currently includes one sample custom hook program. It is installed at)S
+/F0 SF 0 502.2 M(/usr/lib/ppr/lib/custom_hook_docutech)S
+/F4 SF (. Among other things it demonstrates how to do)S
+0 489 M(CUSTOM_HOOK_PAGEZERO.)S
+17 FS/F9 SF 0 456.6 M(Plugin Raster Image Processors)S
+11 FS/F4 SF 0 429 M(If you want to supply your own RIP to use instead of)S
+/F5 SF ( ppr-gs)S
+/F4 SF (, you should create a program and put it in)S
+/F0 SF 0 415.8 M(/usr/lib/ppr/lib)S
+/F4 SF (. It should connect stdin, stdout, and stderr to the cooresponding file descriptors of the)S
+0 402.6 M(PostScript interpreter and should send the print date to file descriptor 3. The RIP options will be on the)S
+0 389.4 M(command line and the filename of the printer's PPD file will be in the environment variable PPD. If the )S
+/F0 SF (ppr)S
+0 376.2 M(--ripopts)S
+/F4 SF ( option is used, the argument will be passed to your RIP in the environment variable)S
+/F0 SF 0 363 M(PPR_RIPOPTS)S
+/F4 SF (.)S
+8 FS/F4 SF 0 312.7 M([)S
+(1])S
+11 FS/F4 SF 9.328 308.2 M( Adobe makes a large collection of PPD files available by anonymouse FTP. See)S
+0 295 M(ftp://ftp.adobe.com/pub/adobe/ to find their latest PPD file library.)S
+/F8 SF 182.236 720 M(The PPR Hacker's Guide)S
+0 0 M(Plugin Raster Image Processors)S
+474.768 0 M(21)S
+GR
+SP
+%%Trailer
+%%EOF
