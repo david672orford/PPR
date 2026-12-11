@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2.9a -->
+<!-- CreationDate: 2026-12-11 13:05:41 -->
+<!-- Magnification: 1 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="361pt" height="257pt"
+	viewBox="760 1444 6002 4268">
+<g fill="none">
+<!-- Line -->
+<rect x="825" y="4350" width="2130" height="630" rx="105" fill="#a14000"
+	stroke="#000000" stroke-width="75px"/>
+<!-- Line -->
+<rect x="1950" y="3465" width="4200" height="1860" rx="105" fill="#ffe0e0"
+	stroke="#000000" stroke-width="75px"/>
+<!-- Line -->
+<polyline points=" 2250,4950 5850,4950"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2250,4650 5850,4650"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2250,4800 5850,4800"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2250,5100 5850,5100"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2250,4500 5850,4500"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2550,3465 2551,3465 2553,3465 2558,3464 2564,3463 2574,3462 2587,3461 2604,3459
+ 2625,3456 2649,3453 2677,3450 2709,3446 2745,3442 2784,3437 2827,3432 2872,3427
+ 2920,3421 2970,3415 3022,3409 3076,3403 3131,3396 3187,3389 3244,3383 3302,3376
+ 3361,3369 3420,3362 3480,3355 3541,3347 3601,3340 3663,3333 3725,3325 3788,3318
+ 3851,3310 3915,3303 3980,3295 4046,3287 4112,3279 4178,3271 4245,3263 4311,3255
+ 4376,3248 4440,3240 4537,3228 4624,3218 4700,3208 4764,3200 4815,3193 4856,3188
+ 4886,3183 4906,3179 4920,3176 4927,3174 4930,3172 4929,3170 4926,3169 4923,3168
+ 4920,3166 4919,3165 4922,3164 4928,3163 4938,3161 4955,3159 4978,3157 5007,3155
+ 5043,3153 5084,3152 5129,3150 5175,3150 5233,3151 5285,3153 5330,3155 5366,3158
+ 5394,3160 5416,3163 5432,3165 5443,3167 5451,3168 5458,3170 5463,3172 5470,3174
+ 5479,3178 5491,3182 5506,3187 5526,3194 5550,3203 5578,3213 5609,3226 5640,3240
+ 5671,3257 5697,3275 5718,3292 5735,3309 5747,3325 5757,3341 5764,3356 5769,3372
+ 5772,3386 5774,3400 5775,3413 5776,3424 5776,3434 5776,3441 5775,3446 5775,3449
+ 5775,3450" fill="#ffe0e0"
+	stroke="#000000" stroke-width="75px" stroke-linejoin="bevel"/>
+<!-- Line -->
+<polyline points=" 5550,3900 5550,5700 6750,5700 6750,4200 6450,3900 5550,3900" fill="#ffffff"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6450,3900 6450,4200 6750,4200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5700,4200 6450,4200"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,4350 6600,4350"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,4500 6600,4500"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,4800 6600,4800"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,5100 6600,5100"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,5250 6600,5250"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,5400 6600,5400"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,4950 6600,4950"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 5700,4650 6600,4650"
+	stroke="#8e8e8e" stroke-width="30px"/>
+<!-- Circle -->
+<circle cx="1874" cy="2549" r="1097" fill="#ffff00"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Text -->
+<text xml:space="preserve" x="3600" y="2700" fill="#000000" font-family="Times" font-style="italic" font-weight="normal" font-size="400" text-anchor="start">Page Printer Spooler</text>
+<!-- Text -->
+<text xml:space="preserve" x="3600" y="2250" fill="#000000" font-family="Times" font-style="italic" font-weight="normal" font-size="1200" text-anchor="start">PPR</text>
+<!-- Arc -->
+<path d="M 1309,2933 A 659 659 0 0 0 2400 2966"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Circle -->
+<circle cx="2277" cy="2134" r="91" fill="#000000"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Circle -->
+<circle cx="1459" cy="2134" r="91" fill="#000000"
+	stroke="#000000" stroke-width="8px"/>
+</g>
+</svg>
