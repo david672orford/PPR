@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# If request is for an old version of the PPR 1.XX documentation
+# which is no longer on the server, redirect to the docs for the
+# current 1.XX release.
+RewriteCond %{DOCUMENT_ROOT}/$1 !-d
+RewriteRule ^(ppr-doc-1\.[0-9][0-9])/(.*)$ /ppr-doc-1.54/$2 [R=302,L]
