@@ -1,9 +1,5 @@
+*~
+*.o
 Makefile.conf
 config.h
 subst_tool
-z_install_begin/getgrnam.o
-z_install_begin/getgrnam
-z_install_begin/getpwnam.o
-z_install_begin/getpwnam
-z_install_begin/id.o
-z_install_begin/id

@@ -34,7 +34,7 @@ information about other packages still applies.
 1) The PPR source archive (ppr-X.XX.tar.gz)
 
 2) Gzip (to uncompress the source archive)
-   (Gzip may be obtained from <http://www.gzip.org/>.)
+   (Gzip may be obtained from <https://www.gzip.org/>.)
 
 3) Tar (to unpack the source archive)
 
@@ -42,16 +42,16 @@ information about other packages still applies.
 
 5) GCC version 2.5.8 or later or the native C compiler on certain systems (the
    Configure script will tell you if you have this option.
-   <GCC may be obtained from <http://gcc.gnu.org/>.)
+   <GCC may be obtained from <https://gcc.gnu.org/>.)
 
 6) Perl 5.005 or later
-   (Which may be obtained form <http://www.cpan.org/>.)
+   (Which may be obtained form <https://www.cpan.org/>.)
 
 7) GNU dbm (GDBM)
    (Which may be obtained from <http://www.gnu.org/directory/gdbm.html>.)
 
 8) TDB <http://sourceforge.net/projects/tdb/>
-   (Which may be obtained from <http://sourceforge.net/projects/tdb/>.)
+   (Which may be obtained from <https://sourceforge.net/projects/tdb/>.)
 
 With the exception of TDB, all of these items are probably already installed
 on Linux systems.  For other systems, you should check first.  The version
@@ -108,7 +108,7 @@ If the following software is present, more input filters will be available:
 
 * DVIPS
 
-* plot2ps (Available from ftp://ppr-dist.trincoll.edu/pub/ppr/)
+* plot2ps
 
 * Transfig
 
@@ -118,7 +118,7 @@ If the following software is present, more input filters will be available:
 
 * GZIP
 
-* HTMLDOC (Available from http://www.easysw.com/~mike/htmldoc/)
+* HTMLDOC
 
 * Xpdf
 

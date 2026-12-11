@@ -32,7 +32,7 @@ include ../../Makefile.conf
 
 #=== Inventory ==============================================================
 
-GENERATED_IMAGES=pprlogo2.eps \
+GENERATED_IMAGES=pprlogo2.svg pprlogo2.eps \
 	pprlogo2-large.png pprlogo2-medium.png pprlogo2-small.png \
 	prn_testpage1.png prn_testpage2.png \
 	cliconf1.png \
@@ -46,6 +46,9 @@ all: $(GENERATED_IMAGES)
 
 .fig.png:
 	./fig2png --wiz $*.fig $*.png
+
+pprlogo2.svg: pprlogo2.fig
+	fig2dev -L svg pprlogo2.fig >pprlogo2.svg
 
 pprlogo2.eps: pprlogo2.fig
 	fig2dev -L eps pprlogo2.fig >pprlogo2.eps

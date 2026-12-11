@@ -1,15 +1,18 @@
-mouse:~ppr/src/History.txt
+History.txt
 
 This file contains a history of changes to PPR which occured after the
 release of version 1.00.
 
-
+==============================================================================
 1.00, 26 April 1995
+==============================================================================
 
 First public release.
 
 
+==============================================================================
 1.10, 27 April 1995--7 June 1995
+==============================================================================
 
 Removed "From:" line from message passed to Sendmail by pprd when sending
 a message listing the remaining printer faults.  This is so that Sendmail
@@ -72,7 +75,9 @@ Changed rule in ppr_infile.c for detecting PCL code so that documents with
 only one escape would still be detected.
 
 
+==============================================================================
 1.20, 8 June 1995--10 January 1996
+==============================================================================
 
 Fixed code in ppr_infile.c so that the ppr -o switch will work even if there
 is no "DefFiltOpts:" line in the printer or group configuration file.
@@ -603,7 +608,9 @@ Changed installprogs/fixup.sh so that it will put " # -z 'Default Zone" at
 the end of the papsrv line in rc.local.
 
 
+==============================================================================
 1.30a1, 17 January 1996--26 February 1996
+==============================================================================
 
 Fixed an echo command in pprsync to use $EECHO.
 
@@ -793,7 +800,9 @@ pprdrv/pprdrv_progress.c which preserved the file dates on queue files when
 writing the "Progress:" line.
 
 
+==============================================================================
 1.30a2, 26 February 1996--17 May 1996
+==============================================================================
 
 Changed myrealloc() to use number of members and size just like myalloc
 does.  Previously it took the number of bytes desired.
@@ -960,7 +969,9 @@ two copies.  The solution is to enhance ppr_nest.c so that it does better
 gabbing and so that it ignores the false terminator.
 
 
+==============================================================================
 1.30a3, 31 May 1996--14 June 1996
+==============================================================================
 
 Added ForLine, Time, and Reason arguments to responders.  Cleaned up
 responder code in ppr and pprd somewhat.
@@ -1020,7 +1031,9 @@ Set and exported HOME in xwin responder and xwin commentator so that they
 will work properly when invoked from pprd.
 
 
+==============================================================================
 1.30b1, 17 June 1996--18 July 1996.
+==============================================================================
 
 Removed HOME setting and exporting code from xwin responder and xwin
 commentator and moved it into pprd.c, ppr_main.c, and papsrv.c.
@@ -1045,7 +1058,9 @@ Fixed ppr/ppr_main.c: warning().  It was still using the [old?] job log
 file name format.
 
 
+==============================================================================
 1.30b2, 18 July 1996--2 October 1996
+==============================================================================
 
 Fixed ppop/ppop.c: print_reply():  it was not correctly parsing the return
 value at the start of the reply message.  This was because it initialized
@@ -1251,7 +1266,9 @@ count incremented past the trip value, then the printer would fault and then
 recover.
 
 
+==============================================================================
 1.30b3, 2 October 1996--21 November 1996
+==============================================================================
 
 Expanded lprsrv support for DEC lpr's -K switch.  It now supports
 "one_sided_duplex", "one_sided_tumble", and "two_sided_simplex".
@@ -1634,7 +1651,9 @@ PrinterError: xxxx ]%%" are looked up in lw_errors.conf in stead of
 lw_status.conf.
 
 
+==============================================================================
 1.30b4, 22 November 1996--26 November 1996
+==============================================================================
 
 Added rule to filter_lp/Makefile to create the link to filter_lp_autolf.
 (It is unclear when this was lost.)
@@ -1689,7 +1708,9 @@ Changed lprsrv.c: lprsrv_fatal() to fatal() with the usual arguments.
 Added code to pprd/pprd.c: fatal() to remove the lock file.
 
 
+==============================================================================
 1.30b5, 27 November 1996--10 December 1996
+==============================================================================
 
 Fixed Configure so that -lgdbm is left out of DBLIBS if user opts out of
 gdbm.
@@ -1855,7 +1876,9 @@ Corrected syntax errors in System V cancel code in lprsrv which prevented it
 from being compiled.
 
 
+==============================================================================
 1.30b6, 10 December 1996--8 January 1997
+==============================================================================
 
 Fixed bug in lprsrv which caused it to fail if it received more than one job
 during one connexion.  The index into the array of files received as part of
@@ -2036,7 +2059,9 @@ exit().  The fatal() function now calls exit_with_commentary() as its last
 act.
 
 
+==============================================================================
 1.30b7, 9 January 1997--7 March 1997.
+==============================================================================
 
 Fixed audio commentator so it can handle events of type
 COM_PRINTER_STATUS_UPDATES.
@@ -2258,7 +2283,9 @@ Added "%%Feature:" --> "%%IncludeFeature:" and "%%ExecuteFile:" to
 "%%IncludeDocument:" to ppr_old2new.c.
 
 
+==============================================================================
 1.30, 12 March 1997--4 April 1997
+==============================================================================
 
 Reworded ppr warnings about missing %%EndProlog to clearly indicate
 that one is being inserted.
@@ -2309,7 +2336,9 @@ casting gid_t, uid_t, and pid_t types to long int.
 Increased MAX_VMOPTIONS in global_defines.h from 10 to 15.
 
 
+==============================================================================
 1.31b1, 7 April 1997--20 August 1997
+==============================================================================
 
 * Changed lprsrv.c so that the file type "l" (leave control characters) no
 longer selects the dotmatrix emulator.  (Steve Hseih says that Windows NT
@@ -2621,7 +2650,9 @@ OPEN_MAX, removed OPEN_MAX from include/sysdep.h.
 changed pprd/pprd.c, papsrv/papsrv.c, and lprsrv/lprsrv.c accordingly.
 
 
+==============================================================================
 1.31b2, 21 August 1997--12 September 1997
+==============================================================================
 
 * Fixed procsets/Makefile, dotmatix/Makefile, ppd/ghostscript/Makefile,
 encodings/Makefile, fonts/Makefile
@@ -2679,7 +2710,9 @@ their pages in ascending order.  (Bug reported by Steve Hsieh.)
 -comments file.)
 
 
+==============================================================================
 1.31, 15 September 1997--6 October 1997.
+==============================================================================
 
 * Changed the names of some functions in pprdrv/pprdrv_progress.c removing
 bould underscores and changing pprdrv_state_update_write() to
@@ -2791,7 +2824,9 @@ directory if it is a directory (for Solaris 2.x), if it executable (sane
 interface program), or if it does not begin with "#UPRINT".
 
 
+==============================================================================
 1.32a1, 7 October 1997--16 October 1997.
+==============================================================================
 
 * UPRINT: Added OSF options support to uprint_lpr, the RFC 1179 dispatcher, added
 LPR_EXTENSIONS_OSF support to the lpr dispatcher.
@@ -2841,7 +2876,9 @@ entered in the table yet.
 instances of strip from the Makefiles (to ease debugging).
 
 
+==============================================================================
 1.32a2, 17 October 1997--6 November 1997.
+==============================================================================
 
 * Added uprint-remote.conf and moved all current uprint.conf functions to
 uprint-remote.conf.
@@ -2899,7 +2936,9 @@ Added a "hangup_on_close=" option.  Added "rtscts=" option.
 * Fixed AT&T port so it compiles again.  It probably didn't work in 1.30 and 1.31.
 
 
+==============================================================================
 1.32a3, 14 November 1997--21 November 1997.
+==============================================================================
 
 * Fixed ppad charge rounding error.  (Reported by Klaus vom Scheidt
 <vscheidt@sun10rz2.rz.uni-leipzig.de>.)
@@ -2951,7 +2990,9 @@ line was being parsed twice.
 * ppr: Improved the messages about imperfect medium matches.
 
 
+==============================================================================
 1.32a4, 24 November 1997--20 January 1998.
+==============================================================================
 
 * Wrote code to read uprint.conf and removed the NORMAL_LPR_PATH and friends
   from sysdep.h and uprint.h, also removed NATIVE_SPOOLERS_SIDELINED from
@@ -2996,7 +3037,9 @@ line was being parsed twice.
   point.
 
 
+==============================================================================
 1.32a5, 22 January 1998--26 February 1998.
+==============================================================================
 
 * Renamed interfaces/feedback_test.ps feedback_test1.ps.  Moved
   tests/misc_old/int_test.ps and int_test2.ps to interfaces and renamed
@@ -3219,7 +3262,9 @@ line was being parsed twice.
 * Fixed gramatical errors in the printer alert messages in pprd/pprd_alerts.c.
 
 
+==============================================================================
 1.32b1, 26--27 February 1998.
+==============================================================================
 
 * Added "/usr/local/cap60/lib" to the list of directories searched for the
   CAP 6.0 library.
@@ -3257,7 +3302,9 @@ line was being parsed twice.
   workaround for a bug in the NFS he is using.
 
 
+==============================================================================
 1.32b2, 2 March 1998--20 March 1998
+==============================================================================
 
 * Fixed dependency errors in libuprint/Makefile and uprint/Makefile.
 
@@ -3364,7 +3411,9 @@ line was being parsed twice.
   and egid are correct.
 
 
+==============================================================================
 1.32b3, 23 March 1998--3 April 1998
+==============================================================================
 
 * Added confirmation messages to Configure script for A4 vs. US Letter and
   GNU gettext().
@@ -3468,7 +3517,9 @@ line was being parsed twice.
 * Moved fixed_cc_osf from misc to installprogs.
 
 
+==============================================================================
 1.32, 6 April 1998--30 April 1998
+==============================================================================
 
 * Added code to .ppr header parser to issue a warning of a line is unrecognized.
 
@@ -3545,7 +3596,9 @@ line was being parsed twice.
   directory.
 
 
+==============================================================================
 1.40a1, 1 May 1998--3 August 1998
+==============================================================================
 
 * Changed the global.mk definition of MAILX for SGI from "mailx" to
   "/usr/sbin/mailx".  This need was not recognized previously because
@@ -3775,7 +3828,9 @@ line was being parsed twice.
 * Updates to misc/README_MISC.txt.
 
 
+==============================================================================
 1.40a2, 13 August 1998--11 September 1998
+==============================================================================
 
 * Began internationalization of papsrv.
 
@@ -3951,7 +4006,9 @@ line was being parsed twice.
 * Fixed inacuracies in help messages for ppad media commands.
 
 
+==============================================================================
 1.40a3, 14 September 1998--18 September 1998
+==============================================================================
 
 * Turned off -H editps which was made on by default in 1.40a2.  I have mixed
   fealings about turning this off, but it requires Perl.
@@ -4045,7 +4102,9 @@ line was being parsed twice.
   Olivier Tharan <olive@imaginet.fr>.
 
 
+==============================================================================
 1.40a4, 5 October 1998--12 November 1998
+==============================================================================
 
 * Reviewed exit code in atalk_ali.c, atalk_cap.c, serial.c, parallel,c, and
   tcpip.c, making them all call identical do_exit() fuctions and making sure
@@ -4178,7 +4237,9 @@ line was being parsed twice.
   $(SHAREDIR)/man and $(SHAREDIR)/htmldocs.
 
 
+==============================================================================
 1.40a5, 13 November 1998--18 February 1999
+==============================================================================
 
 * Moved some pprd functions into pprd/pprd_destid.c, moved libppr/nodeid.c
   into pprd/pprd_nodeid.c.
@@ -4370,7 +4431,9 @@ line was being parsed twice.
   $CONFDIR/printers.
 
 
+==============================================================================
 1.40a6, 18 February 1999--22 July 1999
+==============================================================================
 
 * Moved the fonts and AFM files distributed with PPR from
   $(SHAREDIR)/cache/font and $(SHAREDIR)/AFM to $(SHAREDIR)/fonts.
@@ -4838,7 +4901,9 @@ line was being parsed twice.
 * Added filters_misc/pdf_xpdf.sh to use xpdf's pdftops.
 
 
+==============================================================================
 1.40a7, 26 July 1999--10 August 1999
+==============================================================================
 
 * Fixed pprd_respond.c to read "N-Up:" rather than "N_Up:".  This problem
   had broken the money charge stated in the responder message.
@@ -5111,7 +5176,9 @@ line was being parsed twice.
   if it doesn't have [pprproto] and [pprwin95] sections.
 
 
+==============================================================================
 1.40a8, 11 August 1999--15 December 1999
+==============================================================================
 
 * Modified pprdrv/pprdrv.c:copy_data() so that if a "Bytes" section runs
   off the end of the file, it won't copy -1 cast to char to the printer
@@ -5566,7 +5633,9 @@ line was being parsed twice.
   and extensive to easily describe.
 
 
+==============================================================================
 1.40b1, 15 December 1999--26 January 2000
+==============================================================================
 
 * Added LOGDIR to tool4make/paths.c and changed the name of the Perl output
   file form paths.pl (Perl library) to paths.ph (Perl header).  Added
@@ -5829,7 +5898,9 @@ line was being parsed twice.
   up Bash 2.  ("exec - >$ADDRESS" instead of "exec >$ADDRESS").
 
 
+==============================================================================
 1.40b2, 28 January 2000--14 February 2000
+==============================================================================
 
 * Added information about Digest Authentication to www/README.txt.
 
@@ -6033,7 +6104,9 @@ line was being parsed twice.
   had invoked it!
 
 
+==============================================================================
 1.40, 15 February 2000--23 February 2000
+==============================================================================
 
 * Moved the makefile version setting for Makefile and the docs/ makefiles
   into include/version.mk.
@@ -6062,7 +6135,9 @@ line was being parsed twice.
   libscript/speach_commentary.pl, did not add a sound file.
 
 
+==============================================================================
 1.41a1, 23 February 2000--18 July 2000
+==============================================================================
 
 * Fixed "forceaufssecurity" in papsrv/papsrv_conf.c.
 
@@ -6357,7 +6432,9 @@ line was being parsed twice.
   host names.
 
 
+==============================================================================
 1.41b1, 18 July 2000--15 September 2000
+==============================================================================
 
 * Fixed bug in makeprogs/installcp.sh (changed "==" to "=" in first if).
 
@@ -6461,7 +6538,9 @@ line was being parsed twice.
   Currently it only contains code for AppleTalk.
 
 
+==============================================================================
 1.41b2, 15 September 2000--18 December 2000
+==============================================================================
 
 * www/cgi_error.pl:error_doc(): added optional charset and content_language
   parameters.
@@ -6706,7 +6785,9 @@ line was being parsed twice.
   so that it works.
 
 
+==============================================================================
 1.41, 21 December 2000--8 January 2001
+==============================================================================
 
 * libuprint/uprint-newconf.c: Added --remove option (which is used by the
   RPM package).
@@ -6796,7 +6877,9 @@ line was being parsed twice.
   timeout.
 
 
+==============================================================================
 1.42, 5 January 2001--30 January 2001
+==============================================================================
 
 * Added include/ppr_query.h and libppr/query.c.
 
@@ -6895,7 +6978,9 @@ line was being parsed twice.
   an onclick event handler to close it.
 
 
+==============================================================================
 1.43, 1 February 2001--28 March 2001
+==============================================================================
 
 * added libgu/gu_snmp.c.
 
@@ -6980,7 +7065,9 @@ line was being parsed twice.
   mode.
 
 
+==============================================================================
 1.44b1, 28 March 2001--7 May 2001
+==============================================================================
 
 * Added pprdrv/pprdrv_pjl_messages.c and pprdrv/pjl-messages.conf.
 
@@ -7132,7 +7219,9 @@ line was being parsed twice.
   that it displays long descriptions of the columns.
 
 
+==============================================================================
 1.44b2, 8 May 2001--5 June 2001
+==============================================================================
 
 * Makefile: changed "make realclean" to "make distclean".  Added "make
   veryclean" to remove the generated documentation files as well.
@@ -7257,7 +7346,9 @@ line was being parsed twice.
   BSD license.
 
 
+==============================================================================
 1.44, 5 June 2001--31 July 2001
+==============================================================================
 
 * moved misc/modes-3.3.mf to filters_misc/ and improved the documentation at
   the top of filters_misc/mfmodes.conf.
@@ -7336,7 +7427,9 @@ line was being parsed twice.
   does not exist.  This brings the code back in line with the comments.
 
 
+==============================================================================
 1.50a1, 1 August 2001--27 February 2002.
+==============================================================================
 
 * Replaced makeprogs/global.mk.4rpm with a series of them for different
   arch-vendor-os combinations.
@@ -7558,7 +7651,9 @@ line was being parsed twice.
   rather than papsrv.conf.
 
 
+==============================================================================
 1.50a2, 27 February 2002--8 November 2002.
+==============================================================================
 
 * Moved responder message building out of pprd/pprd_respond.c and into
   responders/ppr-respond.c.
@@ -7942,7 +8037,9 @@ line was being parsed twice.
 * pprdrv/pprdrv_ppd.c: added code to ban slashes in RIP names in PPD files.
 
 
+==============================================================================
 1.50b1, 13 November 2002--22 January 2003.
+==============================================================================
 
 * libuprint/claim_lpr.c: Added code to skip spurious blanks before the list
   of queue names in printcap.
@@ -8150,7 +8247,9 @@ line was being parsed twice.
   Tar syntax).
 
 
+==============================================================================
 1.50, 22 January 2003--14 February 2003.
+==============================================================================
 
 * fontutils/ppr-indexfonts.c: Fixed the code introduced in 1.50b1 which was
   supposed to skip broken symbolic links.  Added code to deal with
@@ -8221,7 +8320,9 @@ line was being parsed twice.
   user ran the regression tests.
 
 
+==============================================================================
 1.51, 15 February 2003--24 July 2003.
+==============================================================================
 
 * www/index.html: fixed broken links to documentation.  I am more than
   a little annoyed that several browsers have been hiding the fact that
@@ -8615,7 +8716,9 @@ line was being parsed twice.
   message.
 
 
+==============================================================================
 1.52, 24 July 2003--24 September 2003.
+==============================================================================
 
 Bug Fixes
 
@@ -8829,7 +8932,9 @@ Internet Printing Protocol Work
   operations.  This is sufficient for basic printing.
 
 
+==============================================================================
 1.53a1, 24 September 2003--16 March 2004.
+==============================================================================
 
 * z_install_end/: fixed minor RPM build problems.
 
@@ -9056,7 +9161,9 @@ Internet Printing Protocol Work
 * pprd/pprd_ipp.c: added handlers for queue listing, listing printers, and listing groups.
 
 
+==============================================================================
 1.53a2, 20 February 2004--21 September 2004.
+==============================================================================
 
 Note:  During a2's rather long life, many users downloaded it from CVS.  By 
 the end of its life, the code was of at least beta quality.  For this reason,
@@ -9382,7 +9489,9 @@ no final tarball was released.
 * editps/Windows_XP: added
 
 
+==============================================================================
 1.53b1, 22 September 2004--13 October 2004
+==============================================================================
 
 * added debian/Makefile, removed some of the unnecessary files
   from debian/.
@@ -9390,7 +9499,9 @@ no final tarball was released.
 * added uprint/uprint-lpc.c.
 
 
+==============================================================================
 1.53, 5 October 2004--11 December 2004
+==============================================================================
 
 * z_install_end/ppr.sh: added code it bail out if PPR is no longer installed.
   This is needed because initscripts are considered configuration files in
@@ -9438,7 +9549,11 @@ no final tarball was released.
   translated root drirectory from SCRIPT_NAME when running CGI scripts.
   
 
+==============================================================================
 2.00a1, 11 December 2004--16 May 2014
+==============================================================================
+
+(Git Tag: PPR_2_00a1, Hash: fb80511a4f7a4a9c1df48e1d7cac08a47d06b0ee)
 
 * added config.h.in; added subst_tool.c; modified Config to generate a 
   Makefile.conf which exports numberous variables rather than writing them
@@ -10172,5 +10287,12 @@ no final tarball was released.
 
 * filter_pcl/PCLParse.java: added code to discard the raster data from
   ESC * b W since we do not yet have code to handle it.
+
+
+==============================================================================
+2.00a2, 8 December 2026--10 December 2026
+==============================================================================
+
+* dropt filters_typeset since finishing it would be a major project
 
 

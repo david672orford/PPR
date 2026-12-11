@@ -1,12 +1,11 @@
 This directory contains the source code for PPR. PPR is a print spooler for
 PostScript printers. The latest version of PPR may be obtained from:
 
-	http://ppr-dist.trincoll.edu/pub/ppr/
-	ftp://ppr-dist.trincoll.edu/pub/ppr/
+	https://ppr-dist.trincoll.edu/pub/ppr/
 
 The PPR home page is at:
 
-	http://ppr.trincoll.edu/
+	https://ppr.trincoll.edu/
 
 =============================================================================
  Documentation
