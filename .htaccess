@@ -5,3 +5,6 @@ RewriteEngine On
 # current 1.XX release.
 RewriteCond %{DOCUMENT_ROOT}/$1 !-d
 RewriteRule ^(ppr-doc-1\.[0-9][0-9])/(.*)$ /ppr-doc-1.54/$2 [R=302,L]
+
+RewriteRule ^wiki/(.*)$ https://github.com/david672orford/PPR/wiki/$1 [R=302,L]
+
