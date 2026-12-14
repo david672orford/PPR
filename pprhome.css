@@ -72,6 +72,9 @@ P {
 UL {
 	padding-left: 1.2em;
 	}
+LI {
+	margin: .1em 0;
+	}
 
 TABLE.finelines,TABLE.finelines TH,TABLE.finelines TD {
         border-color: black;
