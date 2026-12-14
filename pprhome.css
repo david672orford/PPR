@@ -5,9 +5,11 @@ BODY {
 	color: black;
 	}
 
-/* PPR Logo */
 HEADER IMG {
 	float: right;
+	}
+HEADER H1 {
+	margin-top: 0;
 	}
 
 SECTION {
