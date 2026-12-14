@@ -1,0 +1,117 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: Re: PPR: 64 bit? -->
+<!--X-From-R13: Rnivq Qunccryy &#60;Rnivq.QunccryyNgevapbyy.rqh> -->
+<!--X-Date: Wed, 06 Sep 2006 14:09:02 &#45;0400 -->
+<!--X-Message-Id: 44FF0EC8.9040301@trincoll.edu -->
+<!--X-Content-Type: text/plain -->
+<!--X-Reference: 44FB759D.7070804@uky.edu -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Re: PPR: 64 bit?</title>
+<link rev="made" href="mailto:David.Chappell@trincoll.edu">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00010.html">Date Prev</a>][<a href="msg00012.html">Date Next</a>][<a href="msg00010.html">Thread Prev</a>][<a href="msg00012.html">Thread Next</a>][<a href="maillist.html#00011">Date Index</a>][<a href="threads.html#00011">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>Re: PPR: 64 bit?</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>Subject</em>: Re: PPR: 64 bit?</li>
+<li><em>From</em>: David Chappell &lt;<a href="mailto:David.Chappell%40trincoll.edu">David.Chappell@trincoll.edu</a>&gt;</li>
+<li><em>Date</em>: Wed, 06 Sep 2006 14:09:12 -0400</li>
+<li><em>In-reply-to</em>: &lt;<a href="msg00010.html">44FB759D.7070804@uky.edu</a>&gt;</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>Organization</em>: Trinity College, Hartford, Connecticut, USA</li>
+<li><em>References</em>: &lt;<a href="msg00010.html">44FB759D.7070804@uky.edu</a>&gt;</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Thunderbird 1.5.0.5 (X11/20060728)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<pre style="margin: 0em;">
+Kenneth Tindle writes:
+</pre><blockquote style="border-left: #5555EE solid 0.2em; margin: 0em; padding-left: 0.85em"><pre style="margin: 0em;">
+Has anybody got PPR 1.54 running on x86_64?  This would mean compiled
+for the Athlon 64 with gcc 4.x.
+
+It seems this is not working.  Pointer problems and double frees.
+</pre></blockquote><tt>I ran into this while trying to reproduce the problem with ppop's 
+</tt><tt>permissions.  It seems the big problem is in 
+</tt><tt>nonppr_misc/snprintf/snprintf.c.  There is a newer version in PPR 2.XX.  
+</tt><tt>I have ported this newer version back to 1.5X and the problems I was 
+</tt><tt>having have gone away.
+</tt><pre style="margin: 0em;">
+
+</pre><tt>I have commited this change to CVS.  When I have fixed the other bugs 
+</tt><tt>which you reported I will make a new release.
+</tt><pre style="margin: 0em;">
+
+
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<ul><li><strong>Follow-Ups</strong>:
+<ul>
+<li><strong><a name="00012" href="msg00012.html">Re: PPR: 64 bit?</a></strong>
+<ul><li><em>From:</em> Kenneth Tindle &lt;ktindle@uky.edu&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<ul><li><strong>References</strong>:
+<ul>
+<li><strong><a name="00010" href="msg00010.html">PPR: 64 bit?</a></strong>
+<ul><li><em>From:</em> Kenneth Tindle &lt;ktindle@uky.edu&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00010.html">PPR: 64 bit?</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00012.html">Re: PPR: 64 bit?</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00010.html">PPR: 64 bit?</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00012.html">Re: PPR: 64 bit?</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00011"><strong>Date</strong></a></li>
+<li><a href="threads.html#00011"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>

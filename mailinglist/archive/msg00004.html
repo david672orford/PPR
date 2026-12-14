@@ -1,0 +1,124 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: PPR: problem compiling/running ppr&#45;1.54 -->
+<!--X-From-R13: [nguvnf Epuraxre &#60;znguvnf.fpuraxreNtlzyvrfgny.pu> -->
+<!--X-Date: Fri, 18 Aug 2006 10:43:29 &#45;0400 -->
+<!--X-Message-Id: 44E5D103.3000901@gymliestal.ch -->
+<!--X-Content-Type: text/plain -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>PPR: problem compiling/running ppr-1.54</title>
+<link rev="made" href="mailto:mathias.schenker@gymliestal.ch">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00003.html">Date Prev</a>][<a href="msg00005.html">Date Next</a>][<a href="msg00003.html">Thread Prev</a>][<a href="msg00005.html">Thread Next</a>][<a href="maillist.html#00004">Date Index</a>][<a href="threads.html#00004">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>PPR: problem compiling/running ppr-1.54</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: <a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a></li>
+<li><em>Subject</em>: PPR: problem compiling/running ppr-1.54</li>
+<li><em>From</em>: Mathias Schenker &lt;<a href="mailto:mathias.schenker%40gymliestal.ch">mathias.schenker@gymliestal.ch</a>&gt;</li>
+<li><em>Date</em>: Fri, 18 Aug 2006 16:38:59 +0200</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Thunderbird 1.5.0.5 (Windows/20060719)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<tt>I'm trying to get ppr to run on my machine. It's an AMD 64bit system, 
+</tt><tt>linux kernel 2.6.13, glibc 2.3.5, gcc 4.0.2.
+</tt><pre style="margin: 0em;">
+
+</pre><tt>There seems to be a problem with libraries, but I can't figure out what 
+</tt><tt>or where...
+</tt><pre style="margin: 0em;">
+
+ppr/logs/pprdrv has entries of the sort:
+
+</pre><tt>FATAL (...time...): read_PPD_file(): can't open &quot;double free or 
+</tt><tt>corruption (!prev)/(NULL)&quot;, errno=2 (No such file or directory)
+</tt><pre style="margin: 0em;">
+
+The filename is some text fragment from elsewhere.
+
+A similar error message is printed upon the query
+
+ppad show printer_name:
+
+</pre><tt>ppad: can't open PPD file &quot;double free or corruption (!prev)/(NULL)&quot;, 
+</tt><tt>errno=2 (No such file or directory)
+</tt><pre style="margin: 0em;">
+
+needless to say, nothing gets printed at all...
+
+In ppr/printers/alerts I find the following message:
+
+Fri Aug....
+</pre><tt>Printing aborted because pprdrv died. The stated reason for its death 
+</tt><tt>(killed by signal 0) is nonsense but may indicate that dynamic linking 
+</tt><tt>failed due to a problem with the shared library search path.
+</tt><pre style="margin: 0em;">
+...
+
+Can anybody please help me out here? I've no clue where to look.
+
+thanx
+
+mathias
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00003.html">PPR: PPR 1.54 released</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00005.html">PPR: ppop is deranged!</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00003.html">PPR: PPR 1.54 released</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00005.html">PPR: ppop is deranged!</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00004"><strong>Date</strong></a></li>
+<li><a href="threads.html#00004"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>

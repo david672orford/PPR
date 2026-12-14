@@ -1,0 +1,133 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: Re: PPR: 1.53 link error on NetBSD -->
+<!--X-From-R13: Rnivq Qunccryy &#60;Rnivq.QunccryyNgevapbyy.rqh> -->
+<!--X-Date: Tue, 03 May 2005 17:59:52 &#45;0400 -->
+<!--X-Message-Id: 4277F451.4070502@trincoll.edu -->
+<!--X-Content-Type: text/plain -->
+<!--X-Reference: l03102800be9d99675a0a@172.16.7.4 -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Re: PPR: 1.53 link error on NetBSD</title>
+<link rev="made" href="mailto:David.Chappell@trincoll.edu">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00001.html">Date Prev</a>][<a href="msg00003.html">Date Next</a>][<a href="msg00001.html">Thread Prev</a>][<a href="msg00003.html">Thread Next</a>][<a href="maillist.html#00002">Date Index</a>][<a href="threads.html#00002">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>Re: PPR: 1.53 link error on NetBSD</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>Subject</em>: Re: PPR: 1.53 link error on NetBSD</li>
+<li><em>From</em>: David Chappell &lt;<a href="mailto:David.Chappell%40trincoll.edu">David.Chappell@trincoll.edu</a>&gt;</li>
+<li><em>Date</em>: Tue, 03 May 2005 17:59:45 -0400</li>
+<li><em>In-reply-to</em>: &lt;l03102800be9d99675a0a@172.16.7.4&gt;</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>Organization</em>: Trinity College, Hartford, Connecticut, USA</li>
+<li><em>References</em>: &lt;l03102800be9d99675a0a@172.16.7.4&gt;</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Mozilla Thunderbird 1.0.2 (X11/20050404)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<pre style="margin: 0em;">
+Hauke Fath wrote:
+
+</pre><blockquote style="border-left: #5555EE solid 0.2em; margin: 0em; padding-left: 0.85em"><pre style="margin: 0em;">
+Hi,
+
+a PPR 1.53 compile on NetBSD 3 (beta) fails with what appears to be a link
+error:
+
+</pre><tt> 
+</tt><tt>
+</tt></blockquote><pre style="margin: 0em;">
+
+</pre><blockquote style="border-left: #5555EE solid 0.2em; margin: 0em; padding-left: 0.85em"><pre style="margin: 0em;">
+../libppr.a(findres.o)(.text+0x258): In function `try_fontindex':
+: undefined reference to `error'
+../libppr.a(findres.o)(.text+0x31c): In function `try_fontindex':
+: undefined reference to `error'
+gmake: *** [papd] Error 1
+*** Error code 1
+
+
+grep(1)ing through the sources, I can see quite a few points where an
+error() function is defined, but none appears to be in reach for
+libppr/findres.c.
+
+Any ideas how to fix this?
+</pre><tt> 
+</tt><tt>
+</tt></blockquote><tt>It must be that other systems have an error() function in the C library 
+</tt><tt>which masked the fact that error() is missing from papd.c.  To fix it, 
+</tt><tt>find the debug() function in papd.c, make a copy of it, rename it error, 
+</tt><tt>change the string &quot;DEBUG&quot; to &quot;ERROR&quot;.  That's it.  They are pretty much 
+</tt><tt>the same.
+</tt><pre style="margin: 0em;">
+
+</pre><tt>I am commiting the fix to CVS right now, so you can look at it if you 
+</tt><tt>want to.
+</tt><pre style="margin: 0em;">
+
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<ul><li><strong>References</strong>:
+<ul>
+<li><strong><a name="00001" href="msg00001.html">PPR: 1.53 link error on NetBSD</a></strong>
+<ul><li><em>From:</em> Hauke Fath &lt;hauke@Espresso.Rhein-Neckar.DE&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00001.html">PPR: 1.53 link error on NetBSD</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00003.html">PPR: PPR 1.54 released</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00001.html">PPR: 1.53 link error on NetBSD</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00003.html">PPR: PPR 1.54 released</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00002"><strong>Date</strong></a></li>
+<li><a href="threads.html#00002"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>

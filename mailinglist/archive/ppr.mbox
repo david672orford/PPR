@@ -1,0 +1,1589 @@
+From David.Chappell@trincoll.edu Wed Mar 30 11:42:40 2005
+Received: from usmtp2.cc.trincoll.edu ([157.252.10.102])
+	by tarzan with esmtp (Exim 4.34) id 1DGgH9-0005Vn-Vw
+	for ppr@lists.trincoll.edu; Wed, 30 Mar 2005 11:42:40 -0500
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1DGgHC-0000pY-JF
+	for ppr@lists.trincoll.edu; Wed, 30 Mar 2005 11:42:42 -0500
+Message-ID: <424AD6FF.9060804@trincoll.edu>
+Date: Wed, 30 Mar 2005 11:42:39 -0500
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Mozilla Thunderbird 0.9 (X11/20041124)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: [ppr] Changes to PPR mailing list
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+List-Id: "Mailing list for PPR users." <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Wed, 30 Mar 2005 16:42:40 -0000
+
+The PPR mailing list has been moved to a new server running Mailman.  
+The new address for posting messages to the list is 
+ppr@lists.trincoll.edu.  Information on using the new list can be found 
+at http://ppr.trincoll.edu/mailinglist.html.
+
+Mailman provides a number of new features including a web interface for 
+managing one's subscription and an improved message archive.  It should 
+also ease the burden on the list administrator by automatically 
+unsubscribing addresses which are no longer valid.
+
+
+
+From hauke@Espresso.Rhein-Neckar.DE Tue May 03 17:25:22 2005
+Received: from la3serv.rninet.de ([62.225.55.3])
+	by tarzan with esmtp (Exim 4.34) id 1DT4tO-0000w4-Bt
+	for ppr@lists.trincoll.edu; Tue, 03 May 2005 17:25:22 -0400
+Received: (from uucp@localhost)
+	by la3serv.rninet.de (8.12.10/8.12.10) with UUCP id j43LLJrm010275
+	for ppr@lists.trincoll.edu; Tue, 3 May 2005 23:21:19 +0200
+Received: from 172.16.7.4 (q650.causeuse.org [172.16.7.4])
+	by pizza.causeuse.org (8.13.3/8.13.3) with ESMTP id j43LGi93006825;
+	Tue, 3 May 2005 23:16:54 +0200 (CEST)
+X-Sender: hauke@mail-int
+Message-Id: <l03102800be9d99675a0a@172.16.7.4>
+Mime-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+X-Deutsche-Rechtschreibung: Duden, 19. Aufl. 1986
+User-Agent: Eudora Light 3.1.3 (Macintosh)
+X-message-flag: Please send plain text messages only. Thank you.
+Date: Tue, 3 May 2005 23:16:41 +0200
+To: ppr@lists.trincoll.edu
+From: Hauke Fath <hauke@Espresso.Rhein-Neckar.DE>
+Cc: Hauke Fath <hauke@Espresso.Rhein-Neckar.DE>
+Subject: PPR: 1.53 link error on NetBSD
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 03 May 2005 21:25:22 -0000
+
+Hi,
+
+a PPR 1.53 compile on NetBSD 3 (beta) fails with what appears to be a link
+error:
+
+[...]
+
+===========================================
+=    running gmake in papd
+===========================================
+
+[...]
+
+cc -Wall -Wpointer-arith -Wmissing-declarations -O2 -mcpu=supersparc
+-I/usr/pkg/include -I ../include -DPPR_NETBSD
+-DHOMEDIR=\"/usr/pkg/libexec/ppr\" -DSHAREDIR=\"/usr/pkg/share/ppr\"
+-DCONFDIR=\"/etc/ppr\" -DVAR_SPOOL_PPR=\"/var/spool/ppr\"
+-DTEMPDIR=\"/tmp\" -DSYSBINDIR=\"/usr/pkg/bin\"
+-DXWINBINDIR=\"/usr/X11R6/bin\"  -DINTERNATIONAL -DHAVE_ZLIB -c
+papd_login_rbi.c
+cc -L/usr/pkg/lib -Wl,-R/usr/pkg/lib -lintl -lc -o papd papd.o papd_ali.o
+papd_conf.o papd_query.o papd_printjob.o papd_login_aufs.o papd_login_rbi.o
+../libppr.a ../libgu.a ../libpprdb.a /usr/pkg/lib/libnatali.a
+/usr/pkg/lib/libatalk.a -lintl -lz
+../libppr.a(findres.o)(.text+0x258): In function `try_fontindex':
+: undefined reference to `error'
+../libppr.a(findres.o)(.text+0x31c): In function `try_fontindex':
+: undefined reference to `error'
+gmake: *** [papd] Error 1
+*** Error code 1
+
+
+grep(1)ing through the sources, I can see quite a few points where an
+error() function is defined, but none appears to be in reach for
+libppr/findres.c.
+
+Any ideas how to fix this?
+
+	hauke
+
+--
+/~\  The ASCII Ribbon Campaign
+\ /    No HTML/RTF in email
+ X     No Word docs in email
+/ \  Respect for open standards
+
+
+
+
+From David.Chappell@trincoll.edu Tue May 03 17:59:52 2005
+Received: from usmtp2.cc.trincoll.edu ([157.252.10.102])
+	by tarzan with esmtp (Exim 4.34) id 1DT5Qm-0000z9-E2
+	for ppr@lists.trincoll.edu; Tue, 03 May 2005 17:59:52 -0400
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1DT5Qz-0006Th-4X
+	for ppr@lists.trincoll.edu; Tue, 03 May 2005 18:00:05 -0400
+Message-ID: <4277F451.4070502@trincoll.edu>
+Date: Tue, 03 May 2005 17:59:45 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Mozilla Thunderbird 1.0.2 (X11/20050404)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: 1.53 link error on NetBSD
+References: <l03102800be9d99675a0a@172.16.7.4>
+In-Reply-To: <l03102800be9d99675a0a@172.16.7.4>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 03 May 2005 21:59:52 -0000
+
+Hauke Fath wrote:
+
+>Hi,
+>
+>a PPR 1.53 compile on NetBSD 3 (beta) fails with what appears to be a link
+>error:
+>
+>  
+>
+
+>../libppr.a(findres.o)(.text+0x258): In function `try_fontindex':
+>: undefined reference to `error'
+>../libppr.a(findres.o)(.text+0x31c): In function `try_fontindex':
+>: undefined reference to `error'
+>gmake: *** [papd] Error 1
+>*** Error code 1
+>
+>
+>grep(1)ing through the sources, I can see quite a few points where an
+>error() function is defined, but none appears to be in reach for
+>libppr/findres.c.
+>
+>Any ideas how to fix this?
+>  
+>
+It must be that other systems have an error() function in the C library 
+which masked the fact that error() is missing from papd.c.  To fix it, 
+find the debug() function in papd.c, make a copy of it, rename it error, 
+change the string "DEBUG" to "ERROR".  That's it.  They are pretty much 
+the same.
+
+I am commiting the fix to CVS right now, so you can look at it if you 
+want to.
+
+
+
+From David.Chappell@trincoll.edu Tue Apr 11 16:59:48 2006
+Received: from usmtp2.cc.trincoll.edu ([157.252.10.102])
+	by tarzan with esmtp (Exim 4.50) id 1FTPxk-0004qK-5u
+	for ppr@lists.trincoll.edu; Tue, 11 Apr 2006 16:59:48 -0400
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1FTPxu-0007hw-Us
+	for ppr@lists.trincoll.edu; Tue, 11 Apr 2006 16:59:58 -0400
+Message-ID: <443C18CE.4070408@trincoll.edu>
+Date: Tue, 11 Apr 2006 16:59:58 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Thunderbird 1.5 (X11/20060309)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=KOI8-R; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: PPR: PPR 1.54 released
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 11 Apr 2006 20:59:48 -0000
+
+PPR version 1.54 has been released.  It may be obtained from:
+
+http://sourceforge.net/project/showfiles.php?group_id=11425&package_id=10535
+
+This is an interim maintenance release.  There are no new features.  An 
+abbreviated change list:
+
+* Fixes for GCC 4.0 and minor compile problems
+* Linux USB printing and browsing fixes
+* Linux parallel port printing fixes
+* SMB printing fixes
+* Fixed page counting when the Windows XP PostScript drivers N-Up 
+feature is used (requires enabling of editps).
+* Other minor bug fixes
+
+Most of these changes were backported from the 2.XX branch.  The 2.XX 
+branch is developing nicely.  IPP support is much improved.  It is 
+expected that 2.00 will be able to serve as a drop-in replacement for 
+CUPS.  This will automatically provide PPR features to modern desktop 
+applications such as Mozilla, Openoffice.org, and the KDE and GNOME 
+applications.
+
+
+
+
+From mathias.schenker@gymliestal.ch Fri Aug 18 10:43:29 2006
+Received: from usmtp1.cc.trincoll.edu ([157.252.10.101])
+	by tarzan with esmtp (Exim 4.50) id 1GE5ZJ-00037h-F0
+	for ppr@lists.trincoll.edu; Fri, 18 Aug 2006 10:43:29 -0400
+Received: from mail.gymliestal.ch ([212.117.103.12])
+	by usmtp1.cc.trincoll.edu with esmtp (Exim 4.30) id 1GE5V6-0006rh-Ep
+	for ppr@lists.trincoll.edu; Fri, 18 Aug 2006 10:39:08 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by mail.gymliestal.ch (Postfix) with ESMTP id D770D1F831
+	for <ppr@lists.trincoll.edu>; Fri, 18 Aug 2006 16:39:05 +0200 (CEST)
+Received: from mail.gymliestal.ch (localhost [127.0.0.1])
+	by localhost (AvMailGate-2.0.3-24) id 27823-09625540;
+	Fri, 18 Aug 2006 16:39:05 +0200
+Received: by mail.gymliestal.ch (Postfix, from userid 11)
+	id C27193AD20; Fri, 18 Aug 2006 16:39:05 +0200 (CEST)
+Received: from [192.168.3.213] (unknown [192.168.3.213])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.gymliestal.ch (Postfix) with ESMTP id DAE081F831
+	for <ppr@lists.trincoll.edu>; Fri, 18 Aug 2006 16:39:04 +0200 (CEST)
+X-Spam-Checker-Version: SpamAssassin 3.1.0 (2005-09-13) on 
+	obelix.gymliestal.ch
+X-Spam-Level: 
+X-Spam-Status: No, score=-104.0 required=5.0 tests=ALL_TRUSTED,AWL,BAYES_00,
+	USER_IN_WHITELIST autolearn=ham version=3.1.0
+Message-ID: <44E5D103.3000901@gymliestal.ch>
+Date: Fri, 18 Aug 2006 16:38:59 +0200
+From: Mathias Schenker <mathias.schenker@gymliestal.ch>
+User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiVirus: checked by AntiVir MailGate (version: 2.0.3-24; AVE: 7.1.0.15;
+	VDF: 6.35.0.56; host: obelix.gymliestal.ch)
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+X-Mailman-Approved-At: Fri, 18 Aug 2006 11:27:09 -0400
+Subject: PPR: problem compiling/running ppr-1.54
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Fri, 18 Aug 2006 14:43:29 -0000
+
+I'm trying to get ppr to run on my machine. It's an AMD 64bit system, 
+linux kernel 2.6.13, glibc 2.3.5, gcc 4.0.2.
+
+There seems to be a problem with libraries, but I can't figure out what 
+or where...
+
+ppr/logs/pprdrv has entries of the sort:
+
+FATAL (...time...): read_PPD_file(): can't open "double free or 
+corruption (!prev)/(NULL)", errno=2 (No such file or directory)
+
+The filename is some text fragment from elsewhere.
+
+A similar error message is printed upon the query
+
+ppad show printer_name:
+
+ppad: can't open PPD file "double free or corruption (!prev)/(NULL)", 
+errno=2 (No such file or directory)
+
+needless to say, nothing gets printed at all...
+
+In ppr/printers/alerts I find the following message:
+
+Fri Aug....
+Printing aborted because pprdrv died. The stated reason for its death 
+(killed by signal 0) is nonsense but may indicate that dynamic linking 
+failed due to a problem with the shared library search path.
+...
+
+Can anybody please help me out here? I've no clue where to look.
+
+thanx
+
+mathias
+
+
+From ktindle@uky.edu Sat Aug 19 12:01:45 2006
+Received: from usmtp1.cc.trincoll.edu ([157.252.10.101])
+	by tarzan with esmtp (Exim 4.50) id 1GETGb-000532-Iy
+	for ppr@lists.trincoll.edu; Sat, 19 Aug 2006 12:01:45 -0400
+Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65])
+	by usmtp1.cc.trincoll.edu with esmtp (Exim 4.30) id 1GETGd-00013F-6N
+	for ppr@lists.trincoll.edu; Sat, 19 Aug 2006 12:01:47 -0400
+Received: from dialup-4.252.234.189.dial1.cincinnati1.level3.net
+	([4.252.234.189] helo=[127.0.0.1])
+	by elasmtp-kukur.atl.sa.earthlink.net with asmtp (TLSv1:AES256-SHA:256)
+	(Exim 4.34) id 1GETGa-0004x2-82
+	for ppr@lists.trincoll.edu; Sat, 19 Aug 2006 12:01:44 -0400
+Message-ID: <44E73704.3040909@uky.edu>
+Date: Sat, 19 Aug 2006 12:06:28 -0400
+From: Kenneth Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ELNK-Trace: d395d3b5e0872748d780f4a490ca69563f9fea00a6dd62bc06b76b2eeb9a798f923f7528d65f7273350badd9bab72f9c350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 4.252.234.189
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+Subject: PPR: ppop is deranged!
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Sat, 19 Aug 2006 16:01:45 -0000
+
+I have a problem with ppr 1.54, compiled from source on Ubuntu Linux
+6.06 LTS server.  This means that gcc is at 4.0.3.
+
+When ppop is run as root, it hangs.  A manual kill is needed to remove
+the process.  It is not a true zombie, a normal kill will work,
+kill -9 is not needed.  I say "hang", meaning there is nothing on
+standard output (no messages.)
+
+When ppop is run as a user listed in /etc/ppr/acl/ppop.allow, while
+issuing any subcommand, you get "FATAL:[...]pprd is probably not
+running."  pprd is in fact running, of course.
+
+There is a communication failure between ppop and pprd that I cannot
+solve- but I'll bet it is related to gcc 4.x.
+
+Anybody have this and fixed it?
+
+
+
+From David.Chappell@trincoll.edu Wed Aug 23 15:59:29 2006
+Received: from usmtp2.cc.trincoll.edu ([157.252.10.102])
+	by tarzan with esmtp (Exim 4.50) id 1GFysr-0005Jx-AR
+	for ppr@lists.trincoll.edu; Wed, 23 Aug 2006 15:59:29 -0400
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1GFyt3-0006tN-Df
+	for ppr@lists.trincoll.edu; Wed, 23 Aug 2006 15:59:41 -0400
+Message-ID: <44ECB3AB.5060403@trincoll.edu>
+Date: Wed, 23 Aug 2006 15:59:39 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Thunderbird 1.5.0.5 (X11/20060728)
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: ppop is deranged!
+References: <44E73704.3040909@uky.edu>
+In-Reply-To: <44E73704.3040909@uky.edu>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Wed, 23 Aug 2006 19:59:29 -0000
+
+Kenneth Tindle writes:
+> I have a problem with ppr 1.54, compiled from source on Ubuntu Linux
+> 6.06 LTS server.  This means that gcc is at 4.0.3.
+>
+> When ppop is run as root, it hangs.  A manual kill is needed to remove
+> the process.  It is not a true zombie, a normal kill will work,
+> kill -9 is not needed.  I say "hang", meaning there is nothing on
+> standard output (no messages.)
+>
+> When ppop is run as a user listed in /etc/ppr/acl/ppop.allow, while
+> issuing any subcommand, you get "FATAL:[...]pprd is probably not
+> running."  pprd is in fact running, of course.
+>
+> There is a communication failure between ppop and pprd that I cannot
+> solve- but I'll bet it is related to gcc 4.x.
+>
+> Anybody have this and fixed it?
+I have had two reports so far of problems with PPR 1.54 compiled with 
+GCC 4.0.2 or 4.0.3.  I have been running the development version 
+compiled with GCC 4.0.3, but I have not tried 1.54 with this compiler.  
+I will try it now and let everyone know what I find.
+
+
+
+From David.Chappell@trincoll.edu Thu Aug 31 17:07:45 2006
+Received: from usmtp2.cc.trincoll.edu ([157.252.10.102])
+	by tarzan with esmtp (Exim 4.50) id 1GItlJ-0000Zc-0J
+	for ppr@lists.trincoll.edu; Thu, 31 Aug 2006 17:07:45 -0400
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1GItlU-00028B-Nc
+	for ppr@lists.trincoll.edu; Thu, 31 Aug 2006 17:07:56 -0400
+Message-ID: <44F74FAA.50105@trincoll.edu>
+Date: Thu, 31 Aug 2006 17:07:54 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Thunderbird 1.5.0.5 (X11/20060728)
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: ppop is deranged!
+References: <44E73704.3040909@uky.edu> <44ECB3AB.5060403@trincoll.edu>
+In-Reply-To: <44ECB3AB.5060403@trincoll.edu>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Thu, 31 Aug 2006 21:07:45 -0000
+
+
+> Kenneth Tindle writes:
+>> I have a problem with ppr 1.54, compiled from source on Ubuntu Linux
+>> 6.06 LTS server.  This means that gcc is at 4.0.3.
+>>
+>> When ppop is run as root, it hangs.  A manual kill is needed to remove
+>> the process.  It is not a true zombie, a normal kill will work,
+>> kill -9 is not needed.  I say "hang", meaning there is nothing on
+>> standard output (no messages.)
+>>
+>> When ppop is run as a user listed in /etc/ppr/acl/ppop.allow, while
+>> issuing any subcommand, you get "FATAL:[...]pprd is probably not
+>> running."  pprd is in fact running, of course.
+
+I have had a go at solving this.  I have been able to reproduce the 
+problem once.  It appears that ppop has the wrong permissions.  It 
+should be:
+
+-rws--s--x 1 ppr ppr 131712 2006-08-31 15:21 /usr/lib/ppr/bin/ppop
+
+I am still trying to figure out why it sometimes gets installed with the 
+wrong permissions.
+
+
+
+From ktindle@uky.edu Fri Sep 01 09:51:38 2006
+Received: from usmtp1.cc.trincoll.edu ([157.252.10.101])
+	by tarzan with esmtp (Exim 4.50) id 1GJ9Qo-0002Ty-RA
+	for ppr@lists.trincoll.edu; Fri, 01 Sep 2006 09:51:38 -0400
+Received: from uksmtp1.uky.edu ([128.163.184.22] helo=nm.uky.edu)
+	by usmtp1.cc.trincoll.edu with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.30) id 1GJ9Qs-0003Rr-0e
+	for ppr@lists.trincoll.edu; Fri, 01 Sep 2006 09:51:42 -0400
+Received: from [128.163.114.208] ktindle [128.163.114.208]
+	by nm.uky.edu with NetMail SMTP Agent $Revision: 1.6 $ on Novell
+	NetWare via secured & encrypted transport (TLS);
+	Fri, 01 Sep 2006 09:51:40 -0400
+Message-ID: <44F83AEB.6030006@uky.edu>
+Date: Fri, 01 Sep 2006 09:51:39 -0400
+From: Kenneth Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.5 (X11/20060728)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Subject: Re: PPR: ppop is deranged!
+References: <44E73704.3040909@uky.edu> <44ECB3AB.5060403@trincoll.edu>
+	<44F74FAA.50105@trincoll.edu>
+In-Reply-To: <44F74FAA.50105@trincoll.edu>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Warning: 128.163.184.22 (uksmtp1.uky.edu) said HELO nm.uky.edu
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Fri, 01 Sep 2006 13:51:39 -0000
+
+David Chappell wrote:
+> 
+> I have had a go at solving this.  I have been able to reproduce the 
+> problem once.  It appears that ppop has the wrong permissions.  It 
+> should be:
+> 
+> -rws--s--x 1 ppr ppr 131712 2006-08-31 15:21 /usr/lib/ppr/bin/ppop
+> 
+> I am still trying to figure out why it sometimes gets installed with the 
+> wrong permissions.
+
+So simple, yet so crippling.
+
+I can confirm that my install went sideways and installed as -rwx--x--x.
+
+I can only guess that some process is running that blocks the correct
+permissions from being set, and this process has been sent a kill signal
+earlier which takes a variable amount of time to execute.  I note ppop
+is the only obvious affected thing, ppad always gets set correctly.
+
+When I have a chance to take the server this is installed on down, I
+will hook PPR back up again, and vanquish the godawful CUPS crap running
+now.
+
+Long live PPR, little hiccups be darned!
+
+Cheers.
+
+
+
+From ktindle@uky.edu Sun Sep 03 20:25:18 2006
+Received: from usmtp1.cc.trincoll.edu ([157.252.10.101])
+	by tarzan with esmtp (Exim 4.50) id 1GK2H8-0000QO-J7
+	for ppr@lists.trincoll.edu; Sun, 03 Sep 2006 20:25:18 -0400
+Received: from elasmtp-kukur.atl.sa.earthlink.net ([209.86.89.65])
+	by usmtp1.cc.trincoll.edu with esmtp (Exim 4.30) id 1GK2HI-0003Tr-93
+	for ppr@lists.trincoll.edu; Sun, 03 Sep 2006 20:25:28 -0400
+Received: from dialup-4.252.234.134.dial1.cincinnati1.level3.net
+	([4.252.234.134] helo=[127.0.0.1])
+	by elasmtp-kukur.atl.sa.earthlink.net with asmtp (TLSv1:AES256-SHA:256)
+	(Exim 4.34) id 1GK2HE-0003mK-Op
+	for ppr@lists.trincoll.edu; Sun, 03 Sep 2006 20:25:25 -0400
+Message-ID: <44FB739E.8000105@uky.edu>
+Date: Sun, 03 Sep 2006 20:30:22 -0400
+From: Kenneth Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ELNK-Trace: d395d3b5e0872748d780f4a490ca69563f9fea00a6dd62bc9680ef14bf0e6a4a1439a3d43166a844350badd9bab72f9c350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 4.252.234.134
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+Subject: PPR: Permission woes
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Mon, 04 Sep 2006 00:25:18 -0000
+
+I have a PPR 1.54 system running on Ubuntu Linux 6.06 Dapper Drake
+server.  For the record, to get to this happy state, I had to add
+setuid and gid permissions to /usr/lib/ppr/bin/ppr.  This was easy
+to figure out, as you get a very clear error message, to be fair.
+I'm just adding that both the ppop and ppr executables have installation
+problems.
+
+I would also note that ppr-passwd refused to create a fresh htpasswd
+file on its own.  It does give a good error message, but I left this at
+root.root after touch and had to later change it ppr.ppr after the web
+interface failed to authenticate anyone.  So I wonder if there should
+not be code in ppr-passwd to gracefully handle that first password
+entry.
+
+The service file for xinetd had no path to ppr-httpd.  Again, an easy
+fix, but a little annoying.
+
+ From the above, you might think I don't like PPR!  Nah, just little
+things to touch up.  Things don't get fixed unless there is some kind
+of feedback, so there it is.
+
+It is so nice to have PPR in and CUPS out.
+
+Cheers.
+
+
+From ktindle@uky.edu Sun Sep 03 20:33:42 2006
+Received: from usmtp1.cc.trincoll.edu ([157.252.10.101])
+	by tarzan with esmtp (Exim 4.50) id 1GK2PG-0000Re-Hz
+	for ppr@lists.trincoll.edu; Sun, 03 Sep 2006 20:33:42 -0400
+Received: from elasmtp-scoter.atl.sa.earthlink.net ([209.86.89.67])
+	by usmtp1.cc.trincoll.edu with esmtp (Exim 4.30) id 1GK2PR-00063m-LW
+	for ppr@lists.trincoll.edu; Sun, 03 Sep 2006 20:33:53 -0400
+Received: from dialup-4.252.234.134.dial1.cincinnati1.level3.net
+	([4.252.234.134] helo=[127.0.0.1])
+	by elasmtp-scoter.atl.sa.earthlink.net with asmtp
+	(TLSv1:AES256-SHA:256) (Exim 4.34) id 1GK2PP-0004KD-5Z
+	for ppr@lists.trincoll.edu; Sun, 03 Sep 2006 20:33:51 -0400
+Message-ID: <44FB759D.7070804@uky.edu>
+Date: Sun, 03 Sep 2006 20:38:53 -0400
+From: Kenneth Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ELNK-Trace: d395d3b5e0872748d780f4a490ca69563f9fea00a6dd62bc2e1d753ea7af9f675b6651d70cd23239350badd9bab72f9c350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 4.252.234.134
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+Subject: PPR: 64 bit?
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Mon, 04 Sep 2006 00:33:42 -0000
+
+Has anybody got PPR 1.54 running on x86_64?  This would mean compiled
+for the Athlon 64 with gcc 4.x.
+
+It seems this is not working.  Pointer problems and double frees.
+
+Cheers.
+
+
+From David.Chappell@trincoll.edu Wed Sep 06 14:09:02 2006
+Received: from usmtp2.cc.trincoll.edu ([157.252.10.102])
+	by tarzan with esmtp (Exim 4.50) id 1GL1pe-0008Fs-MO
+	for ppr@lists.trincoll.edu; Wed, 06 Sep 2006 14:09:02 -0400
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1GL1po-0000Jf-Qo
+	for ppr@lists.trincoll.edu; Wed, 06 Sep 2006 14:09:12 -0400
+Message-ID: <44FF0EC8.9040301@trincoll.edu>
+Date: Wed, 06 Sep 2006 14:09:12 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Thunderbird 1.5.0.5 (X11/20060728)
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: 64 bit?
+References: <44FB759D.7070804@uky.edu>
+In-Reply-To: <44FB759D.7070804@uky.edu>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Wed, 06 Sep 2006 18:09:02 -0000
+
+Kenneth Tindle writes:
+> Has anybody got PPR 1.54 running on x86_64?  This would mean compiled
+> for the Athlon 64 with gcc 4.x.
+>
+> It seems this is not working.  Pointer problems and double frees.
+I ran into this while trying to reproduce the problem with ppop's 
+permissions.  It seems the big problem is in 
+nonppr_misc/snprintf/snprintf.c.  There is a newer version in PPR 2.XX.  
+I have ported this newer version back to 1.5X and the problems I was 
+having have gone away.
+
+I have commited this change to CVS.  When I have fixed the other bugs 
+which you reported I will make a new release.
+
+
+
+
+From ktindle@uky.edu Wed Sep 06 15:35:47 2006
+Received: from usmtp1.cc.trincoll.edu ([157.252.10.101])
+	by tarzan with esmtp (Exim 4.50) id 1GL3Bb-0008QP-Ug
+	for ppr@lists.trincoll.edu; Wed, 06 Sep 2006 15:35:47 -0400
+Received: from uksmtp1.uky.edu ([128.163.184.22] helo=nm.uky.edu)
+	by usmtp1.cc.trincoll.edu with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.30) id 1GL3Bk-0001J0-Et
+	for ppr@lists.trincoll.edu; Wed, 06 Sep 2006 15:35:56 -0400
+Received: from [128.163.114.208] ktindle [128.163.114.208]
+	by nm.uky.edu with NetMail SMTP Agent $Revision: 1.6 $ on Novell
+	NetWare via secured & encrypted transport (TLS);
+	Wed, 06 Sep 2006 15:35:52 -0400
+Message-ID: <44FF2318.2070008@uky.edu>
+Date: Wed, 06 Sep 2006 15:35:52 -0400
+From: Kenneth Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.5 (X11/20060728)
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: 64 bit?
+References: <44FB759D.7070804@uky.edu> <44FF0EC8.9040301@trincoll.edu>
+In-Reply-To: <44FF0EC8.9040301@trincoll.edu>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Warning: 128.163.184.22 (uksmtp1.uky.edu) said HELO nm.uky.edu
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Wed, 06 Sep 2006 19:35:48 -0000
+
+David Chappell wrote:
+> I have commited this change to CVS.  When I have fixed the other bugs 
+> which you reported I will make a new release.
+
+Very cool.
+
+
+From David.Chappell@trincoll.edu Tue Nov 28 12:01:06 2006
+Received: from outmail.trincoll.edu ([157.252.10.102]
+	helo=usmtp2.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1Gp6KQ-0004tG-Pk
+	for ppr@lists.trincoll.edu; Tue, 28 Nov 2006 12:01:06 -0500
+Received: from mouse.cc.trincoll.edu ([157.252.10.156])
+	by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1Gp6KZ-0004WE-Fh
+	for ppr@lists.trincoll.edu; Tue, 28 Nov 2006 12:01:15 -0500
+Message-ID: <456C6B5A.8050401@trincoll.edu>
+Date: Tue, 28 Nov 2006 12:01:14 -0500
+From: David Chappell <David.Chappell@trincoll.edu>
+Organization: Trinity College, Hartford, Connecticut, USA
+User-Agent: Thunderbird 1.5.0.8 (X11/20061115)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=KOI8-R; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: PPR: PPR install bug fixed
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 28 Nov 2006 17:01:06 -0000
+
+Some of you have reported that when you build PPR from source code and 
+run "make install" some of the programs are installed without necessary 
+setuid bits set.  Mysteriously, if one runs "make install" in the build 
+directory of any one of these programs, it is installed with the correct 
+permissions.  This had me stumped for a long time.
+
+I have finally traced the problem to the code which creates symbolic 
+links in /usr/bin to programs such as ppr, ppop, and ppad.  It was 
+running chown and chgrp on the symbolic link.  The intent was to change 
+the ownership and group of the link, but the operation was actually 
+action on the file to which the link points.  This had the side effect 
+of clearing the setuid and setgid bits.
+
+I have corrected the problem in both the 1.5X and the 2.XX branches and 
+checked the fix into CVS.  Please try it out and give me feedback.  If 
+all is well now, I will release a new minor version of PPR 1.5X with 
+this and three other small bug fixes.
+
+
+
+From ktindle@uky.edu Tue Dec 05 08:24:08 2006
+Received: from outmail.trincoll.edu ([157.252.10.102]
+	helo=usmtp2.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1GraHI-00053V-A0
+	for ppr@lists.trincoll.edu; Tue, 05 Dec 2006 08:24:08 -0500
+Received: from uksmtp1.uky.edu ([128.163.184.22] helo=nm.uky.edu)
+	by usmtp2.cc.trincoll.edu with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.30) id 1GraHN-0001Sv-Hk
+	for ppr@lists.trincoll.edu; Tue, 05 Dec 2006 08:24:13 -0500
+Received: from flmc-tech2.uky.edu ktindle [128.163.114.208]
+	by nm.uky.edu with NetMail SMTP Agent $Revision: 1.6 $ on Novell
+	NetWare via secured & encrypted transport (TLS);
+	Tue, 05 Dec 2006 08:24:09 -0500
+Message-Id: <5.2.0.9.2.20061205081502.00ab1130@pop.uky.edu>
+X-Sender: ktindle@pop.uky.edu
+X-Mailer: QUALCOMM Windows Eudora Version 5.2.0.9
+Date: Tue, 05 Dec 2006 08:23:32 -0500
+To: ppr@lists.trincoll.edu
+From: Kenneth Tindle <ktindle@uky.edu>
+In-Reply-To: <456C6B5A.8050401@trincoll.edu>
+Mime-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"; format=flowed
+X-Spam-Warning: 128.163.184.22 (uksmtp1.uky.edu) said HELO nm.uky.edu
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp2.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+Subject: PPR: Re: PPR install bug fixed
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 05 Dec 2006 13:24:08 -0000
+
+This appears to indeed be fixed under Ubuntu Dapper.  I'll soon be trying it
+with Edgy.
+
+Thanks for this fix, David.  It is small, but crippling when you've not got
+quite enough horse sense to check those perms.
+
+Cheers.
+
+
+
+From nospam001-lists@jankoh.dyndns.org Tue Dec 05 09:51:31 2006
+Received: from outmail.trincoll.edu ([157.252.10.101]
+	helo=usmtp1.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1Grbdr-00058d-4Y
+	for ppr@lists.trincoll.edu; Tue, 05 Dec 2006 09:51:31 -0500
+Received: from jankoh.dyndns.org ([213.9.111.18])
+	by usmtp1.cc.trincoll.edu with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.30) id 1Grbdr-000504-U8
+	for ppr@lists.trincoll.edu; Tue, 05 Dec 2006 09:51:32 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by server.jankoh.dyndns.org (Postfix) with ESMTP id 841252008E
+	for <ppr@lists.trincoll.edu>; Tue,  5 Dec 2006 15:51:25 +0100 (CET)
+X-Virus-Scanned: amavisd-new at jankoh.dyndns.org
+Received: from jankoh.dyndns.org ([127.0.0.1])
+	by localhost (server.jankoh.dyndns.org [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id Nwav3TAy0zYd for <ppr@lists.trincoll.edu>;
+	Tue,  5 Dec 2006 15:51:23 +0100 (CET)
+Received: from secure.the-pojs.dyndns.org (localhost [127.0.0.1])
+	by server.jankoh.dyndns.org (Postfix) with ESMTP id EB3B220054
+	for <ppr@lists.trincoll.edu>; Tue,  5 Dec 2006 15:51:22 +0100 (CET)
+Received: from 141.33.55.114 (SquirrelMail authenticated user jan)
+	by secure.the-pojs.dyndns.org with HTTP;
+	Tue, 5 Dec 2006 15:51:22 +0100 (CET)
+Message-ID: <50947.141.33.55.114.1165330282.squirrel@secure.the-pojs.dyndns.org>
+In-Reply-To: <5.2.0.9.2.20061205081502.00ab1130@pop.uky.edu>
+References: <5.2.0.9.2.20061205081502.00ab1130@pop.uky.edu>
+Date: Tue, 5 Dec 2006 15:51:22 +0100 (CET)
+Subject: Re: PPR: Re: PPR install bug fixed
+From: "Jan Kohnert" <nospam001-lists@jankoh.dyndns.org>
+To: ppr@lists.trincoll.edu
+User-Agent: SquirrelMail/1.4.8
+MIME-Version: 1.0
+Content-Type: text/plain;charset=iso-8859-1
+X-Priority: 3 (Normal)
+Importance: Normal
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Score: 0.2 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.2 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+	0.2 UPPERCASE_25_50        message body is 25-50% uppercase  
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 05 Dec 2006 14:51:31 -0000
+
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
+
+Kenneth Tindle schrieb:
+> This appears to indeed be fixed under Ubuntu Dapper.  I'll soon be tryi=
+ng
+> it with Edgy.
+
+I'll give that one a try on Gentoo and report. But it may take a while du=
+e
+to a lack of time. ;)
+
+Regards Jan
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.5 (GNU/Linux)
+
+iD8DBQFFdYdqZRp6KEAo/3oRArciAJ91nv4TgysnaRLDkz4HijlE+tgXhQCfTpxK
+I+PWs3rpIztllbYtklZ9pzM=3D
+=3DbdzO
+-----END PGP SIGNATURE-----
+
+
+
+From David.Chappell@trincoll.edu Thu Dec 07 15:53:15 2006
+Received: from outmail.trincoll.edu ([157.252.10.102]
+	helo=usmtp2.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1GsQF1-0007pd-Ob
+	for ppr@lists.trincoll.edu; Thu, 07 Dec 2006 15:53:15 -0500
+Received: from pool-70-109-233-210.spfdma.east.verizon.net ([70.109.233.210]
+	helo=[192.168.2.11]) by usmtp2.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1GsQF8-0001yi-0V
+	for ppr@lists.trincoll.edu; Thu, 07 Dec 2006 15:53:22 -0500
+Message-ID: <45787F3F.6040802@trincoll.edu>
+Date: Thu, 07 Dec 2006 15:53:19 -0500
+From: =?UTF-8?B?0JTQsNCy0LjQtCDQp9Cw0L/QtdC7?=
+ <David.Chappell@trincoll.edu>
+User-Agent: Thunderbird 1.5.0.8 (X11/20061115)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp2.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+Subject: PPR: PPR 1.55 released
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Thu, 07 Dec 2006 20:53:15 -0000
+
+PPR 1.55 has been released.  The changes consist entirely of backported 
+bug fixes from the 2.XX branch.  About half of the fixes are for 
+problems with 64 bit Linux.
+
+
+
+From ktindle@uky.edu Thu Mar 01 11:02:36 2007
+Received: from outmail.trincoll.edu ([157.252.10.101]
+	helo=usmtp1.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1HMnjn-0005bz-Pd
+	for ppr@lists.trincoll.edu; Thu, 01 Mar 2007 11:02:35 -0500
+Received: from uksmtp1.uky.edu ([128.163.184.22] helo=nm.uky.edu)
+	by usmtp1.cc.trincoll.edu with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.30) id 1HMnjp-0005Qp-SO
+	for ppr@lists.trincoll.edu; Thu, 01 Mar 2007 11:02:37 -0500
+Received: from [128.163.114.208] ktindle [128.163.114.208]
+	by nm.uky.edu with NetMail SMTP Agent $Revision: 1.6 $ on Novell
+	NetWare via secured & encrypted transport (TLS);
+	Thu, 01 Mar 2007 11:02:35 -0500
+Message-ID: <45E6F96A.6070005@uky.edu>
+Date: Thu, 01 Mar 2007 11:03:54 -0500
+From: Ken Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Warning: 128.163.184.22 (uksmtp1.uky.edu) said HELO nm.uky.edu
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+Subject: PPR: ppr-httpd log
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Thu, 01 Mar 2007 16:02:38 -0000
+
+The log file ppr-httpd has grown to over half a gig on my system.
+Is it OK to just nuke it after stopping ppr-httpd (the Perl script)
+and pprd?  Will it be re-created with the proper perms?
+
+-- 
+"Bill Gates is just a monocle and a Persian Cat away from being
+one of the bad guys in a James Bond movie." - Dennis Miller
+
+
+
+From David.Chappell@trincoll.edu Fri Mar 02 10:09:27 2007
+Received: from outmail.trincoll.edu ([157.252.10.101]
+	helo=usmtp1.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1HN9Nv-0000o9-PM
+	for ppr@lists.trincoll.edu; Fri, 02 Mar 2007 10:09:27 -0500
+Received: from pool-141-154-153-110.wma.east.verizon.net ([141.154.153.110]
+	helo=[192.168.2.11]) by usmtp1.cc.trincoll.edu with asmtp
+	(TLS-1.0:DHE_RSA_RIJNDAEL_128_CBC_SHA:16) (Exim 4.30)
+	id 1HN96n-0002IW-S7
+	for ppr@lists.trincoll.edu; Fri, 02 Mar 2007 09:51:46 -0500
+Message-ID: <45E83AE4.8020609@trincoll.edu>
+Date: Fri, 02 Mar 2007 09:55:32 -0500
+From: David Chappell <David.Chappell@trincoll.edu>
+User-Agent: Thunderbird 1.5.0.9 (X11/20070103)
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: ppr-httpd log
+References: <45E6F96A.6070005@uky.edu>
+In-Reply-To: <45E6F96A.6070005@uky.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Score: 1.8 (+)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (1.8 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+	0.1 RCVD_IN_SORBS_DUL RBL: SORBS: sent directly from dynamic IP address
+	[141.154.153.110 listed in dnsbl.sorbs.net]
+	1.7 RCVD_IN_NJABL_DUL RBL: NJABL: dialup sender did non-local SMTP
+	[141.154.153.110 listed in combined.njabl.org]
+	0.0 AWL AWL: From: address is in the auto white-list 
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Fri, 02 Mar 2007 15:09:28 -0000
+
+Ken Tindle writes:
+> The log file ppr-httpd has grown to over half a gig on my system.
+> Is it OK to just nuke it after stopping ppr-httpd (the Perl script)
+> and pprd?  Will it be re-created with the proper perms?
+>
+I believe it will be re-created.  Or you could just truncate it like so:
+
+$ echo -n >/var/spool/ppr/logs/ppr-httpd
+
+
+
+
+
+From ktindle@uky.edu Fri Mar 02 13:20:20 2007
+Received: from outmail.trincoll.edu ([157.252.10.101]
+	helo=usmtp1.cc.trincoll.edu) by tarzan with esmtp (Exim 4.50)
+	id 1HNCMe-000197-IP
+	for ppr@lists.trincoll.edu; Fri, 02 Mar 2007 13:20:20 -0500
+Received: from uksmtp1.uky.edu ([128.163.184.22] helo=nm.uky.edu)
+	by usmtp1.cc.trincoll.edu with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.30) id 1HNCJW-0002ei-Es
+	for ppr@lists.trincoll.edu; Fri, 02 Mar 2007 13:17:06 -0500
+Received: from [128.163.114.208] ktindle [128.163.114.208]
+	by nm.uky.edu with NetMail SMTP Agent $Revision: 1.6 $ on Novell
+	NetWare via secured & encrypted transport (TLS);
+	Fri, 02 Mar 2007 13:17:04 -0500
+Message-ID: <45E86A6A.80207@uky.edu>
+Date: Fri, 02 Mar 2007 13:18:18 -0500
+From: Ken Tindle <ktindle@uky.edu>
+User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+Subject: Re: PPR: ppr-httpd log
+References: <45E6F96A.6070005@uky.edu> <45E83AE4.8020609@trincoll.edu>
+In-Reply-To: <45E83AE4.8020609@trincoll.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Warning: 128.163.184.22 (uksmtp1.uky.edu) said HELO nm.uky.edu
+X-Spam-Score: 0.0 (/)
+X-Spam-Report: Spamassasin, running at usmtp1.cc.trincoll.edu,
+	has inspected this message for characteristics typical of spam.
+	-- Content analysis details:   (0.0 points, 5.0 required)
+	pts rule name              description
+	---- ----------------------
+	-------------------------------------------------- 
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.5
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Fri, 02 Mar 2007 18:20:20 -0000
+
+David Chappell wrote:
+> Ken Tindle writes:
+>> The log file ppr-httpd has grown to over half a gig on my system.
+>> Is it OK to just nuke it after stopping ppr-httpd (the Perl script)
+>> and pprd?  Will it be re-created with the proper perms?
+>>
+> I believe it will be re-created.  Or you could just truncate it like so:
+> 
+> $ echo -n >/var/spool/ppr/logs/ppr-httpd
+
+Of course.  That worked gangbusters, as it should, in retrospect.  My
+var partition just went from 77% full to 27% full, with one command.
+
+Might have to put this in cron.
+
+Cheers.
+
+For the clue-impaired: the sig below is *sarcasm.*
+
+-- 
+Learning Linux is like joining a cult.  Sure it's fun at first but you
+waste time, become brainwashed, and then have to be de-programmed by
+Bill Gates before you can work for Him again.
+- Ray Lopez, in UFhK4.33289$y4.1192894@newsread1.prod.itd.earthlink.net
+
+
+From SRS0=DeH9Cp=3O=rwapservices.co.uk=rich@eigbox.net Tue Jun 17 10:20:33 2014
+Received: from bosmailout07.eigbox.net ([66.96.185.7])
+	by tarzan.cc.trincoll.edu with esmtp (Exim 4.72)
+	(envelope-from <SRS0=DeH9Cp=3O=rwapservices.co.uk=rich@eigbox.net>)
+	id 1WwuFV-00044B-5n
+	for ppr@lists.trincoll.edu; Tue, 17 Jun 2014 10:20:33 -0400
+Received: from bosmailscan10.eigbox.net ([10.20.15.10])
+	by bosmailout07.eigbox.net with esmtp (Exim) id 1WwtmG-0006ym-8G
+	for ppr@lists.trincoll.edu; Tue, 17 Jun 2014 09:50:20 -0400
+Received: from [10.115.3.33] (helo=bosimpout03.eigbox.net)
+	by bosmailscan10.eigbox.net with esmtp (Exim) id 1WwtmG-000718-6j
+	for ppr@lists.trincoll.edu; Tue, 17 Jun 2014 09:50:20 -0400
+Received: from bosauthsmtp03.yourhostingaccount.com ([10.20.18.3])
+	by bosimpout03.eigbox.net with NO UCE
+	id FRqL1o00603yW7601RqL4e; Tue, 17 Jun 2014 09:50:20 -0400
+X-Authority-Analysis: v=2.0 cv=eMORfQV1 c=1 sm=1
+	a=zFx5YWsFDfiZU3XzbMYCOA==:17 a=1y56Bn33AUkA:10 a=BGi6d-X4uLYA:10
+	a=8-roatGxmHMA:10 a=r8ikSr2R0EIA:10 a=8nJEP1OIZ-IA:10 a=LLCquPZ-AAAA:8
+	a=_9SoRzt_CmXG8rjkjLEA:9 a=wPNLvfGTeEIA:10 a=nYEC21xddCsA:10
+	a=6uKCkKhFq2wXOH2GoQX8aA==:117
+X-EN-OrigOutIP: 10.20.18.3
+X-EN-IMPSID: FRqL1o00603yW7601RqL4e
+Received: from host-89-243-221-107.as13285.net ([89.243.221.107]:57740
+	helo=[192.168.1.2]) by bosauthsmtp03.eigbox.net with esmtpa (Exim)
+	id 1WwtmF-0003hq-W5
+	for ppr@lists.trincoll.edu; Tue, 17 Jun 2014 09:50:20 -0400
+Message-ID: <53A0479A.5030605@rwapservices.co.uk>
+Date: Tue, 17 Jun 2014 14:50:18 +0100
+From: Rich Mellor <rich@rwapservices.co.uk>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.6.0
+MIME-Version: 1.0
+To: ppr@lists.trincoll.edu
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EN-UserInfo: 2b5417b9a9a702efa7ee9c8da49451e5:931c98230c6409dcc37fa7e93b490c27
+X-EN-AuthUser: rich@rwapservices.co.uk
+Sender: Rich Mellor <rich@rwapservices.co.uk>
+X-EN-OrigIP: 89.243.221.107
+X-EN-OrigHost: host-89-243-221-107.as13285.net
+Subject: PPR: PPR as an import filter for CUPS
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.13
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/options/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Tue, 17 Jun 2014 14:20:33 -0000
+
+Hi,
+
+I came across an old (2009) mailling list where someone had asked 
+whether the filter_dotmatrix could be ported to be used with CUPS.
+
+I wondered whether any work had ever been done on this, as I am looking 
+into the possibility of creating a small printer box, based around the 
+Raspberry Pi, which would capture ESC/P data from a centronics port, and 
+then convert it and print it out on a modern printer.
+
+I know PPR already has the ability to convert ESC/P (2) data to 
+Postscript format.
+
+The main problem is probably that the filter needs to output as UTF-8 
+for CUPS.
+
+The other option might be to do away with CUPS and use PPR v2.0 or am I 
+missing something?
+
+-- 
+Rich Mellor
+RWAP Services
+Specialist Enuuk Auction Programming Services
+
+www.rwapservices.co.uk
+
+
+
+From David.Chappell@trincoll.edu Wed Jun 18 10:44:49 2014
+Received: from hatter.cc.trincoll.edu ([157.252.10.175]
+	helo=hatter.staff.trincoll.edu)
+	by tarzan.cc.trincoll.edu with esmtp (Exim 4.72)
+	(envelope-from <David.Chappell@trincoll.edu>) id 1WxH6W-0005xn-V1
+	for ppr@lists.trincoll.edu; Wed, 18 Jun 2014 10:44:49 -0400
+Received: from [::1] by hatter.staff.trincoll.edu with esmtp (Exim 4.80)
+	(envelope-from <David.Chappell@trincoll.edu>) id 1WxGU7-0002W1-JM
+	for ppr@lists.trincoll.edu; Wed, 18 Jun 2014 10:05:07 -0400
+Message-ID: <53A19C93.60603@trincoll.edu>
+Date: Wed, 18 Jun 2014 10:05:07 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.5.0
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+References: <53A0479A.5030605@rwapservices.co.uk>
+In-Reply-To: <53A0479A.5030605@rwapservices.co.uk>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: Re: PPR: PPR as an import filter for CUPS
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.13
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/options/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+	<mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Wed, 18 Jun 2014 14:44:49 -0000
+
+On 06/17/2014 09:50 AM, Rich Mellor wrote:
+> Hi,
+>
+> I came across an old (2009) mailling list where someone had asked 
+> whether the filter_dotmatrix could be ported to be used with CUPS.
+>
+> I wondered whether any work had ever been done on this, as I am 
+> looking into the possibility of creating a small printer box, based 
+> around the Raspberry Pi, which would capture ESC/P data from a 
+> centronics port, and then convert it and print it out on a modern 
+> printer.
+>
+> I know PPR already has the ability to convert ESC/P (2) data to 
+> Postscript format.
+>
+> The main problem is probably that the filter needs to output as UTF-8 
+> for CUPS.
+>
+All you need to use a PPR filter with CUPS is a simple shell script. 
+This script would take the parameters supplied by CUPS, extract any 
+information needed by the PPR filter, and run it. It should also copy 
+its stdin to a temporary file and supply that file to the PPR filter as 
+stdin. This is necessary because PPR filters are allowed to assume that 
+stdin is seekable.
+
+So, there really isn't any work to do. Somebody just has to try it.
+
+As for UTF-8, CUPS neither knows nor cares how the characters are 
+encoded within the Postscript file.
+
+
+
+From SRS0=8bUKe4=IG=rwapservices.co.uk=rich@eigbox.net Thu Jul 30 10:34:55 2015
+Received: from bosmailout05.eigbox.net ([66.96.189.5])
+ by tarzan.cc.trincoll.edu with esmtp (Exim 4.72)
+ (envelope-from <SRS0=8bUKe4=IG=rwapservices.co.uk=rich@eigbox.net>)
+ id 1ZKov9-0004GF-Fo
+ for ppr@lists.trincoll.edu; Thu, 30 Jul 2015 10:34:55 -0400
+Received: from bosmailscan02.eigbox.net ([10.20.15.2])
+ by bosmailout05.eigbox.net with esmtp (Exim) id 1ZKov9-00059v-BR
+ for ppr@lists.trincoll.edu; Thu, 30 Jul 2015 10:34:55 -0400
+Received: from [10.115.3.32] (helo=bosimpout12)
+ by bosmailscan02.eigbox.net with esmtp (Exim) id 1ZKov9-0003qd-A4
+ for ppr@lists.trincoll.edu; Thu, 30 Jul 2015 10:34:55 -0400
+Received: from bosauthsmtp01.yourhostingaccount.com ([10.20.18.1])
+ by bosimpout12 with 
+ id yeas1q00601P9Sa01eav39; Thu, 30 Jul 2015 10:34:55 -0400
+X-Authority-Analysis: v=2.1 cv=MLvumapl c=1 sm=1 tr=0
+ a=FLmnjis/JmE4jomwi6pJ+A==:117 a=4rSZxCMQCMIVs6cW3vxdBw==:17 a=pq4jwCggAAAA:8
+ a=QPcu4mC3AAAA:8 a=LLCquPZ-AAAA:8 a=Xyq4VxtOAAAA:8 a=1y56Bn33AUkA:10
+ a=Nx-qq3WDD8gA:10 a=N659UExz7-8A:10 a=zOBTXjUuO1YA:10
+ a=CpgTJb-u8Ii4B9E1lb4A:9 a=pILNOxqGKmIA:10
+Received: from host-92-11-23-229.as43234.net ([92.11.23.229]:57625
+ helo=[192.168.1.3]) by bosauthsmtp01.eigbox.net with esmtpa (Exim)
+ id 1ZKov5-0004SS-TQ
+ for ppr@lists.trincoll.edu; Thu, 30 Jul 2015 10:34:52 -0400
+To: ppr@lists.trincoll.edu
+From: Rich Mellor <rich@rwapservices.co.uk>
+Message-ID: <55BA360B.5000008@rwapservices.co.uk>
+Date: Thu, 30 Jul 2015 15:34:51 +0100
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:38.0) Gecko/20100101
+ Thunderbird/38.1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EN-UserInfo: 2b5417b9a9a702efa7ee9c8da49451e5:931c98230c6409dcc37fa7e93b490c27
+X-EN-AuthUser: rich@rwapservices.co.uk
+Sender: Rich Mellor <rich@rwapservices.co.uk>
+X-EN-OrigIP: 92.11.23.229
+X-EN-OrigHost: host-92-11-23-229.as43234.net
+Subject: PPR: Using PPR on a Raspberry Pi 2 Model B
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.13
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/options/ppr>,
+ <mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+ <mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Thu, 30 Jul 2015 14:34:55 -0000
+
+I have installed PPR2 on the Raspberry Pi 2 Model B but am having some 
+difficulties.
+
+I installed it with:
+
+cd /home/pi/temp/PPR/ppr-2.00a1
+make install
+cd pprd
+./pprd
+cd ../ppr
+chown ppr ppr
+
+I then used the following to spool an existing printer dump to it:
+
+su ppr
+./ppr /home/pi/data/113.txt
+
+Unfortunately, I get an error showing in the logs:
+
+DEBUG: (30 Jul 2015, 09:44:48AM) PPRD startup, pid=8465
+ERROR: (09:45:35AM) queue_accept_queuefile(): failed to enqueue 
+default-1.0: destination "default" does not exist
+write: ppr is not logged in
+responder write: chaining to responder mail
+execvp("/usr/lib/sendmail", ...) failed, errno=2 (No such file or directory)
+responder mail: can't send to ppr
+DEBUG: (09:45:35AM) process 8472 unclaimed
+ERROR: (10:01:05AM) queue_accept_queuefile(): failed to enqueue 
+default-2.0: destination "default" does not exist
+write: ppr is not logged in
+responder write: chaining to responder mail
+execvp("/usr/lib/sendmail", ...) failed, errno=2 (No such file or directory)
+responder mail: can't send to ppr
+DEBUG: (10:01:05AM) process 8489 unclaimed
+
+
+What am I missing?
+
+-- 
+Rich Mellor
+RWAP Services
+Specialist Enuuk Auction Programming Services
+
+www.rwapservices.co.uk
+
+
+
+From David.Chappell@trincoll.edu Fri Jul 31 15:32:11 2015
+Received: from bsf1.cc.trincoll.edu ([157.252.10.55] helo=bsf1.trincoll.edu)
+ by tarzan.cc.trincoll.edu with esmtp (Exim 4.72)
+ (envelope-from <David.Chappell@trincoll.edu>) id 1ZLG2N-0007R7-92
+ for ppr@lists.trincoll.edu; Fri, 31 Jul 2015 15:32:11 -0400
+X-ASG-Debug-ID: 1438371130-09674812c82b179f0001-Ke9tPS
+Received: from smtps.trincoll.edu (exfe4.cc.trincoll.edu [157.252.10.131]) by
+ bsf1.trincoll.edu with SMTP id RAwjEWLlx2HnFNwI for <ppr@lists.trincoll.edu>;
+ Fri, 31 Jul 2015 15:32:10 -0400 (EDT)
+X-Barracuda-Envelope-From: David.Chappell@trincoll.edu
+X-Barracuda-Apparent-Source-IP: 157.252.10.131
+Received: from [192.168.6.10] ([157.252.10.196]) by smtps.trincoll.edu over
+ TLS secured channel with Microsoft SMTPSVC(8.5.9600.16384); 
+ Fri, 31 Jul 2015 15:32:10 -0400
+Message-ID: <55BBCD3A.2080007@trincoll.edu>
+Date: Fri, 31 Jul 2015 15:32:10 -0400
+From: David Chappell <David.Chappell@trincoll.edu>
+User-Agent: Mozilla/5.0 (X11; Linux i686 on x86_64;
+ rv:31.0) Gecko/20100101 Thunderbird/31.7.0
+MIME-Version: 1.0
+To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+References: <55BA360B.5000008@rwapservices.co.uk>
+X-ASG-Orig-Subj: Re: PPR: Using PPR on a Raspberry Pi 2 Model B
+In-Reply-To: <55BA360B.5000008@rwapservices.co.uk>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-OriginalArrivalTime: 31 Jul 2015 19:32:10.0837 (UTC)
+ FILETIME=[9854D050:01D0CBC7]
+X-Barracuda-Connect: exfe4.cc.trincoll.edu[157.252.10.131]
+X-Barracuda-Start-Time: 1438371130
+X-Barracuda-URL: https://spamq.trincoll.edu:443/cgi-mod/mark.cgi
+X-Virus-Scanned: by bsmtpd at trincoll.edu
+X-Barracuda-BRTS-Status: 1
+X-Barracuda-Spam-Score: 0.00
+X-Barracuda-Spam-Status: No,
+ SCORE=0.00 using per-user scores of TAG_LEVEL=1000.0
+ QUARANTINE_LEVEL=1000.0 KILL_LEVEL=8.0 tests=
+X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.3.21250
+ Rule breakdown below
+ pts rule name              description
+ ---- ---------------------- --------------------------------------------------
+Subject: Re: PPR: Using PPR on a Raspberry Pi 2 Model B
+X-BeenThere: ppr@lists.trincoll.edu
+X-Mailman-Version: 2.1.13
+Precedence: list
+Reply-To: Mailing list for PPR users <ppr@lists.trincoll.edu>
+List-Id: Mailing list for PPR users <ppr.lists.trincoll.edu>
+List-Unsubscribe: <http://lists.trincoll.edu/cgi-bin/mailman/options/ppr>,
+ <mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe>
+List-Archive: <http://lists.trincoll.edu/pipermail/ppr>
+List-Post: <mailto:ppr@lists.trincoll.edu>
+List-Help: <mailto:ppr-request@lists.trincoll.edu?subject=help>
+List-Subscribe: <http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr>,
+ <mailto:ppr-request@lists.trincoll.edu?subject=subscribe>
+X-List-Received-Date: Fri, 31 Jul 2015 19:32:11 -0000
+
+30.07.2015 10:34, Rich Mellor writes:
+> I have installed PPR2 on the Raspberry Pi 2 Model B but am having some 
+> difficulties.
+>
+> I installed it with:
+>
+> cd /home/pi/temp/PPR/ppr-2.00a1
+> make install
+> cd pprd
+> ./pprd
+> cd ../ppr
+> chown ppr ppr
+>
+> I then used the following to spool an existing printer dump to it:
+>
+> su ppr
+> ./ppr /home/pi/data/113.txt
+>
+Did you configure a printer using the ppad command?
+

@@ -1,0 +1,2 @@
+all:
+	mhonarc ppr.mbox

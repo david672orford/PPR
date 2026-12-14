@@ -1,0 +1,109 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: PPR: Permission woes -->
+<!--X-From-R13: Yraargu Fvaqyr &#60;xgvaqyrNhxl.rqh> -->
+<!--X-Date: Sun, 03 Sep 2006 20:25:18 &#45;0400 -->
+<!--X-Message-Id: 44FB739E.8000105@uky.edu -->
+<!--X-Content-Type: text/plain -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>PPR: Permission woes</title>
+<link rev="made" href="mailto:ktindle@uky.edu">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00008.html">Date Prev</a>][<a href="msg00010.html">Date Next</a>][<a href="msg00008.html">Thread Prev</a>][<a href="msg00010.html">Thread Next</a>][<a href="maillist.html#00009">Date Index</a>][<a href="threads.html#00009">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>PPR: Permission woes</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: <a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a></li>
+<li><em>Subject</em>: PPR: Permission woes</li>
+<li><em>From</em>: Kenneth Tindle &lt;<a href="mailto:ktindle%40uky.edu">ktindle@uky.edu</a>&gt;</li>
+<li><em>Date</em>: Sun, 03 Sep 2006 20:30:22 -0400</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Thunderbird 1.5.0.5 (Windows/20060719)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<pre style="margin: 0em;">
+I have a PPR 1.54 system running on Ubuntu Linux 6.06 Dapper Drake
+server.  For the record, to get to this happy state, I had to add
+setuid and gid permissions to /usr/lib/ppr/bin/ppr.  This was easy
+to figure out, as you get a very clear error message, to be fair.
+I'm just adding that both the ppop and ppr executables have installation
+problems.
+
+I would also note that ppr-passwd refused to create a fresh htpasswd
+file on its own.  It does give a good error message, but I left this at
+root.root after touch and had to later change it ppr.ppr after the web
+interface failed to authenticate anyone.  So I wonder if there should
+not be code in ppr-passwd to gracefully handle that first password
+entry.
+
+The service file for xinetd had no path to ppr-httpd.  Again, an easy
+fix, but a little annoying.
+
+From the above, you might think I don't like PPR!  Nah, just little
+things to touch up.  Things don't get fixed unless there is some kind
+of feedback, so there it is.
+
+It is so nice to have PPR in and CUPS out.
+
+Cheers.
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00008.html">Re: PPR: ppop is deranged!</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00010.html">PPR: 64 bit?</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00008.html">Re: PPR: ppop is deranged!</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00010.html">PPR: 64 bit?</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00009"><strong>Date</strong></a></li>
+<li><a href="threads.html#00009"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>

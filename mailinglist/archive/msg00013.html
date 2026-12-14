@@ -1,0 +1,111 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: PPR: PPR install bug fixed -->
+<!--X-From-R13: Rnivq Qunccryy &#60;Rnivq.QunccryyNgevapbyy.rqh> -->
+<!--X-Date: Tue, 28 Nov 2006 12:01:06 &#45;0500 -->
+<!--X-Message-Id: 456C6B5A.8050401@trincoll.edu -->
+<!--X-Content-Type: text/plain -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>PPR: PPR install bug fixed</title>
+<link rev="made" href="mailto:David.Chappell@trincoll.edu">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00012.html">Date Prev</a>][<a href="msg00014.html">Date Next</a>][<a href="msg00012.html">Thread Prev</a>][<a href="msg00014.html">Thread Next</a>][<a href="maillist.html#00013">Date Index</a>][<a href="threads.html#00013">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>PPR: PPR install bug fixed</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: <a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a></li>
+<li><em>Subject</em>: PPR: PPR install bug fixed</li>
+<li><em>From</em>: David Chappell &lt;<a href="mailto:David.Chappell%40trincoll.edu">David.Chappell@trincoll.edu</a>&gt;</li>
+<li><em>Date</em>: Tue, 28 Nov 2006 12:01:14 -0500</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>Organization</em>: Trinity College, Hartford, Connecticut, USA</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Thunderbird 1.5.0.8 (X11/20061115)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<tt>Some of you have reported that when you build PPR from source code and 
+</tt><tt>run &quot;make install&quot; some of the programs are installed without necessary 
+</tt><tt>setuid bits set.  Mysteriously, if one runs &quot;make install&quot; in the build 
+</tt><tt>directory of any one of these programs, it is installed with the correct 
+</tt><tt>permissions.  This had me stumped for a long time.
+</tt><pre style="margin: 0em;">
+
+</pre><tt>I have finally traced the problem to the code which creates symbolic 
+</tt><tt>links in /usr/bin to programs such as ppr, ppop, and ppad.  It was 
+</tt><tt>running chown and chgrp on the symbolic link.  The intent was to change 
+</tt><tt>the ownership and group of the link, but the operation was actually 
+</tt><tt>action on the file to which the link points.  This had the side effect 
+</tt><tt>of clearing the setuid and setgid bits.
+</tt><pre style="margin: 0em;">
+
+</pre><tt>I have corrected the problem in both the 1.5X and the 2.XX branches and 
+</tt><tt>checked the fix into CVS.  Please try it out and give me feedback.  If 
+</tt><tt>all is well now, I will release a new minor version of PPR 1.5X with 
+</tt><tt>this and three other small bug fixes.
+</tt><pre style="margin: 0em;">
+
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<ul><li><strong>Follow-Ups</strong>:
+<ul>
+<li><strong><a name="00014" href="msg00014.html">PPR: Re: PPR install bug fixed</a></strong>
+<ul><li><em>From:</em> Kenneth Tindle &lt;ktindle@uky.edu&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00012.html">Re: PPR: 64 bit?</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00014.html">PPR: Re: PPR install bug fixed</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00012.html">Re: PPR: 64 bit?</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00014.html">PPR: Re: PPR install bug fixed</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00013"><strong>Date</strong></a></li>
+<li><a href="threads.html#00013"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>

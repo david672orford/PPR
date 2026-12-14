@@ -1,0 +1,130 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: Re: PPR: ppop is deranged! -->
+<!--X-From-R13: Yraargu Fvaqyr &#60;xgvaqyrNhxl.rqh> -->
+<!--X-Date: Fri, 01 Sep 2006 09:51:38 &#45;0400 -->
+<!--X-Message-Id: 44F83AEB.6030006@uky.edu -->
+<!--X-Content-Type: text/plain -->
+<!--X-Reference: 44E73704.3040909@uky.edu -->
+<!--X-Reference: 44ECB3AB.5060403@trincoll.edu -->
+<!--X-Reference: 44F74FAA.50105@trincoll.edu -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Re: PPR: ppop is deranged!</title>
+<link rev="made" href="mailto:ktindle@uky.edu">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00007.html">Date Prev</a>][<a href="msg00009.html">Date Next</a>][<a href="msg00007.html">Thread Prev</a>][<a href="msg00009.html">Thread Next</a>][<a href="maillist.html#00008">Date Index</a>][<a href="threads.html#00008">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>Re: PPR: ppop is deranged!</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: <a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a></li>
+<li><em>Subject</em>: Re: PPR: ppop is deranged!</li>
+<li><em>From</em>: Kenneth Tindle &lt;<a href="mailto:ktindle%40uky.edu">ktindle@uky.edu</a>&gt;</li>
+<li><em>Date</em>: Fri, 01 Sep 2006 09:51:39 -0400</li>
+<li><em>In-reply-to</em>: &lt;<a href="msg00007.html">44F74FAA.50105@trincoll.edu</a>&gt;</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>References</em>: &lt;<a href="msg00005.html">44E73704.3040909@uky.edu</a>&gt; &lt;<a href="msg00006.html">44ECB3AB.5060403@trincoll.edu</a>&gt;	&lt;<a href="msg00007.html">44F74FAA.50105@trincoll.edu</a>&gt;</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Thunderbird 1.5.0.5 (X11/20060728)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<pre style="margin: 0em;">
+David Chappell wrote:
+</pre><blockquote style="border-left: #5555EE solid 0.2em; margin: 0em; padding-left: 0.85em"><pre style="margin: 0em;">
+
+</pre><tt>I have had a go at solving this.  I have been able to reproduce the 
+</tt><tt>problem once.  It appears that ppop has the wrong permissions.  It 
+</tt><tt>should be:
+</tt><pre style="margin: 0em;">
+
+-rws--s--x 1 ppr ppr 131712 2006-08-31 15:21 /usr/lib/ppr/bin/ppop
+
+</pre><tt>I am still trying to figure out why it sometimes gets installed with the 
+</tt><tt>wrong permissions.
+</tt></blockquote><pre style="margin: 0em;">
+
+So simple, yet so crippling.
+
+I can confirm that my install went sideways and installed as -rwx--x--x.
+
+I can only guess that some process is running that blocks the correct
+permissions from being set, and this process has been sent a kill signal
+earlier which takes a variable amount of time to execute.  I note ppop
+is the only obvious affected thing, ppad always gets set correctly.
+
+When I have a chance to take the server this is installed on down, I
+will hook PPR back up again, and vanquish the godawful CUPS crap running
+now.
+
+Long live PPR, little hiccups be darned!
+
+Cheers.
+
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<ul><li><strong>References</strong>:
+<ul>
+<li><strong><a name="00005" href="msg00005.html">PPR: ppop is deranged!</a></strong>
+<ul><li><em>From:</em> Kenneth Tindle &lt;ktindle@uky.edu&gt;</li></ul></li>
+<li><strong><a name="00006" href="msg00006.html">Re: PPR: ppop is deranged!</a></strong>
+<ul><li><em>From:</em> David Chappell &lt;David.Chappell@trincoll.edu&gt;</li></ul></li>
+<li><strong><a name="00007" href="msg00007.html">Re: PPR: ppop is deranged!</a></strong>
+<ul><li><em>From:</em> David Chappell &lt;David.Chappell@trincoll.edu&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00007.html">Re: PPR: ppop is deranged!</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00009.html">PPR: Permission woes</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00007.html">Re: PPR: ppop is deranged!</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00009.html">PPR: Permission woes</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00008"><strong>Date</strong></a></li>
+<li><a href="threads.html#00008"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>

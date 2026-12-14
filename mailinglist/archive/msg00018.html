@@ -1,0 +1,111 @@
+<!-- MHonArc v2.6.24 -->
+<!--X-Subject: Re: PPR: ppr&#45;httpd log -->
+<!--X-From-R13: Rnivq Qunccryy &#60;Rnivq.QunccryyNgevapbyy.rqh> -->
+<!--X-Date: Fri, 02 Mar 2007 10:09:27 &#45;0500 -->
+<!--X-Message-Id: 45E83AE4.8020609@trincoll.edu -->
+<!--X-Content-Type: text/plain -->
+<!--X-Reference: 45E6F96A.6070005@uky.edu -->
+<!--X-Head-End-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+        "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Re: PPR: ppr-httpd log</title>
+<link rev="made" href="mailto:David.Chappell@trincoll.edu">
+</head>
+<body>
+<!--X-Body-Begin-->
+<!--X-User-Header-->
+<!--X-User-Header-End-->
+<!--X-TopPNI-->
+<hr>
+[<a href="msg00017.html">Date Prev</a>][<a href="msg00019.html">Date Next</a>][<a href="msg00017.html">Thread Prev</a>][<a href="msg00019.html">Thread Next</a>][<a href="maillist.html#00018">Date Index</a>][<a href="threads.html#00018">Thread Index</a>]
+<!--X-TopPNI-End-->
+<!--X-MsgBody-->
+<!--X-Subject-Header-Begin-->
+<h1>Re: PPR: ppr-httpd log</h1>
+<hr>
+<!--X-Subject-Header-End-->
+<!--X-Head-of-Message-->
+<ul>
+<li><em>To</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>Subject</em>: Re: PPR: ppr-httpd log</li>
+<li><em>From</em>: David Chappell &lt;<a href="mailto:David.Chappell%40trincoll.edu">David.Chappell@trincoll.edu</a>&gt;</li>
+<li><em>Date</em>: Fri, 02 Mar 2007 09:55:32 -0500</li>
+<li><em>In-reply-to</em>: &lt;<a href="msg00017.html">45E6F96A.6070005@uky.edu</a>&gt;</li>
+<li><em>List-archive</em>: &lt;<a href="http://lists.trincoll.edu/pipermail/ppr">http://lists.trincoll.edu/pipermail/ppr</a>&gt;</li>
+<li><em>List-help</em>: &lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=help">mailto:ppr-request@lists.trincoll.edu?subject=help</a>&gt;</li>
+<li><em>List-id</em>: Mailing list for PPR users &lt;ppr.lists.trincoll.edu&gt;</li>
+<li><em>List-post</em>: &lt;<a href="mailto:ppr@lists.trincoll.edu">mailto:ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>List-subscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=subscribe">mailto:ppr-request@lists.trincoll.edu?subject=subscribe</a>&gt;</li>
+<li><em>List-unsubscribe</em>: &lt;<a href="http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr">http://lists.trincoll.edu/cgi-bin/mailman/listinfo/ppr</a>&gt;,	&lt;<a href="mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe">mailto:ppr-request@lists.trincoll.edu?subject=unsubscribe</a>&gt;</li>
+<li><em>References</em>: &lt;<a href="msg00017.html">45E6F96A.6070005@uky.edu</a>&gt;</li>
+<li><em>Reply-to</em>: Mailing list for PPR users &lt;<a href="mailto:ppr%40lists.trincoll.edu">ppr@lists.trincoll.edu</a>&gt;</li>
+<li><em>User-agent</em>: Thunderbird 1.5.0.9 (X11/20070103)</li>
+</ul>
+<!--X-Head-of-Message-End-->
+<!--X-Head-Body-Sep-Begin-->
+<hr>
+<!--X-Head-Body-Sep-End-->
+<!--X-Body-of-Message-->
+<pre style="margin: 0em;">
+Ken Tindle writes:
+</pre><blockquote style="border-left: #5555EE solid 0.2em; margin: 0em; padding-left: 0.85em"><pre style="margin: 0em;">
+The log file ppr-httpd has grown to over half a gig on my system.
+Is it OK to just nuke it after stopping ppr-httpd (the Perl script)
+and pprd?  Will it be re-created with the proper perms?
+
+</pre></blockquote><pre style="margin: 0em;">
+I believe it will be re-created.  Or you could just truncate it like so:
+
+$ echo -n &gt;/var/spool/ppr/logs/ppr-httpd
+
+
+
+
+
+</pre>
+<!--X-Body-of-Message-End-->
+<!--X-MsgBody-End-->
+<!--X-Follow-Ups-->
+<hr>
+<ul><li><strong>Follow-Ups</strong>:
+<ul>
+<li><strong><a name="00019" href="msg00019.html">Re: PPR: ppr-httpd log</a></strong>
+<ul><li><em>From:</em> Ken Tindle &lt;ktindle@uky.edu&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-Follow-Ups-End-->
+<!--X-References-->
+<ul><li><strong>References</strong>:
+<ul>
+<li><strong><a name="00017" href="msg00017.html">PPR: ppr-httpd log</a></strong>
+<ul><li><em>From:</em> Ken Tindle &lt;ktindle@uky.edu&gt;</li></ul></li>
+</ul></li></ul>
+<!--X-References-End-->
+<!--X-BotPNI-->
+<ul>
+<li>Prev by Date:
+<strong><a href="msg00017.html">PPR: ppr-httpd log</a></strong>
+</li>
+<li>Next by Date:
+<strong><a href="msg00019.html">Re: PPR: ppr-httpd log</a></strong>
+</li>
+<li>Previous by thread:
+<strong><a href="msg00017.html">PPR: ppr-httpd log</a></strong>
+</li>
+<li>Next by thread:
+<strong><a href="msg00019.html">Re: PPR: ppr-httpd log</a></strong>
+</li>
+<li>Index(es):
+<ul>
+<li><a href="maillist.html#00018"><strong>Date</strong></a></li>
+<li><a href="threads.html#00018"><strong>Thread</strong></a></li>
+</ul>
+</li>
+</ul>
+
+<!--X-BotPNI-End-->
+<!--X-User-Footer-->
+<!--X-User-Footer-End-->
+</body>
+</html>
