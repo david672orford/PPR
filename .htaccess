@@ -6,7 +6,9 @@ RewriteEngine On
 RewriteCond %{DOCUMENT_ROOT}/$1 !-d
 RewriteRule ^(ppr-doc-1\.[0-9][0-9])/(.*)$ /ppr-doc-1.54/$2 [R=301,L]
 
-RewriteRule ^docs/(.+)$ /ppr-doc-1.54/$1 [R=302,L]
+# Tracks current version
+RewriteRule ^docs/(.+)$ /ppr-doc-2.00a1/$1 [R=302,L]
 
+# Use to a proxied Usemod wiki, now on Github
 RewriteRule ^wiki/(.*)$ https://github.com/david672orford/PPR/wiki/$1 [R=302,L]
 
