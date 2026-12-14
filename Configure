@@ -1062,7 +1062,7 @@ export PPR_PATH=$(LIBDIR)/bin/ppr
 export TBCP2BIN_PATH=$(LIBDIR)/tbcp2bin
 export PPR2SAMBA_PATH=$(BINDIR)/ppr2samba
 export TAIL_STATUS_PATH=$(LIBDIR)/tail_status
-export PPR_TCLSH=$(BINDIR)/ppr-tclsh
+export PPR_TCLSH=/usr/bin/tclsh
 
 ===EndOfHere16===
 

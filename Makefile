@@ -33,7 +33,6 @@ SUBDIRS=\
 	makeprogs \
 	libgu \
 	libppr \
-	ppr-tclsh \
 	libscript \
 	libpprdb \
 	libttf \
