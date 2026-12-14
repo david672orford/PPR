@@ -1,8 +1,15 @@
 /* pprhome.css */
 
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	}
+
 BODY {
 	background: white;
 	color: black;
+	margin: .5em;
 	}
 
 HEADER IMG {
@@ -14,10 +21,16 @@ HEADER H1 {
 
 SECTION {
 	clear: both;
+	margin-bottom: 0;
 	}
 
 FOOTER {
 	border-top: thin solid grey;
+	}
+
+/* logos at bottom of page */
+FOOTER A IMG {
+	border: none;
 	}
 
 H1,H2,H3 {
@@ -37,9 +50,8 @@ H2.banner {
 	padding: 1ex;
 	}
 
-/* logos at bottom of page */
-A IMG {
-	border: none;
+P {
+	margin-bottom: 0.5em;
 	}
 
 TABLE.finelines,TABLE.finelines TH,TABLE.finelines TD {
