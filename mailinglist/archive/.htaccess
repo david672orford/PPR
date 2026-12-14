@@ -1,4 +1,4 @@
 RewriteEngine On
 
-RewriteRule ^$ maillist.html [R=302,L]
+RewriteRule ^$ /mailinglist/archive/maillist.html [R=302,L]
 
