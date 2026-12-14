@@ -6,11 +6,21 @@
 	box-sizing: border-box;
 	}
 
+HTML, BODY {
+	height: 100%;
+	}
+
 BODY {
 	background: white;
 	color: black;
-	padding: .5em;
+	padding: .5em .5em 0 .5em;
 	font-size: 12pt;
+	display: flex;
+	flex-direction: column;
+	}
+
+MAIN {
+	flex-grow: 1;
 	}
 
 HEADER IMG {
@@ -28,7 +38,7 @@ SECTION {
 
 FOOTER {
 	border-top: thin solid grey;
-	margin: .5em -.5em;
+	margin: .5em -.5em 0 -.5em;
 	padding: .5em;
 	}
 
