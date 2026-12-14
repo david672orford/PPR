@@ -2,14 +2,20 @@
 
 BODY {
 	background: white;
-	color: black; }
+	color: black;
+	}
 
 /* PPR Logo */
-H1 IMG {
+HEADER IMG {
 	float: right;
 	}
-H1 BR {
-	clear: right;
+
+SECTION {
+	clear: both;
+	}
+
+FOOTER {
+	border-top: thin solid grey;
 	}
 
 H1,H2,H3 {
