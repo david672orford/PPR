@@ -10,6 +10,7 @@ BODY {
 	background: white;
 	color: black;
 	padding: .5em;
+	font-size: 12pt;
 	}
 
 HEADER IMG {
@@ -33,15 +34,16 @@ FOOTER {
 /* logos at bottom of page */
 FOOTER A IMG {
 	border: none;
+	height: 20vw;
 	}
 
 H1,H2,H3 {
 	font-family: "Comic Sans MS", serif;
 	margin: 1.5ex 0ex 0.25ex 0ex;
 	}
-H1 { font-size: 48pt; }
-H2 { font-size: 18pt; }
-H3 { font-size: 12pt; }
+H1 { font-size: 5vw; }
+H2 { font-size: 120%; }
+H3 { font-size: 100%; }
 H2.banner {
 	background-color: #f0f0f0;
 	color: black;
