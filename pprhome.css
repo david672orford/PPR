@@ -15,6 +15,7 @@ BODY {
 
 HEADER IMG {
 	float: right;
+	height: 20vw;
 	}
 HEADER H1 {
 	margin-top: 0;
@@ -34,7 +35,6 @@ FOOTER {
 /* logos at bottom of page */
 FOOTER A IMG {
 	border: none;
-	height: 20vw;
 	}
 
 H1,H2,H3 {
