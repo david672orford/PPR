@@ -9,7 +9,7 @@
 #
 # * Redistributions of source code must retain the above copyright notice,
 # this list of conditions and the following disclaimer.
-# 
+#
 # * Redistributions in binary form must reproduce the above copyright
 # notice, this list of conditions and the following disclaimer in the
 # documentation and/or other materials provided with the distribution.
@@ -33,7 +33,7 @@
 set domain [lindex $argv 0]
 set node [lindex $argv 1]
 
-# If we are run without a domain specified, then we are to print a list of 
+# If we are run without a domain specified, then we are to print a list of
 # the domains which the user may choose to browse.
 if { $domain == "" } {
     puts "Parallel Ports"
@@ -57,7 +57,7 @@ if { $domain != "Parallel Ports" } {
 #	a port name as returned by ports_list.
 # autoprobe_template
 #	This is an sprintf format used to make the Linux /proc/ filename
-#	for getting IEEE autoprobe information. 
+#	for getting IEEE autoprobe information.
 #
 proc probe_system {} {
     global autoprobe_template
@@ -99,7 +99,7 @@ proc probe_system {} {
 		puts ";Linux parallel port driver is not installed."
 		}
 
-    # Unknown 
+    # Unknown
 	puts stderr ";Parallel port driver type is not known."
     set autoprobe_template ""
     set dev_template "/dev/lp%d"
@@ -116,7 +116,7 @@ proc probe_system {} {
 #
 # This function opens and extracts information from a Linux /proc
 # autoprobe file.
-# 
+#
 proc autoprobe {filename} {
     set file [open $filename r]
     set manufacturer ""
@@ -132,7 +132,7 @@ proc autoprobe {filename} {
 				set model $value
 				}
 		    }
-		}    
+		}
     close $file
     return "manufacturer=$manufacturer\nmodel=$model"
     }

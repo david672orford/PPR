@@ -26,7 +26,7 @@ struct QEntry
 	unsigned int sequence_number;
 	INT16_T status;						/* printer id if printing, < 0 for other status */
 	unsigned short int flags;			/* --keep, responding, etc. */
-	
+
 	time_t resend_message_at;			/* time at which to retry responder to questioner */
 
 	INT16_T media[MAX_DOCMEDIA];		/* list of id numbers of media types req. */
@@ -67,7 +67,7 @@ struct JOB_SPOOL_STATE
 	INT16_T status;						/* job status */
 	short unsigned int flags;			/* job flags */
 	} ;
-	
+
 struct RESPONDER {
 	const char *name;		/* program for sending messages to user */
 	const char *address;	/* address for errors, possibly NULL */
@@ -273,4 +273,3 @@ void compute_charge(struct COMPUTED_CHARGE *charge, int per_duplex_sheet, int pe
 		int n_up_n, int vpages_per_sheet, int sigsheets, int sigpart, int copies);
 
 /* end of file */
-

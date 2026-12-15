@@ -127,7 +127,7 @@ typedef unsigned short int UINT16_T;
 #define S_ISLNK(m) (((m) & S_IFMT) == S_IFLNK)
 #endif
 
-/* uClibc and dietlibc don't support NIS.  We have to put this here in 
+/* uClibc and dietlibc don't support NIS.  We have to put this here in
  * global_defines.h since no uClibc headers have been read at the
  * time config.h is included, thus these tests are not possible. */
 #ifdef __UCLIBC__
@@ -337,7 +337,7 @@ struct PPD_PROTOCOLS
 /* Possible Codes values.  This is in this is in global_defines.h rather
  * than interface.h because it is used to describe both the capabilities
  * of the interface and the characteristics of the document.
- */ 
+ */
 #define CODES_DEFAULT -1
 #define CODES_UNKNOWN 0
 #define CODES_Clean7Bit 1
@@ -424,4 +424,3 @@ void error(const char string[], ...)
 	;
 
 /* end of file */
-

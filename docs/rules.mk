@@ -22,11 +22,14 @@ XMLLINT=xmllint
 HTMLDOC=htmldoc
 FOP=fop
 
-# Where are the style sheets?
-XSL_SPEC_HTML=../../nonppr_misc/docbook-xsl/html/docbook.xsl
-XSL_SPEC_PRINT=../../nonppr_misc/docbook-xsl/fo/docbook.xsl
-XSL_SPEC_MAN=../../nonppr_misc/docbook-xsl/manpages/docbook.xsl
-SGML_CATALOG_FILES=../../nonppr_misc/docbook-xml/docbook.cat
+# Where are the Docbook style sheets?
+SGML_CATALOG_FILES=../../nonppr_misc/docbook-xml-4.2/docbook.cat
+#SGML_CATALOG_FILES=/usr/share/xml/docbook/schema/dtd/4.2/
+XSL_SPEC_ROOT=../../nonppr_misc/docbook-xsl-1.60.1
+#XSL_SPEC_ROOT=/usr/share/xml/docbook/stylesheet/docbook-xsl
+XSL_SPEC_HTML=$(XSL_SPEC_ROOT)/html/docbook.xsl
+XSL_SPEC_PRINT=$(XSL_SPEC_ROOT)/fo/docbook.xsl
+XSL_SPEC_MAN=$(XSL_SPEC_ROOT)/manpages/docbook.xsl
 
 # Additional file extensions to be used in our rules.
 .SUFFIXES: .pod .sgml .fo .html .man .eps .ps .pdf .fig .gif .jpeg .png
@@ -35,7 +38,7 @@ SGML_CATALOG_FILES=../../nonppr_misc/docbook-xml/docbook.cat
 # Rule to convert POD to HTML using Perl's pod2html
 #============================================================================
 .pod.html:
-	$(POD2HTML) --htmlroot=. --podpath=.:../refman --libpods=$(LIBPODS) $*.pod >$*.html
+	$(POD2HTML) --htmlroot=. --podpath=.:../refman --podpath=$(LIBPODS) $*.pod >$*.html
 
 #============================================================================
 # Rule to convert POD to Nroff format using Perl's pod2man
@@ -103,4 +106,3 @@ SGML_CATALOG_FILES=../../nonppr_misc/docbook-xml/docbook.cat
 	$(FIG2DEV) -L png $*.fig >$*.png || ( rm -f $*.png; exit 1 )
 
 # end of file
-
