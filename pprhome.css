@@ -44,6 +44,9 @@ FOOTER {
 	}
 
 /* logos at bottom of page */
+FOOTER A {
+	text-decoration: inherit;
+	}
 FOOTER A IMG {
 	border: none;
 	}
