@@ -641,95 +641,6 @@ if [ -n "$INTERNATIONAL" ]
     fi
 echo
 
-#
-# Look for various AppleTalk libraries.  Accept the first seemingly complete
-# one we find.
-#
-ATALKTYPE=""
-ATALKTYPE_LONG="None"
-ATALKLIBS=""
-ATALKFLAGS=""
-
-if [ -z "$ATALKTYPE" ]
-then
-echo "Looking for NATALI and Netatalk..."
-for prefix in /usr/local /usr
-    do
-    if [ -f "$prefix/lib/libnatali.a" ]
-	then
-	echo "    Found \"$prefix/lib/libnatali.a\"."
-	for prefix2 in /usr/local/atalk /usr/local /usr
-	    do
-	    if [ -f "$prefix2/lib/libatalk.a" ]
-		then
-		echo "    Found \"$prefix2/lib/libatalk.a\"."
-		ATALKTYPE="ali"
-		ATALKTYPE_LONG="NATALI and Netatalk"
-		ATALKFLAGS="-I $prefix/include -I $prefix2/include"
-		ATALKLIBS="$prefix/lib/libnatali.a $prefix2/lib/libatalk.a"
-		break;
-		fi
-	    done
-	if [ "$ATALKTYPE_LONG" != "NATALI and Netatalk" ]
-	    then
-	    echo "You have NATALI, but Netatalk is missing!"
-	    exit 1
-	    fi
-	break
-	fi
-    done
-fi
-
-if [ -z "$ATALKTYPE" ]
-then
-echo "Looking for the Columbia AppleTalk Program (CAP)..."
-for prefix in /usr/local /usr
-    do
-    if [ -f "$prefix/lib/libcap.a" ]
-		then
-		echo "    Found \"$prefix/lib/libcap.a\"."
-		if [ ! -d "$prefix/include/netat" ]
-		    then
-		    echo "CAP include directory at \"$prefix/include/netat\" is missing."
-		    exit 1
-		    fi
-		if [ ! -f "$prefix/include/netat/abpap.h" ]
-		    then
-		    echo "You didn't install CAP's abpap.h in $prefix/include/netat as INSTALL.txt instructs."
-		    exit 1
-		    fi
-		ATALKTYPE="cap"
-		ATALKTYPE_LONG="Columbia AppleTalk Program"
-		ATALKFLAGS="-I $prefix/include"
-		ATALKLIBS="$prefix/lib/libcap.a \$(SOCKLIBS)"
-		echo
-		break
-		fi
-    done
-fi
-
-if [ -z "$ATALKTYPE" ]
-then
-echo "Looking for the AT&T/NCR AppleTalk Network Program..."
-if [ -f /usr/lib/libanp.so ]
-    then
-    echo "    Found \"/usr/lib/libanp.so\"."
-    ATALKTYPE="ali"
-    ATALKTYPE_LONG="AT&T/NCR AppleTalk Network Program"
-    ATALKFLAGS=""
-    ATALKLIBS="-lanp"
-	echo
-    fi
-fi
-
-if [ "$ATALKTYPE" = "" ]
-    then
-    echo "  No AppleTalk."
-    else
-    echo "  Will use $ATALKTYPE_LONG AppleTalk."
-    fi
-echo
-
 if [ -z "$SENDMAIL_PATH" ]
     then
     SENDMAIL_PATH=`findprog_prog_path sendmail /usr/sbin /usr/lib /usr/ucblib`
@@ -1833,42 +1744,6 @@ cat >&3 <<'===MakeRules==='
 
 ===MakeRules===
 
-
-echo "  Selecting AppleTalk support..."
-echo "    $ATALKTYPE_LONG"
-cat >&3 <<===EndATALK1===
-
-#==============================================================
-# Start of AppleTalk settings.
-#==============================================================
-# Which AppleTalk library are we using, if any?
-ATALKTYPE=$ATALKTYPE
-ATALKFLAGS=$ATALKFLAGS
-ATALKLIBS=$ATALKLIBS
-
-===EndATALK1===
-
-if [ -n "$ATALKTYPE" ]
-then
-cat >&3 <<===EndATALK2===
-# Enable building and installing of programs that require AppleTalk.
-ALL_ATALK=all-atalk
-INSTALL_ATALK=install-atalk
-
-===EndATALK2===
-
-else
-cat >&3 <<===EndATALK3===
-# Enable building and installing of programs that require AppleTalk.
-#ALL_ATALK=all-atalk
-#INSTALL_ATALK=install-atalk
-
-===EndATALK3===
-fi
-
-#====================================================
-# End of AppleTalk settings.
-#====================================================
 
 echo "  Emitting trailer..."
 cat >&3 <<===EndEOF===

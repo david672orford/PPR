@@ -10295,4 +10295,6 @@ no final tarball was released.
 
 * dropt filters_typeset since finishing it would be a major project
 
+* dropt support for classic AppleTalk and its PAP
+
 

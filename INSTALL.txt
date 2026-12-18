@@ -11,8 +11,6 @@ information about other packages still applies.
 
 * Requirements for Installing PPR
 * Programs for PostScript Filters
-* Notes for CAP
-* Notes for Netatalk
 * Notes X-Windows
 * Simple Compiling Instructions
 * Compiling from CVS
@@ -117,41 +115,6 @@ If the following software is present, more input filters will be available:
 * Adobe Acrobat Reader
 
 Most of these programs are a standard component of many Linux distributions.
-
-=============================================================================
- Notes for CAP
-=============================================================================
-
-If you will be using PPR with CAP and you will be sharing more than about 10
-printers using papd, you must change two values in a CAP library header
-file and re-compile the CAP library.
-
-You should go to the directory "cap60/lib/cap" and edit the file "abpap.h".
-Change the values in the defines of NUMPAP and NUMSPAP from their normal
-values of 12 and 10 respectively to something higher such as 70 and 70.
-Once you have made the change you must re-compile and re-install the CAP
-library by running "make install".
-
-You must also copy a header file from a CAP source directory to
-"/usr/include/netat" (or wherever your CAP netat/ include directory is).  The
-file is the one you may have edited in the procedure described above,
-"cap60/lib/cap/abpap.h".
-
-=============================================================================
- Notes for Netatalk
-=============================================================================
-
-In order to use Netatalk with PPR you must first obtain and install NATALI,
-the Netatalk AppleTalk Library Interface compatibility library.  This
-library, written by the author of PPR, may be obtained from the same place
-you got PPR.
-
-NATALI only works with Linux, though it is probably possible to port it to
-other operating systems without a lot of trouble.
-
-NOTE: be sure to read the README.txt file that comes with NATALI.  If you
-don't follow the directions, there will be an unresolved symbol when you try
-to link a program with NATALI and Netatalk.
 
 =============================================================================
  Notes X-Windows

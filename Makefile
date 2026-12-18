@@ -1,13 +1,13 @@
 #
 # mouse:~ppr/src/Makefile
-# Copyright 1995--2006, Trinity College Computing Center.
+# Copyright 1995--2026, Trinity College Computing Center.
 # Written by David Chappell.
 #
 # This file is part of PPR.  You can redistribute it and modify it under the
 # terms of the revised BSD licence (without the advertising clause) as
 # described in the accompanying file LICENSE.txt.
 #
-# Last modified 7 December 2006.
+# Last modified: 18 December 2026
 #
 
 #
@@ -55,7 +55,6 @@ SUBDIRS=\
 	encodings \
 	fonts \
 	nonppr_vendors \
-	papd \
 	lprsrv \
 	samba \
 	ipp \
