@@ -48,7 +48,8 @@ NOTBUILT=\
 	docs_history.txt \
 	misc_dir_contents.txt \
 	internationalization.txt \
-	release_steps.html 
+	release_steps.html \
+	external_reference.html
 
 #=== Build ==================================================================
 

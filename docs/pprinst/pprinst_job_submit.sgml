@@ -1,6 +1,6 @@
 <!--
 Filename: pprinst_job_submit.sgml
-Last Modified: 10 April 2006
+Last Modified: 18 December 2026
 Last Proofread:
 -->
 
@@ -324,8 +324,6 @@ program is used, if the requested print queue is one that belongs to the
 system spooler, the renamed origional program will be invoked.  If however
 the requested queue is a PPR queue, an appropriate command for <command>ppr</command>
 or <command>ppop</command> will be created and run.</para>
-
-<para>For instructions for setting up Uprint, see the UPRINT(8) man page.</para>
 
 </sect2>
 

@@ -682,7 +682,9 @@ more information about RIPs and *pprRIP:.
 
 
 ==============================================================================
-2.00a2, 8 December 2026--10 December 2026
+2.00a2, 8 December 2026--18 December 2026
 ==============================================================================
 
+* pprinst: removed references to UPRINT
 
+* external_reference.html: fixed broken links (work is incomplete)

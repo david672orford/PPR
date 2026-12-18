@@ -18,7 +18,7 @@ include ./rules.mk
 #=== Inventory ==============================================================
 
 PROGS=ppdoc
-HTML=index.html external_reference.html
+HTML=index.html
 
 SUBDIRS=refman pprinst pprhack misc
 

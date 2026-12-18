@@ -22,11 +22,13 @@ XMLLINT=xmllint
 HTMLDOC=htmldoc
 FOP=fop
 
+# Where is the Docbook schema?
+#SGML_CATALOG_FILES=../../nonppr_misc/docbook-xml-4.2/docbook.cat
+SGML_CATALOG_FILES=/usr/share/xml/docbook/schema/dtd/4.2/
+
 # Where are the Docbook style sheets?
-SGML_CATALOG_FILES=../../nonppr_misc/docbook-xml-4.2/docbook.cat
-#SGML_CATALOG_FILES=/usr/share/xml/docbook/schema/dtd/4.2/
-XSL_SPEC_ROOT=../../nonppr_misc/docbook-xsl-1.60.1
-#XSL_SPEC_ROOT=/usr/share/xml/docbook/stylesheet/docbook-xsl
+#XSL_SPEC_ROOT=../../nonppr_misc/docbook-xsl-1.60.1
+XSL_SPEC_ROOT=/usr/share/xml/docbook/stylesheet/docbook-xsl
 XSL_SPEC_HTML=$(XSL_SPEC_ROOT)/html/docbook.xsl
 XSL_SPEC_PRINT=$(XSL_SPEC_ROOT)/fo/docbook.xsl
 XSL_SPEC_MAN=$(XSL_SPEC_ROOT)/manpages/docbook.xsl
