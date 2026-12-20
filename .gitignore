@@ -1,0 +1,7 @@
+*~
+*.o
+*.a
+*.tmp
+Makefile.conf
+config.h
+subst_tool

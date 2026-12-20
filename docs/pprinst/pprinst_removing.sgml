@@ -1,6 +1,6 @@
 <!--
 Filename: pprinst_user_interfaces.sgml
-Last Modified: 18 September 2003
+Last Modified: 18 December 2026
 Last Proofread: 18 September 2003
 -->
 
@@ -42,33 +42,6 @@ remove the lines for the <application>PPR</application> web-browser
 interface and lpr/lpd server.  Don't forget to send SIGHUP to Inetd or
 Xinetd when you are done.  While you are at it, you might as well remove
 your access rules from <filename>/etc/hosts.allow</filename>.
-</para>
-
-<para>Next you should unhook <application>PPR's</application> UPRINT system,
-putting the real versions of commands such as <command>lpr</command> and
-<command>lpq</command> back where they were:
-<screen>
-# /usr/lib/ppr/bin/uprint-newconf --remove
-Restoring original spooler program names:
-
-Files for lp should be in their normal locations.
-Removing symbolic link "/usr/bin/lp".
-Moving "/usr/bin/real-lp" back to "/usr/bin/lp".
-Removing symbolic link "/usr/bin/cancel".
-Moving "/usr/bin/real-cancel" back to "/usr/bin/cancel".
-Removing symbolic link "/usr/bin/lpstat".
-Moving "/usr/bin/real-lpstat" back to "/usr/bin/lpstat".
-
-Files for lpr should be in their normal locations.
-Removing symbolic link "/usr/bin/lpr".
-Moving "/usr/bin/real-lpr" back to "/usr/bin/lpr".
-Removing symbolic link "/usr/bin/lprm".
-Moving "/usr/bin/real-lprm" back to "/usr/bin/lprm".
-Removing symbolic link "/usr/bin/lpq".
-Moving "/usr/bin/real-lpq" back to "/usr/bin/lpq".
-
-Done.
-</screen>
 </para>
 
 <para>Next you should remove <application>PPR's</application> crontab file:

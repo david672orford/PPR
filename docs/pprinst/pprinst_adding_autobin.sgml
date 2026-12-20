@@ -1,6 +1,6 @@
 <!--
 Filename: pprinst_adding_autobin.sgml
-Last Modified: 22 August 2006
+Last Modified: 20 December 2026
 Last Proofread:
 -->
 
@@ -31,10 +31,10 @@ list from the PPD file.  The command to do this is:
 # ppad show myprn
 Printer name: myprn
 Comment: My very own printer
-Interface: atalk
-Address: Keep Out:LaserWriter@Clubhouse
+Interface: jetdirect
+Address: myprn.example.com:9100
 Options:
-JobBreak: signal/pjl
+JobBreak: pjl (by default)
 Feedback: yes (by default)
 Codes: Binary (by default)
 Alert interval: 5 (send alert every 5 errors)

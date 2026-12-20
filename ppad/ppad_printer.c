@@ -192,8 +192,6 @@ static int jobbreak_code(const char jobbreak[])
 		return JOBBREAK_PJL;
 	else if(gu_strcasecmp(jobbreak, "signal/pjl")==0)
 		return JOBBREAK_SIGNAL_PJL;
-	else if(gu_strcasecmp(jobbreak, "save/restore")==0)
-		return JOBBREAK_SAVE_RESTORE;
 	else if(gu_strcasecmp(jobbreak, "newinterface")==0)
 		return JOBBREAK_NEWINTERFACE;
 	else
@@ -303,8 +301,6 @@ static const char *jobbreak_description(int jobbreak)
 			return "pjl";
 		case JOBBREAK_SIGNAL_PJL:
 			return "signal/pjl";
-		case JOBBREAK_SAVE_RESTORE:
-			return "save/restore";
 		case JOBBREAK_NEWINTERFACE:
 			return "newinterface";
 		default:

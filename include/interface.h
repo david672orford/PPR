@@ -70,8 +70,8 @@
 #define JOBBREAK_CONTROL_D 2			/* simple control-D protocol */
 #define JOBBREAK_PJL 3				/* HP's Printer Job Language */
 #define JOBBREAK_SIGNAL_PJL 4			/* SIGUSR1 handshake and PJL */
-#define JOBBREAK_SAVE_RESTORE 5			/* silly too */
-#define JOBBREAK_NEWINTERFACE 6			/* lame */
+/*#define JOBBREAK_SAVE_RESTORE 5*/			/* silly too */
+#define JOBBREAK_NEWINTERFACE 6			/* not ideal */
 
 /* end of file */
 

@@ -105,7 +105,7 @@ static struct KNOWN_DEVICE_TYPES known_device_types[] = {
 	},
 	{
 	"Canon Network Multi-PDL Printer Board-H1",
-	"tcpip",
+	"rawtcp",
 	"%s:9100",
 	NULL,
 	NULL,
@@ -132,7 +132,7 @@ static struct KNOWN_DEVICE_TYPES known_device_types[] = {
 	},
 	{
 	"LANIER Network Printer",
-	"tcpip",	/* ??? */
+	"rawtcp",	/* ??? */
 	"%s:9100",
 	NULL,
 	NULL,
@@ -150,7 +150,7 @@ static struct KNOWN_DEVICE_TYPES known_device_types[] = {
 	},
 	{
 	"Lexmark",
-	"tcpip",	/* ??? */
+	"rawtcp",	/* ??? */
 	"%s:9100",
 	NULL,
 	NULL,

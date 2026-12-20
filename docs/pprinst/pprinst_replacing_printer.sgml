@@ -68,7 +68,7 @@ series of tabbed pages, as in figure <xref linkend="prn-properties1"/>.</para>
 <para>
 Notice that the printer in this example is currently a QMS-PS 410 connected
 through a serial port.  We will replace it with an HP 4M connected over
-the AppleTalk network.  To do this, we must modify the settings of the
+the network.  To do this, we must modify the settings of the
 ``Interface'', ``Address'', ``Jobbreak'', ``PPD File'', and, if we want to
 do things right, ``Comment''.  First, we will set the new interface and
 address:
@@ -77,19 +77,13 @@ address:
 <para>
 
 <screen>
-# ppad interface sea305 atalk "Seabury Room 305:LaserShared@Seabury Zone"
+# ppad interface sea305 jetdirect myprn.example.com:9100
 </screen>
 
 </para>
 
 <para>
-Notice that the AppleTalk address is enclosed in quotes.  This is necessary
-because it contains spaces.  Also, notice that the device type portion of
-the AppleTalk address is ``LaserShared'' rather than ``LaserWriter''.  This
-causes PPR to `hide' the printer by automatically changing its device type
-from ``LaserWriter'' to ``Laser Shared''; if you don't want this to happen,
-use ``LaserWriter'' instead of ``LaserShared''.  Here is what the
-configuration looks like now:
+Here is what the configuration looks like now:
 </para>
 
 <para>
@@ -98,10 +92,10 @@ configuration looks like now:
 # ppad show sea305
 Printer name: sea305
   Comment: QMS-PS 410 in Seabury Room 305
-Interface: atalk
+Interface: jetdirect
   Address: "Seabury Room 305:LaserShared@Seabury Zone"
   Options:
-  JobBreak: signal (by default)
+  JobBreak: pjl (by default)
   Feedback: yes (by default)
   Codes: Binary (by default)
 PPDFile: QMS-PS 410
@@ -120,19 +114,9 @@ Switchset:
 </para>
 
 <para> Notice that changing the interface from <literal>serial</literal> to
-<literal>atalk</literal> automatically changed the <option>jobbreak</option>
-setting from <literal>control-d</literal> to <literal>signal</literal> which
-is the the default for the <literal>atalk</literal> interface.  This is
-fine, but since the new printer is an <productname>HP 4M</productname>, we
-might want to use a Jobbreak setting of <literal>signal/pjl</literal>
-instead so that we can get nifty messages on the printer's display panel.
-We can make the change with this command: </para>
-
-<para>
-<screen>
-# ppad jobbreak sea305 signal/pjl
-</screen>
-</para>
+<literal>jetdirect</literal> automatically changed the <option>jobbreak</option>
+setting from <literal>control-d</literal> to <literal>pjl</literal> which
+is the the default for the <literal>jetdirect</literal> interface.
 
 <para>
 Next, we must change the PPD file:
@@ -183,10 +167,10 @@ any of this.  Here we display the final configuration:
 # ppad show sea305
 Printer name: sea305
   Comment: HP 4M in Seabury room 305
-Interface: atalk
-  Address: "Seabury Room 305:LaserWriter@Seabury Zone"
+Interface: jetdirect
+  Address: myprn.example.com:9100
   Options:
-  JobBreak: signal/pjl
+  JobBreak: pjl (by default)
   Feedback: yes (by default)
   Codes: Binary (by default)
 PPDFile: HP LaserJet 4M DSC

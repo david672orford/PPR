@@ -1,6 +1,6 @@
 <!--
 Filename: pprhack_files.sgml
-Last Modified: 16 October 2005
+Last Modified: 20 December 2026
 Last Proofread: 
 -->
 
@@ -205,8 +205,8 @@ for missing fonts.  It is described in <xref linkend="fontsub"/>.</para>
 
 <para>Each file in this directory is a program which is responsible for
 making contact with any printer which has a particular kind of interface. 
-For instance, <filename>interfaces/atalk</filename> is used to communicate
-with printers connected through Apple's Printer Access Protocol.  If you
+For instance, <filename>interfaces/rawtcp</filename> is used to communicate
+with printers which accept jobs streamed to a TCP port. If you
 would like to write a printer interface program, see section <xref
 linkend="interfaces"/>.</para>
 

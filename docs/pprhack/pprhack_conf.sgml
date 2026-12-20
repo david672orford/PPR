@@ -1,6 +1,6 @@
 <!--
 Filename: pprhack_conf.sgml
-Last Modified: 16 October 2005
+Last Modified: 20 December 2026
 Last Proofread: 
 -->
 
@@ -60,8 +60,8 @@ should invoke in order to make contact with the printer.  If the
 <replaceable>interface</replaceable> does not
 begin with a slash, then it refers to a subdirectory of the
 <filename class="Directory">/usr/lib/ppr/interfaces/</filename> directory.
-Common values for this line are <literal>atalk</literal>,
-<literal>tcpip</literal>, and <literal>serial</literal>.
+Common values for this line are 
+<literal>rawtcp</literal>, and <literal>serial</literal>.
 </para>
 </listitem>
 </varlistentry>

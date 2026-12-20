@@ -40,31 +40,19 @@ defined($PPR2SAMBA_PATH) || die;
 	'serial'		=> N_("Server Serial Port"),
 	'parallel'		=> N_("Server Parallel Port"),
 	'usb'			=> N_("Server USB Port"),
-	'atalk'			=> N_("Network via AppleTalk PAP"),
-	'tcpip'			=> N_("Network via raw TCP"),
-	'socketapi'		=> N_("Network via SocketAPI"),
-	'appsocket'		=> N_("Network via AppSocket"),
+	'rawtcp'		=> N_("Network via raw TCP"),
 	'jetdirect'		=> N_("Network via HP JetDirect"),
 	'pros'			=> N_("Network via AXIS PROS"),
 	'lpr'			=> N_("Network via LPD"),
 	'smb'			=> N_("Network via LAN Manager/MS-Windows"),
 	'ppromatic'		=> "--hide",
 	'foomatic-rip'	=> "--hide",
-	'gssimple'		=> "--hide",
-	'gsatalk'		=> "--hide",
-	'gstcpip'		=> "--hide",
-	'gsserial'		=> "--hide",
-	'gsparallel'	=> "--hide",
-	'gslpr'			=> "--hide",
-	'gssmb'			=> "--hide"
 	);
 
 # This table indentifies interfaces which have custom 
 # manual configuration pages.
 %interface_pages = (
-	"tcpip"		=> "int_tcpip",
-	"socketapi"	=> "int_tcpip",
-	"appsocket"	=> "int_tcpip",
+	"rawtcp"	=> "int_rawtcp",
 	"jetdirect"	=> "int_jetdirect",
 	"lpr" => "int_lpr",
 	"pros" => "int_pros"
@@ -73,9 +61,7 @@ defined($PPR2SAMBA_PATH) || die;
 # This table explains how to suggest printer queue names
 # based on the interface and the the interface address.
 %suggestion_rules = (
-	"tcpip" =>		['^([^\.:]+)'],		# host:port, go with host
-	"socketapi" =>	['^([^\.:]+)'],		# ditto
-	"appsocket" =>	['^([^\.:]+)'],		# ditto
+	"rawtcp" =>		['^([^\.:]+)'],		# host:port, go with host
 	"jetdirect" =>	['^([^\.:]+)'],		# ditto
 	"pros" =>		['\@([^\@]+)$'],	# queue@host, go with hostname
 	"lpr" =>		['([^\@]+)\@(.+)$',	# queue@host, go with queue name
@@ -85,13 +71,6 @@ defined($PPR2SAMBA_PATH) || die;
 							{ return $server }
 						else
 							{ return $host }
-						}],
-	"atalk" =>		['^([^:]+):',		# queue:type@host, go with queue name
-					sub {
-						# Hack to remove noise in Canon AppleTalk names
-						my($name)= @_;
-						$name =~ s/_[^_]+_((Direct)|(Print)|(Hold))$//;
-						return $name;
 						}],
 	"smb" =>		['^\\\\([^\\]+)\\([^\\]+)$',	# \\host\queue
 					sub {
@@ -201,25 +180,25 @@ $addprn_wizard_table = [
 	# Interface setup for TCP/IP socket protocols
 	#===============================================
 	{
-	'label' => 'int_tcpip',
+	'label' => 'int_rawtcp',
 	'title' => N_("PPR: Add a Printer: Raw TCP/IP Interface: Choose an Address"),
 	'picture' => "wiz-address.jpg",
 	'dopage' => sub {
 		print "<p>", H_("It is necessary to know the IP address of the printer,\n"
 						. "or preferably a DNS name which represents that address.\n"
 						. "An example of a DNS name is \"myprn.prn.myorg.org\".  An example\n"
-						. "of an IP address is \"157.252.200.22\"."), "</p>\n";
+						. "of an IP address is \"192.168.1.50\"."), "</p>\n";
 
 		print "<p>", H_("DNS Name or IP Address:"), " ";
-		print "<input tabindex=1 name=\"int_tcpip_name\" size=32 value=", html_value(cgi_data_move('int_tcpip_name', '')), ">\n";
+		print "<input tabindex=1 name=\"int_rawtcp_name\" size=32 value=", html_value(cgi_data_move('int_rawtcp_name', '')), ">\n";
 		print "</p>\n";
 
 		print "<p>", H_("HP JetDirect cards accept jobs on TCP port 9100.\n"
-						. "For AXIS print servers it is 9900.  For other brands,\n"
+						. "For AXIS print servers it is 9900. For other brands,\n"
 						. "consult the product manual."), "</p>\n";
 
 		print "<p>", H_("TCP Port Number:"), " ";
-		print "<input tabindex=1 name=\"int_tcpip_port\" size=8 value=", html_value(cgi_data_move('int_tcpip_port', '9100')), ">\n";
+		print "<input tabindex=1 name=\"int_rawtcp_port\" size=8 value=", html_value(cgi_data_move('int_rawtcp_port', '9100')), ">\n";
 		print "</p>\n";
 
 		print "<p>",
@@ -228,8 +207,8 @@ $addprn_wizard_table = [
 			. "get stuck at the end of the first job."), "</p>\n";
 
 		print "<p>", H_("Bidirectional:"), " ";
-		print "<select tabindex=1 name=\"int_tcpip_feedback\">\n";
-		my $feedback = cgi_data_move('int_tcpip_feedback', 'No');
+		print "<select tabindex=1 name=\"int_rawtcp_feedback\">\n";
+		my $feedback = cgi_data_move('int_rawtcp_feedback', 'No');
 		print "<option";
 		print " selected" if($feedback eq 'Yes');
 		print ">Yes\n";
@@ -239,14 +218,14 @@ $addprn_wizard_table = [
 		print "</select>\n</p>\n";
 		},
 	'onnext' => sub {
-		if($data{'int_tcpip_name'} eq '')
+		if($data{'int_rawtcp_name'} eq '')
 			{ return _("You must fill in the printer's DNS name or IP address!") }
-		if($data{'int_tcpip_port'} eq '')
+		if($data{'int_rawtcp_port'} eq '')
 			{ return _("You must fill in the TCP port number!") }
-		$data{address} = $data{int_tcpip_name} . ':' . $data{int_tcpip_port};
+		$data{address} = $data{int_rawtcp_name} . ':' . $data{int_rawtcp_port};
 		$data{options} = "";
 		$data{jobbreak} = "default";
-		$data{feedback} = $data{int_tcpip_feedback};
+		$data{feedback} = $data{int_rawtcp_feedback};
 		$data{codes} = "default";
 
 		return undef;
@@ -951,12 +930,12 @@ sub suggest_queue_comment
 	my($interface, $address, $ppdfile) = @_;
 	my $name = "";
 
-	# If it is an AppleTalk address and the name part contains
-	# at least one space,
-	if($interface eq "atalk" && $address =~ /^([^:]+\s[^:]+):/)
-		{
-		$name = $1;
-		}
+	## If it is an AppleTalk address and the name part contains
+	## at least one space,
+	#if($interface eq "atalk" && $address =~ /^([^:]+\s[^:]+):/)
+	#	{
+	#	$name = $1;
+	#	}
 
 	return $name;
 	}

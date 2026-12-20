@@ -1,18 +1,9 @@
 mouse:~ppr/src/misc/README.txt
-17 January 2005
+20 December 2026
 
 The PPR source directory "misc/" contains a number of small programs and other
 files.  Some of these are not described in the primary documentation.  Some
 are not installed automatically.  Many of them are of questionable value.
-
-
-=================================
- ppd2macosdrv.perl
-=================================
-
-This program converts the PPD files to MacOS format and installs them in
-$VAR_SPOOL_PPR/drivers/macos.  Presumably, the system administrator will
-then arrange to share that directory with CAP or Netatalk.
 
 
 =================================
@@ -56,6 +47,3 @@ This file contains WordPerfect 5.1 PostScript drivers for the HP LaserJet 4M
 and a generic PostScript level 1 printer which work much better with PPR than
 the ones supplied by WordPerfect Corp.
 
-
-====================================
-End of file

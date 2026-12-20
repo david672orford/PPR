@@ -1,13 +1,13 @@
 #
 # mouse:~ppr/src/docs/refman/ppad.8.pod
-# Copyright 1995--2012, Trinity College Computing Center.
+# Copyright 1995--2026, Trinity College Computing Center.
 # Written by David Chappell.
 #
 # This file is part of PPR.  You can redistribute it and modify it under the
 # terms of the revised BSD licence (without the advertising clause) as
 # described in the accompanying file LICENSE.txt.
 #
-# Last modified 25 May 2012.
+# Last modified: 18 December 2026
 #
 
 =head1 NAME
@@ -117,22 +117,15 @@ the I<address> parameter depend on the interface program selected.  It might
 be the device name of a serial port, or the AppleTalk name of the printer.
 
 The interfaces supplied with the current distribution are
-B<simple>,
-B<serial>,
-B<parallel>,
 B<dummy>,
-B<atalk>,
-B<tcpip>,
+B<simple>,
+B<parallel>,
+B<serial>,
+B<rawtcp>,
 B<lpr>,
-B<clispool>,
 B<smb>,
-B<gssimple>,
-B<gsserial>,
-B<gsparallel>,
-B<gsatalk>.
-B<gstcpip>,
-B<gslpr>,
-and B<gssmb>.
+B<pros>,
+B<usb>
 
 These interfaces are described in the B<ppad-interfaces(8)> manpage.
 
@@ -190,16 +183,15 @@ supports PJL.
 
 =item B<signal>
 
-The default for the interface B<atalk>, this method uses a call and response
-protocol involving SIGUSR1.  This is the default for the B<atalk> interface
-if the PPD file does not indicate that the printer supports PJL.
+This method uses a call and response protocol involving SIGUSR1.
+This was the default for the now-defunct B<atalk> interface,
+if the PPD file did not indicate that the printer supports PJL.
 
 =item B<signal/pjl>
 
 This selects the SIGUSR1 protocol with the addition of certain HP PJL
 commands which do such things as set the printer display panel message to
-the name of the user.  This will be the default for the B<atalk> interface
-if the PPD file indicates that the printer supports PJL.
+the name of the user.
 
 =item B<newinterface>
 
@@ -263,7 +255,7 @@ appear they must represent line-feed, carriage-return, and tab respectively.
 
 The same as B<Clean7Bit> except that the characters 0x80 through 0xFF are
 also allowed.  This the the default for interfaces including B<serial>,
-B<parallel> and B<tcpip>.  These interfaces do not meet the requirements
+B<parallel> and B<socketapi>.  These interfaces do not meet the requirements
 of B<Binary> because certain code values (such as control-D are used
 for control functions.
 
@@ -526,7 +518,7 @@ a printer called "lab_1", you might use these commands to create "lab_2":
 
     $ cp /etc/ppr/printers/lab_1 /etc/ppr/printers/lab_2
     $ ppad touch lab_2
-    $ ppad interface lab_2 tcpip lab_2.prn.myorg.org:9100
+    $ ppad interface lab_2 rawtcp lab_2.prn.myorg.org:9100
 
 Of course, there really should be a command to do this, but there isn't.
 

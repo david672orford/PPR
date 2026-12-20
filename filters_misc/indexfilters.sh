@@ -75,7 +75,6 @@ sedit ()
 		-e "s#^\\(\$*\\)LATEX=\"[^\"]*\"#\\1LATEX=\"$LATEX\"#" \
 		-e "s#^\\(\$*\\)TEXI2DVI=\"[^\"]*\"#\\1TEXI2DVI=\"$TEXI2DVI\"#" \
 		-e "s#^\\(\$*\\)DVIPS=\"[^\"]*\"#\\1DVIPS=\"$DVIPS\"#" \
-		-e "s#^\\(\$*\\)ACROREAD=\"[^\"]*\"#\\1ACROREAD=\"$ACROREAD\"#" \
 		-e "s#^\\(\$*\\)PDFTOPS=\"[^\"]*\"#\\1PDFTOPS=\"$PDFTOPS\"#" \
 		-e "s#^\\(\$*\\)DJPEG=\"[^\"]*\"#\\1DJPEG=\"$DJPEG\"#" \
 		-e "s#^\\(\$*\\)GIFTOPNM=\"[^\"]*\"#\\1GIFTOPNM=\"$GIFTOPNM\"#" \
@@ -183,7 +182,6 @@ echo "=== HTML ==="
 HTMLDOC=`findprog_prog htmldoc`
 
 echo "=== PDF ==="
-ACROREAD=`findprog_prog acroread`
 PDFTOPS=`findprog_prog pdftops`
 
 echo "=== Raster Image Converters ==="
@@ -249,15 +247,6 @@ if [ -n "$POSTPLOT" -a -n "$PLOT2PS" ]
 	then
 	echo "Choosing plot2ps in preference to postplot."
 	POSTPLOT=""
-	fi
-
-# Choose an Acrobat filter.
-if [ -n "$ACROREAD" -a -n "$PDFTOPS" ]
-	then
-	#echo "Choosing Acroread over pdftops (Xpdf)."
-	#PDFTOPS=""
-	echo "Choosing pdftops (Xpdf) over Acroread."
-	ACROREAD=""
 	fi
 
 # Separate next section
@@ -391,12 +380,6 @@ if [ -z "$HAVE_TEXINFO" ]
 #
 rm -f $TARGET/filter_pdf
 HAVE_PDF=""
-if [ -n "$ACROREAD" ]
-	then
-	echo "Installing PDF filter (Acroread)."
-	sedit $STORE/filter_pdf_acroread $TARGET/filter_pdf
-	HAVE_PDF="YES"
-	fi
 if [ -n "$PDFTOPS" ]
 	then
 	echo "Installing PDF filter (from Xpdf)."

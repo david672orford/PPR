@@ -1,18 +1,11 @@
-============================================================================
- mouse:~ppr/src/README.txt
- mouse:~ppr/src/docs/misc/README.txt (symbolic link)
- Last revised 11 August 2005.
-============================================================================
+This directory contains the source code for PPR. PPR is a print spooler for
+PostScript printers. The latest version of PPR may be obtained from:
 
-This directory contains the source code for PPR.  PPR is a print spooler for
-PostScript printers.  The latest version of PPR may be obtained from:
-
-	http://ppr-dist.trincoll.edu/pub/ppr/
-	ftp://ppr-dist.trincoll.edu/pub/ppr/
+	https://ppr-dist.trincoll.edu/pub/ppr/
 
 The PPR home page is at:
 
-	http://ppr.trincoll.edu/
+	https://ppr.trincoll.edu/
 
 =============================================================================
  Documentation
@@ -88,8 +81,6 @@ documents are also available.  You can either add PPR's man page directory
 		Source code of the ppad command.
     ppuser/
 		Source code to the ppuser utility.
-    papd/
-		Source code for PPR's new AppleTalk PAP server
     lprsrv/
 		Source code of PPR's lpr/lpd server
     ipp/
@@ -112,8 +103,6 @@ documents are also available.  You can either add PPR's man page directory
     filter_dotmatrix/
 		A filter for converting Epson/IBM dot matrix printer file to
 		PostScript
-    filters_typeset/
-		A lot of Perl typesetting code that doesn't work yet
     filter_pcl/
 		A filter (written in Java) for converting HP PCL to PostScript.  It is
 		only understands a few commands.
@@ -157,9 +146,6 @@ documents are also available.  You can either add PPR's man page directory
     nonppr_misc/
 		Files, such as libraries taken from other projects. 
 		Many symbolic links point to this directory.
-    ppr-tclsh/
-		A modified copy of Tcl 7.4.  It is intended to replace
-		/bin/sh as the language for PPR's simple scripts.
     z_install_start/
     z_install_end/
 		These directories begin with z so that they will appear at

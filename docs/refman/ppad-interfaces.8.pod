@@ -1,31 +1,13 @@
 #
 # mouse:~ppr/src/docs/refman/ppad-interfaces.8.pod
-# Copyright 1995--2006, Trinity College Computing Center.
+# Copyright 1995--2026, Trinity College Computing Center.
 # Written by David Chappell.
 #
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are met:
+# This file is part of PPR.  You can redistribute it and modify it under the
+# terms of the revised BSD licence (without the advertising clause) as
+# described in the accompanying file LICENSE.txt.
 #
-# * Redistributions of source code must retain the above copyright notice,
-# this list of conditions and the following disclaimer.
-#
-# * Redistributions in binary form must reproduce the above copyright
-# notice, this list of conditions and the following disclaimer in the
-# documentation and/or other materials provided with the distribution.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE
-# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-# POSSIBILITY OF SUCH DAMAGE.
-#
-# Last modified 15 February 2006.
+# Last modified: 18 December 2026
 #
 
 =head1 NAME
@@ -300,63 +282,6 @@ will create the output file if it doesn't exist yet.  It is true by default.
 =back
 
 
-=head2 B<atalk>
-
-The interface B<atalk> sends the job to an AppleTalk printer using the
-Printer Access Protocol.  The address is the AppleTalk address of the
-printer in the form "I<name>:I<type>@I<zone>".  The I<name> is the name that
-appears in the chooser.  The I<type> is usually "LaserWriter" but it may be
-anything including "LaserJet 4M" and "LaserShared".  If the printer is not
-found using the indicated I<type>, then it is tried again with a type of
-"LaserWriter"; if it is found that time, PPR changes the printer's type to
-the Type originally specified.  This "hides" or "captures" the printer,
-preventing Macintosh user's from sending jobs to it directly.
-
-This interface has some options which may be set with the B<ppad options>
-command.  (None of these options are implemented yet in the CAP version of the
-interface.)
-
-=over 4
-
-=item lookup_retries=
-=item lookup_interval=
-
-Two of the options, "lookup_retries=" and "lookup_interval="
-control how many times the interface will atempt to look up the printer's
-AppleTalk name and how many seconds it will pause between attempts.  The
-default values are 8 and 1 respectively.
-
-=item open_retries=
-
-The option "open_retries=" controls how many times the interface will
-attempt to open a connexion to the printer when the printer is busy.  These
-attempts are made a two second intervals.  The default is 10.  If
-open_retries is set to -1, then the interface will keep trying until it is
-connected.  Setting open_retries for infinite retries will prevent the
-spooler from correctly reporting that the printer is "otherwise engaged or
-off-line".
-
-=item idle_status_interval=
-
-The option "idle_status_interval=" is 0 by default.  If it is set to a
-positive value, expressing a number of seconds, then the interface will
-attempt to retrieve the most current printer status approximately that
-often.  (The timing is actually rather erratic.)
-
-=item address_cache=
-
-The option "address_cache=" controls whether the interface caches the
-AppleTalk address of the printer.  This feature is on by default.  The address is
-cached at the end of each sucessful printing run.  At the start of a new
-run, if the address was cached less than 20 seconds ago it is used without
-doing another name lookup.  If the cached address is older than that then a
-message is sent to the address to confirm that it is still good and it is
-used if the response is positive.  The address cache is considered invalid if the
-interface or the address has changed.
-
-=back
-
-
 =head2 B<tcpip>
 
 The interface B<tcpip> opens a connection to a specified TCP socket
@@ -424,9 +349,9 @@ Please see the description B<serial> or parallel interface for an explanation
 of this option.
 
 This option is especially useful with HP printers with JetDirect network cards.
-These cards have TCP timeout which by default is 90 seconds.  If the card does
+These cards have TCP timeout which by default is 90 seconds. If the card does
 not receive any characters for 90 seconds it will decide the sender has
-malfunctioned and hang up the connexion.  This is a problem because PPR will
+malfunctioned and hang up the connexion. This is a problem because PPR will
 wait until the job is finished in case there are any PostScript error messages
 to receive.  If it takes more than 90 seconds for the printer to finish the
 job after it has received the last byte then it will hang up the network
@@ -455,7 +380,7 @@ Almost all printers allow read-only access with the community name "public".
 =item appsocket_status_interval=
 
 This option will instruct the interface program to send AppSocket UDP
-printer status queries every so many seconds.  This option will have no
+printer status queries every so many seconds. This option will have no
 effect if "snmp_status_interval=" is greater than zero.
 
 =item sleep=
@@ -463,23 +388,18 @@ effect if "snmp_status_interval=" is greater than zero.
 This option specifies the number of seconds the should interface delay
 between closing the connection and exiting.  Some TCP/IP printers may need a
 few seconds to recover after printing a job before they can accept a new
-connection.  This option was originaly intended to provide a way to give
+connection. This option was originaly intended to provide a way to give
 them this time.  It is now obsolete because the B<tcpip> interface has
-connect retry code which takes care of this problem.  The default is
+connect retry code which takes care of this problem. The default is
 "sleep=0".
 
 =back
 
 
-=head2 B<socketapi>
-
-This interface is the same as B<tcpip>.
-
-
 =head2 B<appsocket>
 
 This interface differs from the B<tcpip> interface only in its default
-options and jobbreak method.  The default jobbreak method is B<newinterface>
+jobbreak method and default options. The default jobbreak method is B<newinterface>
 and the default option that differs is "appsocket_status_interval=15".
 
 
@@ -498,7 +418,7 @@ If you leave off :I<portnum>, C<35> is assumed.
 
 This interface accepts the options B<connect_timeout=>, B<refused_retires=>,
 B<refused=>, and B<sndbuf_size=>.  They work exactly as they do for the
-B<tcpip> interface.
+B<socketapi> interface.
 
 In addition, this interface accepts the option B<password=>.  You should use
 this if you have set the printing password on your Axis print server to
@@ -523,7 +443,7 @@ forwarding jobs to other spoolers such as those on Unix systems or Windows NT
 Most printers with Ethernet cards which claim to support TCP/IP support
 this protocol.  However, because this interface must copy the entire job to
 a temporary file before transmitting it to the printer, it is much better
-to use the B<tcpip> interface when the printer's network card supports its
+to use the B<socketapi> interface when the printer's network card supports its
 protocol.
 
 The address format for the B<lpr> interface is I<printer>@I<host>.  For
@@ -567,7 +487,7 @@ code so "f" is the default.
 
 =item smtp_community=
 
-See the description of this option in the section for the B<tcpip> interface.
+See the description of this option in the section for the B<socketapi> interface.
 The only difference is that the B<lpr> interface program uses this
 value only when it is running in probe mode.
 
@@ -576,35 +496,6 @@ value only when it is running in probe mode.
 This interface also has the experimental options "chunk_size=",
 "exaggerated_size=", and "temp_first=".  No documentation is provided for
 these at this time.
-
-
-=head2 B<clispool>
-
-The interface B<clispool> (formerly called B<client>) sends the job to an
-MS-DOS LAN Manager client running spooling software.  This interface is
-compatible with the client spooling system found in ATE<amp>T's LAN Manager
-for Unix.  An ATE<amp>T client spooler consists a an MS-DOS computer running
-LAN Manager client software, the MS-DOS background spooler PRINT, and a
-program called CLISPOOL.  CLISPOOL advertises an NetBIOS name on the
-network.  This name consists of the NetBIOS machine name with ".P" appended.
-The print server writes the print data to a temporary file in a LAN Manager
-accesable directory, opens a NetBIOS connexion to CLISPOOL, and sends a
-packet giving the LAN Manager path and name of the temporary file.  CLISPOOL
-then submits the file to PRINT and waits for it to finish.  When PRINT is
-done printing the file, CLISPOOL sends a response packet to the print server
-and close the connexion.
-
-The address to use with this interface is the NetBIOS name advertised
-by CLISPOOL, but without the trailing ".P".  There are no options.
-
-This interface has no options.
-
-Though it will compile on System V Release 4.0 derived systems, this interface
-has not been tested in several years.
-
-PostScript errors will not be detected when using the B<clispool> interface
-because the protocol it implements does not support bidirectional
-communication with the printer.
 
 
 =head2 B<smb>
@@ -630,9 +521,6 @@ printer server.
 PostScript errors will not be detected when using the B<smb> interface
 because the protocol it implements does not support bidirectional
 communication with the printer.
-
-
-
 
 
 =head1 RECOMENDATIONS

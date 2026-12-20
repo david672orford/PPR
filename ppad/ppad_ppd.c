@@ -39,7 +39,7 @@
 #endif
 
 /*
-** Passing this stuff piece-by-piece to various functions was a drag.  Here 
+** Passing this stuff piece-by-piece to various functions was a drag.  Here
 ** it is wrapped up in a nice tidy package.
 */
 struct THE_FACTS
@@ -62,7 +62,7 @@ struct MATCH
 	};
 
 /*
- * This function looks for a case-insenstive match in some initial segment of
+ * This function looks for a case-insensitive match in some initial segment of
  * two strings.  If the match is long enough and it represents a sufficient
  * percentage of the longer string, then it is a match.
  */
@@ -75,7 +75,7 @@ static gu_boolean very_fuzzy(char *a, char *b)
 	int alen = strlen(a);
 	int blen = strlen(b);
 	int shortest = alen < blen ? alen : blen;
-	int longest = alen > blen ? alen : blen; 
+	int longest = alen > blen ? alen : blen;
 	if(shortest < 8)
 		return FALSE;
 	if((longest / shortest) > 2)
@@ -151,7 +151,7 @@ static int ppd_choices(struct THE_FACTS *facts, struct MATCH **matches, int matc
 				gu_utf8_fprintf(stderr, "Too few fields at line %d in \"%s\".\n", linenum, PPD_INDEX);
 			continue;
 			}
-		
+
 		{
 		int i;
 		for(i=0; names[i].name; i++)
@@ -216,7 +216,7 @@ static int ppd_choices(struct THE_FACTS *facts, struct MATCH **matches, int matc
 			debug("SNMP hrDeviceDescr")
 			matched++;
 			}
-				
+
 		/* If we have the printer's SNMP_hrDeviceDescr, but this PPD file
 		 * doesn't say what it should be, try to guess what it should be
 		 * using other information in the PPD file.
@@ -259,9 +259,9 @@ static int ppd_choices(struct THE_FACTS *facts, struct MATCH **matches, int matc
 				}
 			} /* SNMP hrDeviceDescr fuzzy */
 
-		/* If we have the printer's PCL ID, but this PPD file doesn't say 
+		/* If we have the printer's PCL ID, but this PPD file doesn't say
 		 * what it should be, try to guess.
-		 */ 
+		 */
 		if(facts->pjl_id && !*f_pjl_id)
 			{
 			int i;
@@ -329,7 +329,7 @@ static int ppd_choices(struct THE_FACTS *facts, struct MATCH **matches, int matc
 					}
 				}
 			} /* DeviceID fuzzy */
-		
+
 		if(matched > 0)
 			{
 			*matches = gu_realloc(*matches, matches_count + count + 1, sizeof(struct MATCH));
@@ -349,7 +349,7 @@ static int ppd_choices(struct THE_FACTS *facts, struct MATCH **matches, int matc
 /*
 ** Interface program probe query
 **
-** This function invokes the printer interface program with the --probe 
+** This function invokes the printer interface program with the --probe
 ** option.  Hopefully it will be able to perform some interface-specific
 ** probing in order to obtain information about the printer.
 */
@@ -381,7 +381,7 @@ static int ppd_query_interface_probe(const char printer[], struct QUERY *q, stru
 				 * query_connect() doesn't wait for them and swallow them. */
 				if(!is_stderr && lmatch(line, "%%[ PPR "))
 					continue;
-				
+
 				if(!is_stderr && (p = lmatchp(line, "PROBE:")))
 					{
 					char *f1, *f2;
@@ -498,7 +498,7 @@ static int ppd_query_interface_probe(const char printer[], struct QUERY *q, stru
 		}
 
 	if(!machine_readable)
-		gu_utf8_puts("\n"); 
+		gu_utf8_puts("\n");
 
 	return retval;
 	} /* end of ppd_query_interface_probe() */
@@ -603,7 +603,7 @@ static int ppd_query_postscript(const char printer[], struct QUERY *q, struct TH
 
 	if(!machine_readable)
 		gu_utf8_puts("\n");
-		
+
 	return retval;
 	} /* end of ppd_query_postscript() */
 
@@ -666,7 +666,7 @@ static int ppd_query_pjl(const char printer[], struct QUERY *q, struct THE_FACTS
 						facts->pjl_id = gu_strdup(p);
 						retval = 1;
 						continue;
-						}	
+						}
 					}
 				}
 			if(retval > 0 && !machine_readable)
@@ -695,7 +695,7 @@ static int ppd_query_pjl(const char printer[], struct QUERY *q, struct THE_FACTS
 
 	if(!machine_readable)
 		gu_utf8_puts("\n");
-		
+
 	return retval;
 	} /* end of ppd_query_pjl() */
 
@@ -709,7 +709,7 @@ int ppd_query_core(const char printer[], struct QUERY *q)
 	int info_count = 0;
 	int matches_count = 0;
 	gu_boolean testmode = FALSE;	 /* for debugging, will try all probe methods */
-	
+
 	facts.product = NULL;
 	facts.version = 0.0;
 	facts.revision = 0;
@@ -747,7 +747,7 @@ int ppd_query_core(const char printer[], struct QUERY *q)
 			info_count++;
 			matches_count += ppd_choices(&facts, &matches, matches_count);
 			}
-	
+
 	/* If there are any results, print them. */
 	if(matches_count > 0)
 		{
@@ -928,7 +928,7 @@ int command_ppdlib_search(const char *argv[])
 			}
 
 		f_description_lowered = gu_ascii_strlower(gu_strdup(f_description));
-		
+
 		if((wildcards && gu_wildmat(f_description_lowered, pattern_lowered))
 				||
 			(!wildcards && strstr(f_description_lowered, pattern_lowered))
@@ -938,7 +938,7 @@ int command_ppdlib_search(const char *argv[])
 			}
 
 		gu_free(f_description_lowered);
-		}	
+		}
 
 	gu_free(pattern_lowered);
 
@@ -982,7 +982,7 @@ int command_ppdlib_get(const char *argv[])
 		gu_utf8_fprintf(stderr, "%s: %s\n", myname, gu_exception);
 		return EXIT_INTERNAL;
 		}
-	
+
 	return EXIT_OK;
 	} /* end of ppdlib_get() */
 

@@ -134,8 +134,8 @@ extern char line[];
 extern int line_len;
 extern int line_overflow;
 extern struct timeval start_time;
-int copies_auto;
-int copies_auto_collate;
+extern int copies_auto;
+extern int copies_auto_collate;
 char *dgetline(FILE *infile);
 extern const char *QueueFile;
 extern struct QEntryFile job;
@@ -634,4 +634,3 @@ extern int num_papersizes;
 #define ORD_ANYSETUP 6
 
 /* end of file */
-

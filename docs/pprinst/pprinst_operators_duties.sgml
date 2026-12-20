@@ -1,6 +1,6 @@
 <!--
 Filename: pprinst_operators_duties.sgml
-Last Modified: 11 September 2003
+Last Modified: 20 December 2026
 Last Proofread:
 -->
 
@@ -336,23 +336,6 @@ Printer placed in auto-retry mode.
 
 </para>
 
-<para>
-If chipmunk is a new printer, the problem may be that the printer was given a
-name which ends with a space.  If this is the case, PPR will not find it
-since it is looking for the printer without a space.  We can either rename
-the printer, removing the space, or we can tell PPR to look for it with a
-space.  Here is the command to do the latter:
-</para>
-
-<para>
-
-<screen>
-# ppad interface chipmunk atalk "Mac Laser Printer :LaserWriter@MCEC"
-# ppad start chipmunk
-</screen>
-
-</para>
-
 </sect2>
 
 <sect2>
@@ -485,7 +468,7 @@ We can also could have deleted all arrested jobs in the system:
 <para>
 If the printer does not have an interface which supports two way
 communication, then PostScript errors will not be detected.  The interface
-<literal>atalk</literal> is one that supports two way communication, the interface
+<literal>rawtcp</literal> is one that supports two way communication, the interface
 <literal>simple</literal>
 is one that does not.
 </para>

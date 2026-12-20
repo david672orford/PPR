@@ -16,25 +16,16 @@ to start the spooler daemons for the first time.
 <title>The Manual Way</title>
 
 <para>
-You can start it manually with the following commands:
+You can start it manually with the following command:
 <screen>
 # /usr/lib/ppr/bin/pprd
-# /usr/lib/ppr/bin/papd
 </screen>
-The first command starts the spooler daemon, the second starts the server
-for Macintosh clients.  Any daemons needed for AppleTalk should be started
-before starting <command>papd</command>.  For example, if AppleTalk is provided be Netatalk,
-you should start Netatalk's daemon <command>atalkd</command> before starting 
-<command>papd</command>.
+This starts the spooler daemon.
 </para>
 
 <para>
-To shut them down, use these commands:
+To shut it down, use these commands:
 <screen>
-# /usr/lib/ppr/bin/papd --stop
-Sending SIGTERM to papd (PID=10163).
-Waiting while papd shuts down....
-Shutdown complete.
 # /usr/lib/ppr/bin/pprd --stop
 Sending SIGTERM to pprd (PID=25524).
 Waiting while pprd shuts down....
